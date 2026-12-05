@@ -1,1 +1,35 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Arial Black", sans-serif;
+  --color-ink: #0f1012;
+  --color-coal: #17191c;
+  --color-slate-sky: #59636a;
+  --color-crimson: #9f1218;
+  --color-bone: #f2f1ee;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+  body { @apply bg-ink font-sans text-white antialiased; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+}
+
+/* Tipografia larga e pesada, como na referência */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 125%;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
