@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { SLIDES } from "../data";
-import { Arrow } from "./ui";
+import { SLIDES } from "./types/data";
+import { Arrow } from "./Ui";
 
 export default function Hero() {
   const [index, setIndex] = useState(0);

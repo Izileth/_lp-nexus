@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { NAV } from "../data";
-import { Logo } from "./ui";
+import { NAV } from "./types/data";
+import { Logo } from "./Ui";
 
 export default function Header() {
   const [open, setOpen] = useState(false);

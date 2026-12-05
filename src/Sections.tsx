@@ -1,5 +1,5 @@
-import { FAQ, IMAGES, JORNADA, PILARES, PLANOS, PROGRAMAS, NAV } from "../data";
-import { Arrow, Heading, Logo } from "./ui";
+import { FAQ, IMAGES, JORNADA, PILARES, PLANOS, PROGRAMAS, NAV } from "./types/data";
+import { Arrow, Heading, Logo } from "./Ui";
 
 const wrap = "mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12";
 const section = "py-20 lg:py-32";
