@@ -1,71 +1,151 @@
-import { useState } from "react";
-import { SLIDES } from "./types/data";
-import { Arrow } from "./Ui";
+import { useRef } from "react";
+import { preload } from "react-dom";
+import { SLIDES } from "../data";
+import { useMentorCarousel } from "../carousel/useMentorCarousel";
+import { gsap, MQ, SplitText, useGSAP } from "../motion/gsap";
+import { Arrow, Button } from "./ui";
 
-export default function Hero() {
-  const [index, setIndex] = useState(0);
-  const slide = SLIDES[index];
+const control = "grid size-9 place-items-center rounded-full transition-colors hover:bg-white/15";
+
+export default function Hero({ introDone }: { introDone: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const { index, go, step, playing, toggle } = useMentorCarousel(ref, SLIDES.length, introDone);
+  preload(SLIDES[0].image, { as: "image", fetchPriority: "high" });
+
+  // SplitText do título (por linha) e da marca (por letra)
+  useGSAP(
+    () => {
+      SplitText.create("[data-hero-line]", { type: "lines", mask: "lines", linesClass: "split-line", aria: "none" });
+      SplitText.create('[data-intro="brand"]', { type: "chars", mask: "chars", charsClass: "brand-char", aria: "none" });
+    },
+    { scope: ref },
+  );
+
+  // Saída do topo conduzida pela rolagem + parallax do ponteiro
+  useGSAP(
+    () => {
+      if (!introDone) return;
+      const mm = gsap.matchMedia();
+      mm.add({ desktop: MQ.desktop, compact: MQ.compact }, (ctx) => {
+        const desktop = ctx.conditions!.desktop;
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true },
+        });
+        tl.to("[data-hero-media]", { yPercent: desktop ? 18 : 7, scale: desktop ? 1.08 : 1.03 }, 0);
+        if (desktop)
+          tl.to("[data-hero-line]", { xPercent: (i) => (i % 2 ? 18 : -22), opacity: 0.1 }, 0)
+            .to("[data-hero-copy]", { y: -70, opacity: 0 }, 0)
+            .to("[data-hero-foot]", { y: 60 }, 0);
+      });
+      mm.add(MQ.pointer, () => {
+        const x = gsap.quickTo("[data-hero-pointer]", "x", { duration: 1.2, ease: "power3" });
+        const y = gsap.quickTo("[data-hero-pointer]", "y", { duration: 1.2, ease: "power3" });
+        const move = (e: PointerEvent) => {
+          x((e.clientX / window.innerWidth - 0.5) * -18);
+          y((e.clientY / window.innerHeight - 0.5) * -12);
+        };
+        const el = ref.current!;
+        el.addEventListener("pointermove", move);
+        return () => el.removeEventListener("pointermove", move);
+      });
+    },
+    { scope: ref, dependencies: [introDone] },
+  );
 
   return (
-    <section id="inicio" className="relative flex h-svh min-h-[640px] flex-col justify-end overflow-hidden bg-slate-sky lg:block lg:h-svh lg:max-h-[1100px] lg:min-h-[640px]">
-      {/* Fundo */}
-      {SLIDES.map((s, i) => (
-        <img
-          key={s.image}
-          src={s.image}
-          alt=""
-          fetchPriority={i === 0 ? "high" : "auto"}
-          className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${s.position} ${i === index ? "opacity-100" : "opacity-0"}`}
-        />
-      ))}
-      {/* Véus para manter o texto legível sobre qualquer foto */}
-      <div className="absolute inset-0 bg-slate-sky/20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-transparent lg:bg-gradient-to-r lg:from-ink/70 lg:via-ink/20" />
-      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/50 to-transparent" />
+    <section
+      ref={ref}
+      id="inicio"
+      aria-roledescription="carrossel"
+      aria-label="Destaques Nexus"
+      className="relative flex h-svh min-h-[660px] touch-pan-y select-none flex-col justify-end overflow-hidden bg-ink lg:block lg:max-h-[1100px] lg:min-h-[640px]"
+    >
+      {/* Fotografia: rolagem > ponteiro > máscara de abertura > zoom > slides */}
+      <div data-hero-media className="absolute inset-0 isolate">
+        <div data-hero-pointer className="absolute -inset-3">
+          <div data-intro="photo" className="absolute inset-0 overflow-hidden bg-slate-sky">
+            <div data-intro="zoom" className="absolute inset-0">
+              <div data-wipe aria-hidden="true" className="invisible absolute inset-0 z-[2] bg-crimson" />
+              {SLIDES.map((s, i) => (
+                <div key={s.name} data-slide className={`absolute inset-0 overflow-hidden bg-slate-sky ${i ? "invisible" : ""}`}>
+                  <img data-slide-img src={s.image} alt="" draggable={false} fetchPriority={i ? "low" : "high"} className={`absolute inset-0 size-full object-cover ${s.position}`} />
+                  {s.foreground && (
+                    <img data-slide-img data-parallax="-3" src={s.foreground} alt="" draggable={false} className={`absolute inset-0 size-full object-cover ${s.position}`} />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-transparent lg:bg-gradient-to-r lg:from-ink/75 lg:via-ink/20" />
+      <div data-intro="veil" aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
 
       {/* Texto principal */}
-      <div className="relative z-10 px-5 pb-8 sm:px-8 lg:absolute lg:left-[3.3%] lg:top-[16.5%] lg:p-0">
-        <h1 className="display text-[clamp(3.25rem,14vw,7.5rem)] leading-[0.93] tracking-[-0.01em] lg:text-[min(8.25vw,12.4svh,8.5rem)]">
-          Força
-          <br />
-          que
-          <br />
-          move
-          <br />
-          você
+      <div data-hero-copy className="relative z-10 px-5 pb-8 sm:px-8 lg:absolute lg:left-[3.3%] lg:top-[16.5%] lg:p-0">
+        <h1 data-intro="title" aria-label="Força que move você" className="display text-[clamp(3.25rem,14vw,7.5rem)] leading-[0.93] tracking-[-0.01em] lg:text-[min(8.25vw,12.4svh,8.5rem)]">
+          {["Força", "que", "move", "você"].map((line) => (
+            <span key={line} data-hero-line aria-hidden="true" className="flex flex-col">{line}</span>
+          ))}
         </h1>
-        <p className="mt-5 max-w-md text-base font-light leading-snug text-white/85 sm:text-lg lg:mt-[min(2.2vw,3svh)] lg:max-w-[33vw] lg:text-[clamp(1rem,1.7vw,1.5rem)]">
+        <p data-intro="lead" className="mt-5 max-w-md text-base font-light leading-snug text-white/85 sm:text-lg lg:mt-[min(2.2vw,3svh)] lg:max-w-[33vw] lg:text-[clamp(1rem,1.7vw,1.5rem)]">
           Treine corpo e mente. Descubra mentores. Construa o seu legado.
         </p>
         <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-7 lg:mt-[min(3.4vw,4svh)] lg:gap-[3vw]">
-          <a href="#planos" className="rounded-full bg-white px-8 py-3.5 text-center text-sm font-semibold text-ink transition hover:scale-[1.03] lg:px-[3.3vw] lg:py-[1.2vw] lg:text-[clamp(.875rem,1.25vw,1.15rem)]">
-            Começar Agora
-          </a>
-          <a href="#programas" className="group flex items-center justify-center gap-4 py-2 text-sm lg:text-[clamp(.875rem,1.25vw,1.15rem)]">
-            Explorar Premium
-            <Arrow className="transition-transform group-hover:translate-x-1" />
-          </a>
+          <div data-intro="cta" className="grid">
+            <Button href="#planos" className="px-8 py-3.5 text-sm lg:px-[3.3vw] lg:py-[1.2vw] lg:text-[clamp(.875rem,1.25vw,1.15rem)]">Começar Agora</Button>
+          </div>
+          <div data-intro="cta">
+            <a href="#programas" className="group flex items-center justify-center gap-4 py-2 text-sm lg:text-[clamp(.875rem,1.25vw,1.15rem)]">
+              <span className="underline-grow">Explorar Premium</span>
+              <Arrow className="transition-transform duration-300 group-hover:translate-x-2" />
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* Rodapé do hero: marca + indicadores + destaque */}
-      <div className="relative z-10 flex flex-col items-start gap-3 px-5 pb-6 min-[480px]:flex-row min-[480px]:items-end min-[480px]:justify-between sm:px-8 lg:contents">
-        <div className="flex flex-col items-start md:absolute md:bottom-6 md:left-1/2 md:-translate-x-1/2 md:items-center lg:bottom-[2.6%] lg:z-10">
-          <p className="display text-xl leading-none sm:text-2xl lg:text-[clamp(1.5rem,2.9vw,2.75rem)]">Nexusprime</p>
-          <div className="mt-1 flex">
+      {/* Marca, controles e destaque */}
+      <div className="relative z-10 flex flex-col items-start gap-3 px-5 pb-6 sm:px-8 md:flex-row md:items-end md:justify-between lg:contents">
+        <div data-hero-foot className="flex flex-col items-start md:order-2 md:items-center lg:absolute lg:inset-x-0 lg:bottom-[2.2%] lg:z-10 lg:mx-auto lg:w-max">
+          <span className="sr-only">Nexus Prime</span>
+          <p data-intro="brand" aria-hidden="true" className="display text-xl leading-none sm:text-2xl lg:text-[clamp(1.5rem,2.9vw,2.75rem)]">Nexusprime</p>
+          <div className="-ml-2 mt-1 flex items-center md:ml-0">
+            <button data-intro="control" type="button" onClick={() => step(-1)} aria-label="Destaque anterior" className={control}>
+              <Arrow className="size-4! rotate-180" />
+            </button>
             {SLIDES.map((s, i) => (
-              <button key={s.name} type="button" onClick={() => setIndex(i)} aria-label={`Mostrar destaque ${i + 1}`} aria-current={i === index} className="grid size-7 place-items-center lg:size-8">
-                <span className={`size-2.5 rounded-full border border-white transition lg:size-3 ${i === index ? "bg-white" : ""}`} />
+              <button data-intro="control" key={s.name} type="button" onClick={() => go(i)} aria-label={`Mostrar ${s.name}`} aria-current={i === index} className="grid h-9 place-items-center px-2">
+                <span className={`relative block h-2.5 overflow-hidden rounded-full border border-white transition-[width,background-color] duration-500 lg:h-3 ${i === index ? `w-8 ${playing ? "" : "bg-white"}` : "w-2.5 lg:w-3"}`}>
+                  <span data-timer className="absolute inset-0 origin-left scale-x-0 bg-white" />
+                </span>
               </button>
             ))}
+            <button data-intro="control" type="button" onClick={() => step(1)} aria-label="Próximo destaque" className={control}>
+              <Arrow className="size-4!" />
+            </button>
+            <button data-intro="control" type="button" onClick={toggle} aria-label={playing ? "Pausar reprodução automática" : "Iniciar reprodução automática"} className={control}>
+              <svg viewBox="0 0 16 16" className="size-3.5" fill="currentColor" aria-hidden="true">
+                {playing ? <path d="M4 3h3v10H4zm5 0h3v10H9z" /> : <path d="M4 3l9 5-9 5z" />}
+              </svg>
+            </button>
           </div>
         </div>
 
-        <div className="border-r border-white/50 pr-3 text-left lg:absolute lg:bottom-[6%] lg:right-[3.3%] lg:z-10 lg:pr-[1.3vw]" aria-live="polite">
-          <p className="text-[10px] uppercase tracking-wide text-white/80 lg:text-[clamp(.65rem,.9vw,.85rem)]">{slide.tag}</p>
-          <p className="display text-base leading-tight sm:text-lg lg:text-[clamp(1.125rem,1.8vw,1.7rem)]">{slide.name}</p>
-          <p className="text-[10px] uppercase text-white/80 lg:text-[clamp(.65rem,.9vw,.85rem)]">{slide.place}</p>
+        <div data-hero-foot className="md:order-1 lg:absolute lg:bottom-[6%] lg:right-[3.3%] lg:z-10">
+          <div data-intro="feature" className="grid border-r border-white/50 pr-3 lg:pr-[1.3vw]">
+            {SLIDES.map((s, i) => (
+              <div key={s.name} data-identity aria-hidden={i !== index} className={`[grid-area:1/1] ${i ? "invisible" : ""}`}>
+                <div className="overflow-hidden"><p data-id-item className="text-[10px] uppercase tracking-wide text-white/80 lg:text-[clamp(.65rem,.9vw,.85rem)]">{s.tag}</p></div>
+                <div className="overflow-hidden"><p data-id-item className="display whitespace-nowrap py-0.5 text-base leading-tight sm:text-lg lg:text-[clamp(1.125rem,1.8vw,1.7rem)]">{s.name}</p></div>
+                <div className="overflow-hidden"><p data-id-item className="text-[10px] uppercase text-white/80 lg:text-[clamp(.65rem,.9vw,.85rem)]">{s.place}</p></div>
+              </div>
+            ))}
+          </div>
         </div>
+        <p className="sr-only" aria-live={playing ? "off" : "polite"}>
+          {`Destaque ${index + 1} de ${SLIDES.length}: ${SLIDES[index].name}`}
+        </p>
       </div>
     </section>
   );

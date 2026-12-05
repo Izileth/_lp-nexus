@@ -1,15 +1,30 @@
+import type { AnchorHTMLAttributes } from "react";
+
 export function Logo() {
   return (
-    <a href="#inicio" className="flex items-center gap-2.5 lg:gap-3" aria-label="Nexus — início">
-      <svg viewBox="0 0 44 64" className="h-11 w-auto lg:h-[clamp(3rem,4.7vw,4.5rem)]" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
+    <a href="#inicio" className="flex items-center gap-2.5 lg:gap-3" aria-label="Nexus Academy — início">
+      <svg viewBox="0 0 44 64" className="h-11 w-auto lg:h-[clamp(2.75rem,4.4vw,4.25rem)]" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
         <path d="M5 12 4 2l9 5 9-6 9 6 9-5-1 10z" fill="currentColor" stroke="none" />
         <path d="M3 17h38v28L22 61 3 45z" />
         <path d="M12 42V25l20 17V25" strokeWidth="4" />
       </svg>
       <span className="text-[13px] font-medium uppercase leading-[1.15] tracking-wide lg:text-[clamp(.875rem,1.35vw,1.3rem)]">
-        Nexus
-        <br />
-        Academy
+        Nexus<br />Academy
+      </span>
+    </a>
+  );
+}
+
+type ButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & { children: string; tone?: "light" | "dark" };
+
+/** Botão com troca de texto vertical no hover/foco */
+export function Button({ children, tone = "light", className = "", ...props }: ButtonProps) {
+  const colors = tone === "light" ? "bg-white text-ink" : "bg-ink text-white ring-1 ring-inset ring-white/20";
+  return (
+    <a {...props} className={`group/btn inline-flex justify-center overflow-hidden rounded-full font-semibold transition-transform duration-300 active:scale-[.97] ${colors} ${className}`}>
+      <span className="relative block overflow-hidden whitespace-nowrap leading-[1.4]">
+        <span className="block transition-transform duration-500 ease-[cubic-bezier(.76,0,.18,1)] group-hover/btn:-translate-y-full group-focus-visible/btn:-translate-y-full">{children}</span>
+        <span aria-hidden="true" className="absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(.76,0,.18,1)] group-hover/btn:translate-y-0 group-focus-visible/btn:translate-y-0">{children}</span>
       </span>
     </a>
   );
@@ -23,13 +38,16 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
-type HeadingProps = { eyebrow: string; title: string; dark?: boolean };
-
-export function Heading({ eyebrow, title, dark = false }: HeadingProps) {
+export function Eyebrow({ chapter, label, dark = false }: { chapter: string; label: string; dark?: boolean }) {
   return (
-    <div className="max-w-3xl">
-      <p className={`text-xs font-medium uppercase tracking-[0.2em] ${dark ? "text-crimson" : "text-white/60"}`}>{eyebrow}</p>
-      <h2 className="display mt-4 text-[clamp(1.75rem,5vw,3.75rem)] leading-[0.95] text-balance">{title}</h2>
-    </div>
+    <p data-reveal="left" className={`flex items-center gap-4 text-xs font-medium uppercase tracking-[0.2em] ${dark ? "text-crimson" : "text-white/60"}`}>
+      <span>{chapter}</span>
+      <span className="h-px w-10 bg-current" />
+      <span>{label}</span>
+    </p>
   );
 }
+
+export const wrap = "mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12";
+export const section = "py-20 lg:py-32";
+export const h2 = "mt-5 text-[clamp(1.75rem,5vw,3.75rem)] leading-[1] text-balance";
