@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { NAV, PROGRAMAS } from "../data";
-import { gsap, ScrollTrigger, useGSAP, prefersReduced } from "../motion/gsap";
-import { Button, Logo } from "./ui";
+import { NAV, PROGRAMAS } from "../../types/data";
+import { gsap, ScrollTrigger, useGSAP, prefersReduced } from "../../motion/gsap";
+import { Button, Logo } from "../ui/Ui";
 import MobileMenu from "./MobileMenu";
-import ProgramsDropdown from "./ProgramsDropdown";
+import ProgramsDropdown from "../ProgramsDropdown";
 
 type Props = { ready: boolean; onProgram: (i: number) => void; onMenu: (open: boolean) => void };
 

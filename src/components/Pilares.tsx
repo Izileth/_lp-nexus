@@ -1,7 +1,7 @@
 import { useRef } from "react";
-import { PILARES } from "../data";
+import { PILARES } from "../types/data";
 import { gsap, MQ, useGSAP } from "../motion/gsap";
-import { wrap } from "../components/ui";
+import { wrap } from "./ui/Ui";
 
 export default function Pilares() {
   const ref = useRef<HTMLDivElement>(null);

@@ -1,7 +1,7 @@
-import { FAQ, IMAGES, NAV } from "../data";
+import { FAQ, IMAGES, NAV } from "../types/data";
 import { ScrollTrigger } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
-import { Button, Eyebrow, h2, Logo, section, wrap } from "../components/ui";
+import { Button, Eyebrow, h2, Logo, section, wrap } from "./ui/Ui";
 
 export function Perguntas() {
   return (

@@ -1,6 +1,6 @@
-import { IMAGES } from "../data";
+import { IMAGES } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
-import { Eyebrow, h2, section, wrap } from "../components/ui";
+import { Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 const VALORES = [
   ["Método", "Um plano claro, com metas semanais que você consegue medir."],

@@ -1,8 +1,8 @@
 import { useRef } from "react";
-import { IMAGES, JORNADA } from "../data";
+import { IMAGES, JORNADA } from "../types/data";
 import { gsap, MQ, useGSAP } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
-import { Button, Eyebrow, h2, section, wrap } from "../components/ui";
+import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 export default function Jornada() {
   const ref = useRef<HTMLElement>(null);

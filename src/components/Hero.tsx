@@ -1,9 +1,9 @@
 import { useRef } from "react";
 import { preload } from "react-dom";
-import { SLIDES } from "../data";
-import { useMentorCarousel } from "../carousel/useMentorCarousel";
+import { SLIDES } from "../types/data";
+import { useMentorCarousel } from "../motion/useMentorCarousel";
 import { gsap, MQ, SplitText, useGSAP } from "../motion/gsap";
-import { Arrow, Button } from "./ui";
+import { Arrow, Button } from "./ui/Ui";
 
 const control = "grid size-9 place-items-center rounded-full transition-colors hover:bg-white/15";
 

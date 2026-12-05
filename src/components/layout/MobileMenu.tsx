@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { NAV } from "../data";
-import { gsap, prefersReduced, useGSAP } from "../motion/gsap";
+import { NAV } from "../../types/data";
+import { gsap, prefersReduced, useGSAP } from "../../motion/gsap";
 
 export default function MobileMenu({ active, onToggle }: { active: string; onToggle: (open: boolean) => void }) {
   const [open, setOpen] = useState(false);

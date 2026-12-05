@@ -1,8 +1,8 @@
 import { useRef } from "react";
-import { PROGRAMAS } from "../data";
+import { PROGRAMAS } from "../types/data";
 import { Flip, gsap, MQ, useGSAP } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
-import { Arrow, Eyebrow, h2, section, wrap } from "../components/ui";
+import { Arrow, Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 type Props = { active: number; onSelect: (i: number) => void };
 
@@ -48,20 +48,20 @@ export default function Programas({ active, onSelect }: Props) {
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:flex lg:h-[560px] lg:gap-3">
           {PROGRAMAS.map((p, i) => (
-              <a key={p.title} data-card data-flip-id={p.title} href="#planos" onPointerEnter={(e) => e.pointerType === "mouse" && onSelect(i)} onFocus={() => onSelect(i)}
-                className="group relative flex aspect-[4/5] min-w-0 flex-col justify-end overflow-hidden rounded-2xl bg-coal p-6 lg:aspect-auto lg:flex-1 lg:data-[active=true]:flex-[2.8]">
-                <div data-reveal="clip" className="absolute inset-0">
-                  <img src={p.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-[filter] duration-700 lg:grayscale lg:group-data-[active=true]:grayscale-0" />
+            <a key={p.title} data-card data-flip-id={p.title} href="#planos" onPointerEnter={(e) => e.pointerType === "mouse" && onSelect(i)} onFocus={() => onSelect(i)}
+              className="group relative flex aspect-[4/5] min-w-0 flex-col justify-end overflow-hidden rounded-2xl bg-coal p-6 lg:aspect-auto lg:flex-1 lg:data-[active=true]:flex-[2.8]">
+              <div data-reveal="clip" className="absolute inset-0">
+                <img src={p.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-[filter] duration-700 lg:grayscale lg:group-data-[active=true]:grayscale-0" />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+              <div className="relative">
+                <h3 className="display text-2xl lg:text-lg lg:group-data-[active=true]:text-4xl xl:text-xl">{p.title}</h3>
+                <div className="lg:invisible lg:h-0 lg:group-data-[active=true]:visible lg:group-data-[active=true]:h-auto">
+                  <p data-detail className="mt-2 max-w-sm text-sm leading-relaxed text-white/75">{p.text}</p>
+                  <span data-detail className="mt-5 flex items-center gap-3 text-sm font-medium">Ver trilha <Arrow className="transition-transform group-hover:translate-x-1" /></span>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                <div className="relative">
-                  <h3 className="display text-2xl lg:text-lg lg:group-data-[active=true]:text-4xl xl:text-xl">{p.title}</h3>
-                  <div className="lg:invisible lg:h-0 lg:group-data-[active=true]:visible lg:group-data-[active=true]:h-auto">
-                    <p data-detail className="mt-2 max-w-sm text-sm leading-relaxed text-white/75">{p.text}</p>
-                    <span data-detail className="mt-5 flex items-center gap-3 text-sm font-medium">Ver trilha <Arrow className="transition-transform group-hover:translate-x-1" /></span>
-                  </div>
-                </div>
-              </a>
+              </div>
+            </a>
           ))}
         </div>
       </div>

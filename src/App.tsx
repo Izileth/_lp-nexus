@@ -1,22 +1,70 @@
-import Header from "./Header";
-import Hero from "./Hero";
-import { Chamada, Jornada, Perguntas, Pilares, Planos, Programas, Rodape, Sobre } from "./Sections";
+import { useCallback, useRef, useState } from "react";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import { SLIDES } from "./data";
+import { buildIntro } from "./motion/intro";
+import { prefersReduced, useGSAP } from "./motion/gsap";
+import { useReady } from "./motion/useReady";
+import { useScrollStory } from "./motion/useScrollStory";
+import Acesso from "./sections/Acesso";
+import { Chamada, Perguntas, Rodape } from "./sections/Final";
+import Jornada from "./sections/Jornada";
+import Pilares from "./sections/Pilares";
+import Programas from "./sections/Programas";
+import Sobre from "./sections/Sobre";
 
 export default function App() {
+  const root = useRef<HTMLDivElement>(null);
+  const page = useRef<HTMLDivElement>(null);
+  const ready = useReady(SLIDES[0].image);
+  const [introDone, setIntroDone] = useState(false);
+  const [program, setProgram] = useState(0);
+
+  // Abertura cinematográfica (roda uma vez; redimensionar a janela não a repete)
+  useGSAP(
+    () => {
+      if (!ready) return;
+      root.current!.removeAttribute("data-loading");
+      // Sem abertura: movimento reduzido ou página aberta já rolada / numa âncora
+      if (prefersReduced() || window.scrollY > 80 || location.hash) {
+        setIntroDone(true);
+        // A seção da âncora só existe depois que o React renderiza
+        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+        return;
+      }
+      const tl = buildIntro(root.current!, window.innerWidth < 1024, () => setIntroDone(true));
+      // Quem rolar ou usar o teclado não precisa esperar
+      const skip = () => tl.progress(1);
+      const events = ["wheel", "touchmove", "keydown"] as const;
+      events.forEach((e) => window.addEventListener(e, skip, { once: true, passive: true }));
+      return () => events.forEach((e) => window.removeEventListener(e, skip));
+    },
+    { scope: root, dependencies: [ready] },
+  );
+
+  useScrollStory(root, ready);
+
+  const onMenu = useCallback((open: boolean) => {
+    if (page.current) page.current.inert = open;
+  }, []);
+
   return (
-    <div className="relative">
-      <Header />
-      <main>
-        <Hero />
-        <Pilares />
-        <Programas />
-        <Sobre />
-        <Jornada />
-        <Planos />
-        <Perguntas />
-        <Chamada />
-      </main>
-      <Rodape />
+    <div ref={root} data-loading="">
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-ink">Pular para o conteúdo</a>
+      <Header ready={ready} onProgram={setProgram} onMenu={onMenu} />
+      <div ref={page}>
+        <main id="conteudo">
+          <Hero introDone={introDone} />
+          <Pilares />
+          <Programas active={program} onSelect={setProgram} />
+          <Jornada />
+          <Sobre />
+          <Acesso />
+          <Perguntas />
+          <Chamada />
+        </main>
+        <Rodape />
+      </div>
     </div>
   );
 }
