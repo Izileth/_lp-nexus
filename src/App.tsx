@@ -1,17 +1,17 @@
 import { useCallback, useRef, useState } from "react";
-import Header from "./components/Header";
+import Header from "./components/layout/Header";
 import Hero from "./components/Hero";
-import { SLIDES } from "./data";
+import { SLIDES } from "./types/data";
 import { buildIntro } from "./motion/intro";
 import { prefersReduced, useGSAP } from "./motion/gsap";
 import { useReady } from "./motion/useReady";
 import { useScrollStory } from "./motion/useScrollStory";
-import Acesso from "./sections/Acesso";
-import { Chamada, Perguntas, Rodape } from "./sections/Final";
-import Jornada from "./sections/Jornada";
-import Pilares from "./sections/Pilares";
-import Programas from "./sections/Programas";
-import Sobre from "./sections/Sobre";
+import Acesso from "./components/Acesso";
+import { Chamada, Perguntas, Rodape } from "./components/Final";
+import Jornada from "./components/Jornada";
+import Pilares from "./components/Pilares";
+import Programas from "./components/Programas";
+import Sobre from "./components/Sobre";
 
 export default function App() {
   const root = useRef<HTMLDivElement>(null);

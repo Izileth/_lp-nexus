@@ -51,3 +51,16 @@ export function Eyebrow({ chapter, label, dark = false }: { chapter: string; lab
 export const wrap = "mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12";
 export const section = "py-20 lg:py-32";
 export const h2 = "mt-5 text-[clamp(1.75rem,5vw,3.75rem)] leading-[1] text-balance";
+
+
+
+type HeadingProps = { eyebrow: string; title: string; dark?: boolean };
+
+export function Heading({ eyebrow, title, dark = false }: HeadingProps) {
+  return (
+    <div className="max-w-3xl">
+      <p className={`text-xs font-medium uppercase tracking-[0.2em] ${dark ? "text-crimson" : "text-white/60"}`}>{eyebrow}</p>
+      <h2 className="display mt-4 text-[clamp(1.75rem,5vw,3.75rem)] leading-[0.95] text-balance">{title}</h2>
+    </div>
+  );
+}

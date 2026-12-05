@@ -1,4 +1,4 @@
-import { gsap } from "../motion/gsap";
+import { gsap } from "./gsap";
 
 /**
  * Timeline mestre de abertura. Cada ato entra sobreposto ao anterior.
