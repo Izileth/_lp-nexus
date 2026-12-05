@@ -7,7 +7,10 @@ import { gsap, MQ, ScrollTrigger, useGSAP } from "./gsap";
  *   data-parallax="8"           deslocamento vertical ligado à rolagem (%)
  *   data-drift="-12"            deslocamento horizontal ligado à rolagem (%)
  */
-export function useScrollStory(scope: RefObject<HTMLElement | null>, ready: boolean) {
+export function useScrollStory(
+  scope: RefObject<HTMLElement | null>,
+  ready: boolean,
+) {
   useGSAP(
     () => {
       if (!ready) return;
@@ -22,7 +25,10 @@ export function useScrollStory(scope: RefObject<HTMLElement | null>, ready: bool
           clip: { clipPath: "inset(100% 0 0 0)" },
         };
         Object.entries(from).forEach(([kind, vars]) => {
-          const items = gsap.utils.toArray<HTMLElement>(`[data-reveal="${kind}"]`, scope.current);
+          const items = gsap.utils.toArray<HTMLElement>(
+            `[data-reveal="${kind}"]`,
+            scope.current,
+          );
           if (!items.length) return;
           gsap.set(items, vars);
           ScrollTrigger.batch(items, {
@@ -42,31 +48,57 @@ export function useScrollStory(scope: RefObject<HTMLElement | null>, ready: bool
           });
         });
 
-        gsap.utils.toArray<HTMLElement>("[data-parallax]", scope.current).forEach((el) => {
-          const amount = Number(el.dataset.parallax) * k;
-          gsap.fromTo(el, { yPercent: -amount }, {
-            yPercent: amount,
-            ease: "none",
-            scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+        gsap.utils
+          .toArray<HTMLElement>("[data-parallax]", scope.current)
+          .forEach((el) => {
+            const amount = Number(el.dataset.parallax) * k;
+            gsap.fromTo(
+              el,
+              { yPercent: -amount },
+              {
+                yPercent: amount,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el.parentElement,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              },
+            );
           });
-        });
 
-        gsap.utils.toArray<HTMLElement>("[data-drift]", scope.current).forEach((el) => {
-          const amount = Number(el.dataset.drift) * k;
-          gsap.fromTo(el, { xPercent: -amount }, {
-            xPercent: amount,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 },
+        gsap.utils
+          .toArray<HTMLElement>("[data-drift]", scope.current)
+          .forEach((el) => {
+            const amount = Number(el.dataset.drift) * k;
+            gsap.fromTo(
+              el,
+              { xPercent: -amount },
+              {
+                xPercent: amount,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.6,
+                },
+              },
+            );
           });
-        });
       });
 
       // Barra de progresso (informativa: funciona também com movimento reduzido)
-      gsap.fromTo("[data-progress]", { scaleX: 0 }, {
-        scaleX: 1,
-        ease: "none",
-        scrollTrigger: { start: 0, end: "max", scrub: true },
-      });
+      gsap.fromTo(
+        "[data-progress]",
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: { start: 0, end: "max", scrub: true },
+        },
+      );
 
       ScrollTrigger.sort();
       ScrollTrigger.refresh();

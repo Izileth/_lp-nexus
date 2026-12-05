@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, MQ, SplitText, useGSAP } from "./gsap";
+import { gsap, MQ, SplitText, useGSAP } from "../motion/gsap";
 
 type Variant = "lines" | "slide" | "scrub" | "chars";
 type Props = { text: string; variant?: Variant; as?: "h2" | "h3"; className?: string };
