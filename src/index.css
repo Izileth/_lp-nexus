@@ -13,7 +13,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+  html { scroll-behavior: smooth; }
   body { @apply bg-ink font-sans text-white antialiased; }
   a:focus-visible, button:focus-visible, summary:focus-visible {
     outline: 2px solid white;
@@ -28,6 +28,29 @@
   font-stretch: 125%;
   text-transform: uppercase;
 }
+
+/* Máscaras do SplitText com folga para acentos (Ç, Ê, Í) */
+.split-line-mask {
+  padding-block: 0.17em 0.12em;
+  margin-block: -0.17em -0.12em;
+}
+/* compensa o colapso de margens entre linhas vizinhas */
+.split-line-mask + .split-line-mask { margin-top: -0.29em; }
+
+/* Enquanto fontes e foto carregam, o conteúdo animado do topo fica oculto */
+[data-loading] [data-intro] { visibility: hidden; }
+
+.outline-word {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.09);
+}
+
+.underline-grow {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.4s cubic-bezier(0.76, 0, 0.18, 1);
+}
+a:hover .underline-grow, a:focus-visible .underline-grow { background-size: 100% 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
