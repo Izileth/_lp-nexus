@@ -17,7 +17,7 @@ function SoonDialog({ notice, onClosed }: DialogProps) {
   const titleId = useId();
   const descId = useId();
 
-  const { contextSafe } = useGSAP(
+  useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
@@ -62,39 +62,35 @@ function SoonDialog({ notice, onClosed }: DialogProps) {
     { scope: overlayRef },
   );
 
-  const handleClose = contextSafe(() => {
+  const handleClose = useCallback(() => {
     if (closingRef.current) return;
-    if (prefersReduced()) {
+    if (prefersReduced() || !overlayRef.current) {
       onClosed();
       return;
     }
     closingRef.current = true;
     enterTlRef.current?.kill();
 
+    const q = gsap.utils.selector(overlayRef.current);
     gsap
       .timeline({ onComplete: onClosed })
-      .to("[data-soon-inner]", { y: 10, opacity: 0, duration: 0.2, ease: "power2.in" }, 0)
-      .to("[data-soon-card]", { clipPath: "inset(0% 0% 100% 0%)", y: 16, scale: 0.98, duration: 0.38, ease: "cut" }, 0.06)
-      .to("[data-soon-backdrop]", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.1);
-  });
-
-  const closeCallbackRef = useRef(handleClose);
-  useEffect(() => {
-    closeCallbackRef.current = handleClose;
-  });
+      .to(q("[data-soon-inner]"), { y: 10, opacity: 0, duration: 0.2, ease: "power2.in" }, 0)
+      .to(q("[data-soon-card]"), { clipPath: "inset(0% 0% 100% 0%)", y: 16, scale: 0.98, duration: 0.38, ease: "cut" }, 0.06)
+      .to(q("[data-soon-backdrop]"), { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.1);
+  }, [onClosed]);
 
   useEffect(() => {
     document.documentElement.style.overflow = "hidden";
     closeBtnRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeCallbackRef.current();
+      if (e.key === "Escape") handleClose();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [handleClose]);
 
   return createPortal(
     <div ref={overlayRef} className="fixed inset-0 z-[80] flex items-center justify-center p-5">
