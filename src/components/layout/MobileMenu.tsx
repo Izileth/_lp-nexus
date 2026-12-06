@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { NAV } from "../../types/data";
 import { gsap, prefersReduced, useGSAP } from "../../motion/gsap";
+import { SOON_ACTIONS, useSoonNotice } from "../ui/soonNoticeContext";
 
 export default function MobileMenu({ active, onToggle }: { active: string; onToggle: (open: boolean) => void }) {
   const [open, setOpen] = useState(false);
+  const showSoon = useSoonNotice();
   const panel = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const timeline = useRef<gsap.core.Timeline>(null);
@@ -68,8 +70,8 @@ export default function MobileMenu({ active, onToggle }: { active: string; onTog
             ))}
           </nav>
           <div data-menu-foot className="mt-8 grid grid-cols-2 gap-3 text-sm font-semibold">
-            <a href="#planos" onClick={leave} className="rounded-full bg-white py-3.5 text-center text-ink">Entrar</a>
-            <a href="#planos" onClick={leave} className="rounded-full border border-white/30 py-3.5 text-center">Criar Conta</a>
+            <button type="button" onClick={() => { leave(); showSoon(SOON_ACTIONS.entrar); }} className="cursor-pointer rounded-full bg-white py-3.5 text-center text-ink">Entrar</button>
+            <button type="button" onClick={() => { leave(); showSoon(SOON_ACTIONS.criarConta); }} className="cursor-pointer rounded-full border border-white/30 py-3.5 text-center">Criar Conta</button>
           </div>
         </div>,
         document.body,

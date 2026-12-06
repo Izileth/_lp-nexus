@@ -3,11 +3,13 @@ import { PROGRAMAS } from "../types/data";
 import { Flip, gsap, MQ, useGSAP } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Arrow, Eyebrow, h2, section, wrap } from "./ui/Ui";
+import { useSoonNotice } from "./ui/soonNoticeContext";
 
 type Props = { active: number; onSelect: (i: number) => void };
 
 export default function Programas({ active, onSelect }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const showSoon = useSoonNotice();
 
   // Reorganiza os painéis com Flip quando o programa ativo muda
   useGSAP(
@@ -49,6 +51,14 @@ export default function Programas({ active, onSelect }: Props) {
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:flex lg:h-[560px] lg:gap-3">
           {PROGRAMAS.map((p, i) => (
             <a key={p.title} data-card data-flip-id={p.title} href="#planos" onPointerEnter={(e) => e.pointerType === "mouse" && onSelect(i)} onFocus={() => onSelect(i)}
+              onClick={(e) => {
+                e.preventDefault();
+                showSoon({
+                  badge: "Em breve",
+                  title: `Trilha ${p.title}`,
+                  description: `O conteúdo completo da trilha ${p.title} estará disponível em breve no Nucleo.`,
+                });
+              }}
               className="group relative flex aspect-[4/5] min-w-0 flex-col justify-end overflow-hidden rounded-2xl bg-coal p-6 lg:aspect-auto lg:flex-1 lg:data-[active=true]:flex-[2.8]">
               <div data-reveal="clip" className="absolute inset-0">
                 <img src={p.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-[filter] duration-700 lg:grayscale lg:group-data-[active=true]:grayscale-0" />

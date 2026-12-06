@@ -3,9 +3,11 @@ import { IMAGES, JORNADA } from "../types/data";
 import { gsap, MQ, useGSAP } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
+import { SOON_ACTIONS, useSoonNotice } from "./ui/soonNoticeContext";
 
 export default function Jornada() {
   const ref = useRef<HTMLElement>(null);
+  const showSoon = useSoonNotice();
 
   // A linha de progresso avança com a rolagem e acende cada etapa
   useGSAP(
@@ -64,7 +66,7 @@ export default function Jornada() {
           <img data-parallax="8" src={IMAGES.comunidade} alt="Homens reunidos em volta de uma mesa" loading="lazy" className="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover" />
           <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/40 to-transparent p-6 sm:p-10">
             <KineticHeading as="h3" text="Sozinho você começa. Em irmandade você sustenta." className="max-w-2xl text-2xl leading-tight sm:text-4xl" />
-            <Button href="#planos" className="mt-6 self-start px-8 py-3.5 text-sm">Entrar na comunidade</Button>
+            <Button onClick={() => showSoon(SOON_ACTIONS.comunidade)} className="mt-6 self-start px-8 py-3.5 text-sm">Entrar na comunidade</Button>
           </div>
         </div>
       </div>

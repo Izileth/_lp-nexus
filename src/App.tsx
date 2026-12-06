@@ -12,6 +12,7 @@ import Jornada from "./components/Jornada";
 import Pilares from "./components/Pilares";
 import Programas from "./components/Programas";
 import Sobre from "./components/Sobre";
+import { SoonNoticeProvider } from "./components/ui/SoonNotice";
 
 export default function App() {
   const root = useRef<HTMLDivElement>(null);
@@ -49,22 +50,24 @@ export default function App() {
   }, []);
 
   return (
-    <div ref={root} data-loading="">
-      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-ink">Pular para o conteúdo</a>
-      <Header ready={ready} onProgram={setProgram} onMenu={onMenu} />
-      <div ref={page}>
-        <main id="conteudo">
-          <Hero introDone={introDone} />
-          <Pilares />
-          <Programas active={program} onSelect={setProgram} />
-          <Jornada />
-          <Sobre />
-          <Acesso />
-          <Perguntas />
-          <Chamada />
-        </main>
-        <Rodape />
+    <SoonNoticeProvider>
+      <div ref={root} data-loading="">
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-ink">Pular para o conteúdo</a>
+        <Header ready={ready} onProgram={setProgram} onMenu={onMenu} />
+        <div ref={page}>
+          <main id="conteudo">
+            <Hero introDone={introDone} />
+            <Pilares />
+            <Programas active={program} onSelect={setProgram} />
+            <Jornada />
+            <Sobre />
+            <Acesso />
+            <Perguntas />
+            <Chamada />
+          </main>
+          <Rodape />
+        </div>
       </div>
-    </div>
+    </SoonNoticeProvider>
   );
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { NAV, PROGRAMAS } from "../../types/data";
 import { gsap, ScrollTrigger, useGSAP, prefersReduced } from "../../motion/gsap";
 import { Button, Logo } from "../ui/Ui";
+import { SOON_ACTIONS, useSoonNotice } from "../ui/soonNoticeContext";
 import MobileMenu from "./MobileMenu";
 import ProgramsDropdown from "../ProgramsDropdown";
 
@@ -52,6 +53,7 @@ export default function Header({ ready, onProgram, onMenu }: Props) {
   const active = useActiveSection();
   const setHover = useIndicator(nav, active, ready);
   const [solid, setSolid] = useState(false);
+  const showSoon = useSoonNotice();
 
   useGSAP(() => {
     const update = (self: ScrollTrigger) => setSolid(self.scroll() > 40);
@@ -78,8 +80,8 @@ export default function Header({ ready, onProgram, onMenu }: Props) {
         </nav>
 
         <div className="hidden items-center justify-end gap-3 sm:ml-auto sm:mr-3 sm:flex lg:m-0 lg:gap-4">
-          <div data-intro="nav"><Button href="#planos" className="px-5 py-2.5 text-[13px] lg:px-[1.7vw] lg:py-[.75vw] lg:text-[clamp(.75rem,1.1vw,1rem)]">Entrar</Button></div>
-          <div data-intro="nav"><Button href="#planos" tone="dark" className="px-5 py-2.5 text-[13px] lg:px-[1.7vw] lg:py-[.75vw] lg:text-[clamp(.75rem,1.1vw,1rem)]">Criar Conta</Button></div>
+          <div data-intro="nav"><Button onClick={() => showSoon(SOON_ACTIONS.entrar)} className="px-5 py-2.5 text-[13px] lg:px-[1.7vw] lg:py-[.75vw] lg:text-[clamp(.75rem,1.1vw,1rem)]">Entrar</Button></div>
+          <div data-intro="nav"><Button onClick={() => showSoon(SOON_ACTIONS.criarConta)} tone="dark" className="px-5 py-2.5 text-[13px] lg:px-[1.7vw] lg:py-[.75vw] lg:text-[clamp(.75rem,1.1vw,1rem)]">Criar Conta</Button></div>
         </div>
 
         <div data-intro="nav" className="lg:hidden"><MobileMenu active={active} onToggle={onMenu} /></div>

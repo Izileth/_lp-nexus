@@ -4,12 +4,14 @@ import { SLIDES } from "../types/data";
 import { useMentorCarousel } from "../motion/useMentorCarousel";
 import { gsap, MQ, SplitText, useGSAP } from "../motion/gsap";
 import { Arrow, Button } from "./ui/Ui";
+import { SOON_ACTIONS, useSoonNotice } from "./ui/soonNoticeContext";
 
 const control = "grid size-9 place-items-center rounded-full transition-colors hover:bg-white/15";
 
 export default function Hero({ introDone }: { introDone: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const { index, go, step, playing, toggle } = useMentorCarousel(ref, SLIDES.length, introDone);
+  const showSoon = useSoonNotice();
   preload(SLIDES[0].image, { as: "image", fetchPriority: "high" });
 
   // SplitText do título (por linha) e da marca (por letra)
@@ -94,7 +96,7 @@ export default function Hero({ introDone }: { introDone: boolean }) {
         </p>
         <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-7 lg:mt-[min(3.4vw,4svh)] lg:gap-[3vw]">
           <div data-intro="cta" className="grid">
-            <Button href="#planos" className="px-8 py-3.5 text-sm lg:px-[3.3vw] lg:py-[1.2vw] lg:text-[clamp(.875rem,1.25vw,1.15rem)]">Começar Agora</Button>
+            <Button onClick={() => showSoon(SOON_ACTIONS.comecar)} className="px-8 py-3.5 text-sm lg:px-[3.3vw] lg:py-[1.2vw] lg:text-[clamp(.875rem,1.25vw,1.15rem)]">Começar Agora</Button>
           </div>
           <div data-intro="cta">
             <a href="#programas" className="group flex items-center justify-center gap-4 py-2 text-sm lg:text-[clamp(.875rem,1.25vw,1.15rem)]">

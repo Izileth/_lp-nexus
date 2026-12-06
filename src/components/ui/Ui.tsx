@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 
 export function Logo() {
   return (
@@ -15,19 +15,28 @@ export function Logo() {
   );
 }
 
-type ButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & { children: string; tone?: "light" | "dark" };
+type SharedButtonProps = { children: string; tone?: "light" | "dark"; className?: string };
+type AnchorButtonProps = SharedButtonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+type NativeButtonProps = SharedButtonProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
+type ButtonProps = AnchorButtonProps | NativeButtonProps;
 
 /** Botão com troca de texto vertical no hover/foco */
 export function Button({ children, tone = "light", className = "", ...props }: ButtonProps) {
   const colors = tone === "light" ? "bg-white text-ink" : "bg-ink text-white ring-1 ring-inset ring-white/20";
-  return (
-    <a {...props} className={`group/btn inline-flex justify-center overflow-hidden rounded-full font-semibold transition-transform duration-300 active:scale-[.97] ${colors} ${className}`}>
-      <span className="relative block overflow-hidden whitespace-nowrap leading-[1.4]">
-        <span className="block transition-transform duration-500 ease-[cubic-bezier(.76,0,.18,1)] group-hover/btn:-translate-y-full group-focus-visible/btn:-translate-y-full">{children}</span>
-        <span aria-hidden="true" className="absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(.76,0,.18,1)] group-hover/btn:translate-y-0 group-focus-visible/btn:translate-y-0">{children}</span>
-      </span>
-    </a>
+  const classes = `group/btn inline-flex cursor-pointer justify-center overflow-hidden rounded-full font-semibold transition-transform duration-300 active:scale-[.97] ${colors} ${className}`;
+  const label = (
+    <span className="relative block overflow-hidden whitespace-nowrap leading-[1.4]">
+      <span className="block transition-transform duration-500 ease-[cubic-bezier(.76,0,.18,1)] group-hover/btn:-translate-y-full group-focus-visible/btn:-translate-y-full">{children}</span>
+      <span aria-hidden="true" className="absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(.76,0,.18,1)] group-hover/btn:translate-y-0 group-focus-visible/btn:translate-y-0">{children}</span>
+    </span>
   );
+
+  if ("href" in props && props.href !== undefined) {
+    return <a {...props} className={classes}>{label}</a>;
+  }
+
+  const { type = "button", ...buttonProps } = props as NativeButtonProps;
+  return <button type={type} {...buttonProps} className={classes}>{label}</button>;
 }
 
 export function Arrow({ className = "" }: { className?: string }) {

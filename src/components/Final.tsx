@@ -2,6 +2,7 @@ import { FAQ, IMAGES, NAV } from "../types/data";
 import { ScrollTrigger } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Button, Eyebrow, h2, Logo, section, wrap } from "./ui/Ui";
+import { SOON_ACTIONS, useSoonNotice } from "./ui/soonNoticeContext";
 
 export function Perguntas() {
   return (
@@ -28,6 +29,7 @@ export function Perguntas() {
 }
 
 export function Chamada() {
+  const showSoon = useSoonNotice();
   return (
     <section className="relative overflow-hidden py-28 text-center lg:py-44">
       <img data-parallax="9" src={IMAGES.cta} alt="" loading="lazy" className="absolute inset-x-0 -top-[12%] h-[124%] w-full object-cover" />
@@ -39,7 +41,7 @@ export function Chamada() {
         </h2>
         <p data-reveal="up" className="mx-auto mt-6 max-w-md text-lg text-white/80">O primeiro passo é decidir. O resto é constância.</p>
         <div data-reveal="up" className="mt-9">
-          <Button href="#planos" className="px-10 py-4 text-sm">Começar Agora</Button>
+          <Button onClick={() => showSoon(SOON_ACTIONS.comecar)} className="px-10 py-4 text-sm">Começar Agora</Button>
         </div>
       </div>
     </section>
