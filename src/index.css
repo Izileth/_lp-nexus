@@ -13,12 +13,52 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: var(--color-ink);
+    scrollbar-gutter: stable;
+  }
   body { @apply bg-ink font-sans text-white antialiased; }
   a:focus-visible, button:focus-visible, summary:focus-visible {
     outline: 2px solid white;
     outline-offset: 3px;
   }
+}
+
+/* Barra de rolagem nativa personalizada (sem wrapper customizado para preservar o ScrollTrigger) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.22) var(--color-ink);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(255 255 255 / 0.2);
+  border-radius: 9999px;
+  border: 2px solid var(--color-ink);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(255 255 255 / 0.38);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--color-crimson);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-ink);
 }
 
 /* Tipografia larga e pesada, como na referência */
