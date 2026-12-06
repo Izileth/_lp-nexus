@@ -71,8 +71,8 @@ export const PLANOS = [
 ];
 
 export const FAQ = [
-  { q: "Para quem é a Nexus?", a: "Para homens que querem evoluir com método, estejam começando agora ou buscando o próximo nível." },
+  { q: "Para quem é o Nucleo?", a: "Para homens que querem evoluir com método, estejam começando agora ou buscando o próximo nível." },
   { q: "Quanto tempo preciso por dia?", a: "A jornada foi pensada para blocos de 30 a 45 minutos, que você encaixa na sua rotina." },
   { q: "Posso cancelar quando quiser?", a: "Sim. O plano mensal pode ser cancelado antes da próxima renovação." },
-  { q: "A Nexus substitui acompanhamento profissional?", a: "Não. Para saúde física ou mental, mantenha o acompanhamento de profissionais habilitados." },
+  { q: "O Nucleo substitui acompanhamento profissional?", a: "Não. Para saúde física ou mental, mantenha o acompanhamento de profissionais habilitados." },
 ];

@@ -1,4 +1,4 @@
-# Nexus — site (React + TypeScript + Tailwind CSS v4)
+# Nucleo — site (React + TypeScript + Tailwind CSS v4)
 
 Requer Node 20.19+ ou 22.12+.
 

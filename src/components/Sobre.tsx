@@ -19,10 +19,10 @@ export default function Sobre() {
           </div>
         </div>
         <div className="lg:py-16">
-          <Eyebrow dark chapter="04" label="Sobre a Nexus" />
+          <Eyebrow dark chapter="04" label="Sobre o Nucleo" />
           <KineticHeading variant="scrub" text="Nenhum homem evolui por acaso" className={h2} />
           <p data-reveal="up" className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
-            A Nexus é uma aceleradora de desenvolvimento e inspiração masculina. Unimos método, mentoria e comunidade para transformar intenção em rotina e rotina em resultado.
+            O Nucleo é uma aceleradora de desenvolvimento e inspiração masculina. Unimos método, mentoria e comunidade para transformar intenção em rotina e rotina em resultado.
           </p>
           <dl className="mt-10 border-t border-ink/15 lg:mt-24">
             {VALORES.map(([term, desc]) => (

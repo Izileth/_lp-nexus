@@ -2,14 +2,14 @@ import type { AnchorHTMLAttributes } from "react";
 
 export function Logo() {
   return (
-    <a href="#inicio" className="flex items-center gap-2.5 lg:gap-3" aria-label="Nexus Academy — início">
+    <a href="#inicio" className="flex items-center gap-2.5 lg:gap-3" aria-label="Nucleo Academy — início">
       <svg viewBox="0 0 44 64" className="h-11 w-auto lg:h-[clamp(2.75rem,4.4vw,4.25rem)]" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
         <path d="M5 12 4 2l9 5 9-6 9 6 9-5-1 10z" fill="currentColor" stroke="none" />
         <path d="M3 17h38v28L22 61 3 45z" />
         <path d="M12 42V25l20 17V25" strokeWidth="4" />
       </svg>
       <span className="text-[13px] font-medium uppercase leading-[1.15] tracking-wide lg:text-[clamp(.875rem,1.35vw,1.3rem)]">
-        Nexus<br />Academy
+        Nucleo<br />Academy
       </span>
     </a>
   );

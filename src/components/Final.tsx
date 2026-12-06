@@ -57,7 +57,7 @@ export function Rodape() {
         {/* Troque pelo seu e-mail real */}
         <a href="mailto:contato@seudominio.com.br" className="text-sm text-white/70 hover:text-white">contato@seudominio.com.br</a>
       </div>
-      <p className={`${wrap} mt-10 text-xs text-white/40`}>© {new Date().getFullYear()} Nexus. Todos os direitos reservados.</p>
+      <p className={`${wrap} mt-10 text-xs text-white/40`}>© {new Date().getFullYear()} Nucleo. Todos os direitos reservados.</p>
     </footer>
   );
 }

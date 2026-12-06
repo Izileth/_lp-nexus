@@ -22,9 +22,9 @@ export function Sobre() {
       <div className={`${wrap} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
         <img src={IMAGES.manifesto} alt="Homem no topo de uma montanha" loading="lazy" className="aspect-[4/3] w-full rounded-2xl bg-neutral-300 object-cover lg:aspect-[4/5]" />
         <div>
-          <Heading dark eyebrow="Sobre a Nexus" title="Nenhum homem evolui por acaso" />
+          <Heading dark eyebrow="Sobre o Nucleo" title="Nenhum homem evolui por acaso" />
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
-            A Nexus é uma aceleradora de desenvolvimento e inspiração masculina. Unimos método, mentoria e comunidade para transformar intenção em rotina e rotina em resultado.
+            O Nucleo é uma aceleradora de desenvolvimento e inspiração masculina. Unimos método, mentoria e comunidade para transformar intenção em rotina e rotina em resultado.
           </p>
           <dl className="mt-10 divide-y divide-ink/15 border-y border-ink/15">
             {[
@@ -169,7 +169,7 @@ export function Rodape() {
         {/* Troque pelo seu e-mail real */}
         <a href="mailto:contato@seudominio.com.br" className="text-sm text-white/70 hover:text-white">contato@seudominio.com.br</a>
       </div>
-      <p className={`${wrap} mt-10 text-xs text-white/40`}>© {new Date().getFullYear()} Nexus. Todos os direitos reservados.</p>
+      <p className={`${wrap} mt-10 text-xs text-white/40`}>© {new Date().getFullYear()} Nucleo. Todos os direitos reservados.</p>
     </footer>
   );
 }
