@@ -38,7 +38,7 @@ export default function ProgramsDropdown({ items, onSelect }: { items: string[];
 
   return (
     <div ref={ref} className="relative" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
-      <button ref={button} type="button" aria-expanded={open} aria-controls={id} aria-label="Ver lista de programas" onClick={() => setOpen(!open)} className="grid size-7 place-items-center text-white/70 hover:text-white">
+      <button ref={button} type="button" aria-expanded={open} aria-controls={id} aria-label="Ver lista de frentes" onClick={() => setOpen(!open)} className="grid size-7 place-items-center text-white/70 hover:text-white">
         <svg viewBox="0 0 12 12" className={`size-3 transition-transform duration-300 ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
       </button>
       <ul id={id} className="invisible absolute right-0 top-full mt-3 w-52 border-t-2 border-crimson bg-ink py-2 shadow-2xl">

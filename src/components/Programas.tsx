@@ -32,13 +32,13 @@ export default function Programas({ active, onSelect }: Props) {
 
   return (
     <section ref={ref} id="programas" className={`relative overflow-hidden ${section}`}>
-      <p aria-hidden="true" data-drift="14" className="outline-word display pointer-events-none absolute left-0 top-6 whitespace-nowrap text-[22vw] leading-none">Evolução</p>
+      <p aria-hidden="true" data-drift="14" className="outline-word display pointer-events-none absolute left-0 top-6 whitespace-nowrap text-[22vw] leading-none">Domínio</p>
       <div className={`${wrap} relative`}>
         <Eyebrow chapter="02" label="Programas" />
-        <KineticHeading text="Quatro frentes. Um homem completo." className={`max-w-3xl ${h2}`} />
+        <KineticHeading text="Quatro frentes para governar a si mesmo." className={`max-w-3xl ${h2}`} />
 
         <div className="mt-12 hidden lg:block">
-          <div className="grid grid-cols-4" role="group" aria-label="Escolher programa">
+          <div className="grid grid-cols-4" role="group" aria-label="Escolher frente">
             {PROGRAMAS.map((p, i) => (
               <button key={p.title} type="button" aria-pressed={i === active} onClick={() => onSelect(i)} className={`display flex items-baseline gap-3 pb-4 text-left text-sm transition-colors ${i === active ? "text-white" : "text-white/45 hover:text-white"}`}>
                 <span className="text-[10px]">0{i + 1}</span>{p.title}
@@ -55,8 +55,8 @@ export default function Programas({ active, onSelect }: Props) {
                 e.preventDefault();
                 showSoon({
                   badge: "Em breve",
-                  title: `Trilha ${p.title}`,
-                  description: `O conteúdo completo da trilha ${p.title} estará disponível em breve no Nucleo.`,
+                  title: `Frente ${p.title}`,
+                  description: `Os conteúdos, métodos e ferramentas da frente ${p.title} estão em preparação no Nucleo.`,
                 });
               }}
               className="group relative flex aspect-[4/5] min-w-0 flex-col justify-end overflow-hidden rounded-2xl bg-coal p-6 lg:aspect-auto lg:flex-1 lg:data-[active=true]:flex-[2.8]">
@@ -68,7 +68,7 @@ export default function Programas({ active, onSelect }: Props) {
                 <h3 className="display text-2xl lg:text-lg lg:group-data-[active=true]:text-4xl xl:text-xl">{p.title}</h3>
                 <div className="lg:invisible lg:h-0 lg:group-data-[active=true]:visible lg:group-data-[active=true]:h-auto">
                   <p data-detail className="mt-2 max-w-sm text-sm leading-relaxed text-white/75">{p.text}</p>
-                  <span data-detail className="mt-5 flex items-center gap-3 text-sm font-medium">Ver trilha <Arrow className="transition-transform group-hover:translate-x-1" /></span>
+                  <span data-detail className="mt-5 flex items-center gap-3 text-sm font-medium">Explorar frente <Arrow className="transition-transform group-hover:translate-x-1" /></span>
                 </div>
               </div>
             </a>

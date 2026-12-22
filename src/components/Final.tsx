@@ -36,10 +36,10 @@ export function Chamada() {
       <div className="absolute inset-0 bg-ink/65" />
       <div className={`${wrap} relative`}>
         <h2 className="display text-[clamp(2.25rem,8vw,6.5rem)] leading-[0.95]">
-          <span data-drift="-7" className="block">Sua melhor</span>
-          <span data-drift="7" className="block">versão espera</span>
+          <span data-drift="-7" className="block">Mais clareza</span>
+          <span data-drift="7" className="block">mais domínio</span>
         </h2>
-        <p data-reveal="up" className="mx-auto mt-6 max-w-md text-lg text-white/80">O primeiro passo é decidir. O resto é constância.</p>
+        <p data-reveal="up" className="mx-auto mt-6 max-w-md text-lg text-white/80">Desenvolva a capacidade de escolher com consciência, um passo de cada vez.</p>
         <div data-reveal="up" className="mt-9">
           <Button onClick={() => showSoon(SOON_ACTIONS.comecar)} className="px-10 py-4 text-sm">Começar Agora</Button>
         </div>

@@ -42,37 +42,38 @@ export type Slide = {
 };
 
 export const SLIDES: Slide[] = [
-  { image: IMAGES.hero[0], tag: "Mentor em destaque", name: "Mentor Alfa", place: "Fortaleza, CE", position: "object-center" },
-  { image: IMAGES.hero[1], tag: "Trilha em destaque", name: "Presença", place: "Online e ao vivo", position: "object-center" },
-  { image: IMAGES.hero[2], tag: "Desafio em destaque", name: "O Cume", place: "Jornada de 90 dias", position: "object-center" },
+  { image: IMAGES.hero[0], tag: "Fundamento", name: "Domínio Próprio", place: "Base da transformação", position: "object-center" },
+  { image: IMAGES.hero[1], tag: "Foco principal", name: "Clareza Mental", place: "Pensamentos e emoções", position: "object-center" },
+  { image: IMAGES.hero[2], tag: "Prática contínua", name: "Autogoverno", place: "Impulsos e hábitos", position: "object-center" },
 ];
 
-export const PILARES = ["Disciplina", "Coragem", "Propósito", "Legado", "Foco", "Honra"];
+export const PILARES = ["Clareza", "Presença", "Domínio", "Constância", "Direção", "Autonomia"];
 
 export const PROGRAMAS = [
-  { title: "Corpo", text: "Treino, sono e energia para sustentar uma rotina de alta exigência.", image: IMAGES.programas.corpo },
-  { title: "Mente", text: "Foco, leitura e inteligência emocional para decidir com clareza.", image: IMAGES.programas.mente },
-  { title: "Carreira", text: "Liderança, finanças e negócios para construir com autonomia.", image: IMAGES.programas.carreira },
-  { title: "Propósito", text: "Valores, relações e direção para saber por que você levanta.", image: IMAGES.programas.proposito },
+  { title: "Mente", text: "Compreenda padrões de pensamento para decidir com mais clareza e menos ruído mental.", image: IMAGES.programas.mente },
+  { title: "Emoções", text: "Reconheça o que você sente e desenvolva equilíbrio diante da pressão do dia a dia.", image: IMAGES.programas.proposito },
+  { title: "Impulsos", text: "Crie espaço entre o estímulo e a reação para retomar o controle das suas escolhas.", image: IMAGES.programas.corpo },
+  { title: "Hábitos", text: "Transforme intenções em comportamentos consistentes, sustentados por método e rotina.", image: IMAGES.programas.carreira },
 ];
 
 export const JORNADA = [
-  { phase: "Dias 1–15", title: "Diagnóstico", text: "Mapeie onde você está em corpo, mente, carreira e relações." },
-  { phase: "Dias 16–45", title: "Fundação", text: "Instale poucos hábitos inegociáveis e acompanhe cada um." },
-  { phase: "Dias 46–75", title: "Aceleração", text: "Aumente a carga com desafios semanais e mentoria em grupo." },
-  { phase: "Dias 76–90", title: "Legado", text: "Consolide resultados e desenhe o próximo ciclo." },
+  { phase: "Etapa 01", title: "Consciência", text: "Observe como pensamentos, emoções e gatilhos influenciam suas decisões e sua rotina." },
+  { phase: "Etapa 02", title: "Estrutura", text: "Defina prioridades reais e organize poucos hábitos viáveis com métodos e ferramentas práticas." },
+  { phase: "Etapa 03", title: "Prática", text: "Aplique o processo no dia a dia, ajustando escolhas diante de impulsos e desafios reais." },
+  { phase: "Etapa 04", title: "Consistência", text: "Revise o que funcionou, consolide avanços e mantenha um ciclo contínuo de autogoverno." },
 ];
 
-// Valores ilustrativos: ajuste para a sua oferta real.
+// Valores e itens ilustrativos: confirme preço, entregáveis e condições reais antes de publicar.
 export const PLANOS = [
-  { name: "Essencial", price: "49", featured: false, perks: ["Trilhas fundamentais", "Rastreador de hábitos", "Comunidade aberta"] },
-  { name: "Premium", price: "97", featured: true, perks: ["Todas as trilhas", "Mentorias em grupo ao vivo", "Desafio de 90 dias", "Comunidade fechada"] },
-  { name: "Elite", price: "297", featured: false, perks: ["Tudo do Premium", "Mentoria individual mensal", "Encontros presenciais"] },
+  { name: "Essencial", price: "49", featured: false, perks: ["Conteúdos fundamentais", "Ferramentas práticas de rotina", "Acesso à plataforma"] },
+  { name: "Premium", price: "97", featured: true, perks: ["Todas as frentes de conteúdo", "Métodos guiados de aplicação", "Ferramentas completas", "Atualizações do ecossistema"] },
+  { name: "Elite", price: "297", featured: false, perks: ["Tudo do Premium", "Acompanhamento direcionado", "Materiais complementares"] },
 ];
 
 export const FAQ = [
-  { q: "Para quem é o Nucleo?", a: "Para homens que querem evoluir com método, estejam começando agora ou buscando o próximo nível." },
-  { q: "Quanto tempo preciso por dia?", a: "A jornada foi pensada para blocos de 30 a 45 minutos, que você encaixa na sua rotina." },
-  { q: "Posso cancelar quando quiser?", a: "Sim. O plano mensal pode ser cancelado antes da próxima renovação." },
-  { q: "O Nucleo substitui acompanhamento profissional?", a: "Não. Para saúde física ou mental, mantenha o acompanhamento de profissionais habilitados." },
+  { q: "Para quem é o Nucleo?", a: "Para pessoas que buscam desenvolver domínio próprio com clareza e método — para sair do piloto automático e governar melhor pensamentos, emoções e hábitos." },
+  { q: "O que significa domínio próprio na prática?", a: "É a capacidade de perceber o que você pensa e sente antes de agir por impulso, sustentando escolhas conscientes e comportamentos alinhados ao que importa." },
+  { q: "Quanto tempo preciso dedicar por dia?", a: "A proposta foi pensada para caber na rotina real, com práticas objetivas que podem ser aplicadas em blocos curtos ao longo do dia." },
+  { q: "Como funcionam o acesso e o cancelamento?", a: "As condições de acesso, prazos, formatos de entrega e política de cancelamento serão detalhados na abertura oficial de cada produto ou plano." },
+  { q: "O Nucleo substitui acompanhamento profissional?", a: "Não. O Nucleo é um ecossistema de desenvolvimento pessoal focado em conhecimento, métodos e ferramentas práticas. Para saúde física ou mental, mantenha o acompanhamento de profissionais habilitados." },
 ];

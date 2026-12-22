@@ -42,7 +42,7 @@ export default function Jornada() {
     <section ref={ref} id="jornada" className={`overflow-hidden bg-coal ${section}`}>
       <div className={wrap}>
         <Eyebrow chapter="03" label="A jornada" />
-        <KineticHeading variant="slide" text="90 dias para mudar de nível" className={`max-w-3xl ${h2}`} />
+        <KineticHeading variant="slide" text="Da consciência à constância" className={`max-w-3xl ${h2}`} />
 
         <div data-steps className="relative mt-14">
           <div aria-hidden="true" className="absolute bottom-0 left-[5px] top-0 w-px bg-white/15 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[5px] lg:h-px lg:w-auto">
@@ -65,8 +65,8 @@ export default function Jornada() {
         <div data-reveal="clip" className="relative mt-20 h-[420px] overflow-hidden rounded-2xl bg-ink lg:h-[520px]">
           <img data-parallax="8" src={IMAGES.comunidade} alt="Homens reunidos em volta de uma mesa" loading="lazy" className="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover" />
           <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/40 to-transparent p-6 sm:p-10">
-            <KineticHeading as="h3" text="Sozinho você começa. Em irmandade você sustenta." className="max-w-2xl text-2xl leading-tight sm:text-4xl" />
-            <Button onClick={() => showSoon(SOON_ACTIONS.comunidade)} className="mt-6 self-start px-8 py-3.5 text-sm">Entrar na comunidade</Button>
+            <KineticHeading as="h3" text="Clareza para decidir. Estrutura para sustentar." className="max-w-2xl text-2xl leading-tight sm:text-4xl" />
+            <Button onClick={() => showSoon(SOON_ACTIONS.comunidade)} className="mt-6 self-start px-8 py-3.5 text-sm">Conhecer o ecossistema</Button>
           </div>
         </div>
       </div>

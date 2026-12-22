@@ -22,15 +22,15 @@ export function Sobre() {
       <div className={`${wrap} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
         <img src={IMAGES.manifesto} alt="Homem no topo de uma montanha" loading="lazy" className="aspect-[4/3] w-full rounded-2xl bg-neutral-300 object-cover lg:aspect-[4/5]" />
         <div>
-          <Heading dark eyebrow="Sobre o Nucleo" title="Nenhum homem evolui por acaso" />
+          <Heading dark eyebrow="Sobre o Nucleo" title="Transformação começa no domínio próprio" />
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
-            O Nucleo é uma aceleradora de desenvolvimento e inspiração masculina. Unimos método, mentoria e comunidade para transformar intenção em rotina e rotina em resultado.
+            O Nucleo é um ecossistema de desenvolvimento pessoal fundamentado no domínio próprio. Reunimos conhecimento, métodos, ferramentas e produtos para ajudar você a compreender e governar pensamentos, emoções, impulsos e comportamentos.
           </p>
           <dl className="mt-10 divide-y divide-ink/15 border-y border-ink/15">
             {[
-              ["Método", "Um plano claro, com metas semanais que você consegue medir."],
-              ["Mentoria", "Direção de quem ajuda você a enxergar o próximo passo."],
-              ["Irmandade", "Homens que cobram, apoiam e celebram a evolução uns dos outros."],
+              ["Conhecimento", "Conteúdo claro para compreender padrões de pensamento, emoções e comportamentos."],
+              ["Métodos", "Processos objetivos para organizar prioridades, escolhas e rotina no dia a dia."],
+              ["Ferramentas", "Recursos práticos que apoiam a aplicação contínua em diferentes etapas."],
             ].map(([term, desc]) => (
               <div key={term} className="grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
                 <dt className="display text-sm">{term}</dt>
@@ -48,7 +48,7 @@ export function Programas() {
   return (
     <section id="programas" className={section}>
       <div className={wrap}>
-        <Heading eyebrow="Programas" title="Quatro frentes. Um homem completo." />
+        <Heading eyebrow="Programas" title="Quatro frentes para governar a si mesmo." />
         <div className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {PROGRAMAS.map((p) => (
             <a key={p.title} href="#planos" className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-coal p-6">
@@ -57,7 +57,7 @@ export function Programas() {
               <div className="relative">
                 <h3 className="display text-2xl">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/75">{p.text}</p>
-                <span className="mt-5 flex items-center gap-3 text-sm font-medium">Ver trilha <Arrow className="transition-transform group-hover:translate-x-1" /></span>
+                <span className="mt-5 flex items-center gap-3 text-sm font-medium">Explorar frente <Arrow className="transition-transform group-hover:translate-x-1" /></span>
               </div>
             </a>
           ))}
@@ -71,7 +71,7 @@ export function Jornada() {
   return (
     <section id="jornada" className={`bg-coal ${section}`}>
       <div className={wrap}>
-        <Heading eyebrow="A jornada" title="90 dias para mudar de nível" />
+        <Heading eyebrow="A jornada" title="Da consciência à constância" />
         <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {JORNADA.map((j) => (
             <li key={j.title} className="border-t-2 border-crimson pt-6">
@@ -84,8 +84,8 @@ export function Jornada() {
         <div className="relative mt-20 overflow-hidden rounded-2xl">
           <img src={IMAGES.comunidade} alt="Homens reunidos em volta de uma mesa" loading="lazy" className="h-[420px] w-full bg-ink object-cover lg:h-[520px]" />
           <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/40 to-transparent p-6 sm:p-10">
-            <h3 className="display max-w-2xl text-2xl leading-tight sm:text-4xl">Sozinho você começa. Em irmandade você sustenta.</h3>
-            <a href="#planos" className="mt-6 self-start rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-ink">Entrar na comunidade</a>
+            <h3 className="display max-w-2xl text-2xl leading-tight sm:text-4xl">Clareza para decidir. Estrutura para sustentar.</h3>
+            <a href="#planos" className="mt-6 self-start rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-ink">Conhecer o ecossistema</a>
           </div>
         </div>
       </div>
@@ -150,8 +150,8 @@ export function Chamada() {
       <img src={IMAGES.cta} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
       <div className="absolute inset-0 bg-ink/65" />
       <div className={`${wrap} relative`}>
-        <h2 className="display text-[clamp(2.25rem,8vw,6.5rem)] leading-[0.9]">Sua melhor<br />versão espera</h2>
-        <p className="mx-auto mt-6 max-w-md text-lg text-white/80">O primeiro passo é decidir. O resto é constância.</p>
+        <h2 className="display text-[clamp(2.25rem,8vw,6.5rem)] leading-[0.9]">Mais clareza<br />mais domínio</h2>
+        <p className="mx-auto mt-6 max-w-md text-lg text-white/80">Desenvolva a capacidade de escolher com consciência, um passo de cada vez.</p>
         <a href="#planos" className="mt-9 inline-block rounded-full bg-white px-10 py-4 text-sm font-semibold text-ink transition hover:scale-[1.03]">Começar Agora</a>
       </div>
     </section>
