@@ -1,5 +1,6 @@
-import { DEPOIMENTOS, IMAGES, PILARES_CONFIANCA } from "../types/data";
+import { CARROSSEL_PROVAS, DEPOIMENTOS, PILARES_CONFIANCA } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
+import EditorialCarousel from "./ui/EditorialCarousel";
 import { Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 const RESERVADOS = ["Relato 01", "Relato 02", "Relato 03"];
@@ -17,13 +18,12 @@ export default function Provas() {
             </p>
           </div>
 
-          <div data-reveal="clip" className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-ink">
-            <img
-              data-parallax="6"
-              src={IMAGES.eixo.provas}
-              alt="Folhas e caneta perfeitamente alinhadas sobre mesa escura, simbolizando ordem, método e consistência"
-              loading="lazy"
-              className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+          <div data-reveal="up">
+            <EditorialCarousel
+              slides={CARROSSEL_PROVAS}
+              ariaLabel="Uso do Método EIXO pela equipe e rede"
+              aspect="16/9"
+              theme="dark"
             />
           </div>
         </div>

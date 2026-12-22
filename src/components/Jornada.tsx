@@ -1,7 +1,8 @@
 import { useRef } from "react";
-import { FLUXO_OPERACIONAL, IMAGES, JORNADA } from "../types/data";
+import { CARROSSEL_CELULAR, FLUXO_OPERACIONAL, IMAGES, JORNADA } from "../types/data";
 import { gsap, MQ, useGSAP } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
+import EditorialCarousel from "./ui/EditorialCarousel";
 import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 export default function Jornada() {
@@ -43,13 +44,12 @@ export default function Jornada() {
         <KineticHeading variant="slide" text="Acesse pelo celular e aplique no seu dia a dia" className={`max-w-3xl ${h2}`} />
 
         <div className="mt-12 grid gap-10 rounded-2xl border border-white/10 bg-coal p-6 sm:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
-          <div data-reveal="clip" className="relative aspect-[4/3] overflow-hidden rounded-xl bg-ink">
-            <img
-              data-parallax="6"
-              src={IMAGES.eixo.celular}
-              alt="Smartphone preto sobre mesa escura ao lado de caderno e caneta, simbolizando acesso simples no dia a dia"
-              loading="lazy"
-              className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+          <div data-reveal="up">
+            <EditorialCarousel
+              slides={CARROSSEL_CELULAR}
+              ariaLabel="Acesso ao Método EIXO pelo celular"
+              aspect="4/3"
+              theme="dark"
             />
           </div>
           <div>

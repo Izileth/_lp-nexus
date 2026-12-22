@@ -1,12 +1,13 @@
-import { BENEFICIOS, IMAGES } from "../types/data";
+import { BENEFICIOS, CARROSSEL_BENEFICIOS } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
+import EditorialCarousel from "./ui/EditorialCarousel";
 import { Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 export default function Beneficios() {
   return (
     <section id="beneficios" className={`overflow-hidden bg-coal ${section}`}>
       <div className={wrap}>
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
           <div>
             <Eyebrow chapter="04" label="Primeiros dias" />
             <KineticHeading variant="slide" text="O que pode começar a mudar nos primeiros 7 dias" className={`max-w-3xl ${h2}`} />
@@ -15,34 +16,43 @@ export default function Beneficios() {
             </p>
           </div>
 
-          <div data-reveal="clip" className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-ink">
-            <img
-              data-parallax="6"
-              src={IMAGES.eixo.beneficios}
-              alt="Composição escultórica minimalista com dois blocos alinhados por uma linha central vertical"
-              loading="lazy"
-              className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+          <div data-reveal="up">
+            <EditorialCarousel
+              slides={CARROSSEL_BENEFICIOS}
+              ariaLabel="Evolução inicial com o Método EIXO"
+              aspect="16/9"
+              theme="dark"
             />
           </div>
         </div>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
           {BENEFICIOS.map((b) => (
-            <article key={b.dimension} data-reveal="up" className="flex flex-col rounded-2xl border border-white/10 bg-ink p-7 lg:p-8">
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
-                <p className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-white/60">
-                  <span className="text-crimson">{b.number}</span>
-                  <span>{b.dimension}</span>
-                </p>
+            <article key={b.dimension} data-reveal="up" className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink">
+              <div className="relative aspect-[16/10] overflow-hidden bg-coal">
+                <img
+                  src={b.image}
+                  alt={b.alt}
+                  loading="lazy"
+                  className="size-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
                 {b.status && (
-                  <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-white/65">
+                  <span className="absolute right-4 top-4 rounded-full bg-black/60 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-white/80 backdrop-blur-sm">
                     {b.status}
                   </span>
                 )}
               </div>
-              <h3 className="display mt-6 text-xl leading-snug">{b.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">{b.text}</p>
-              <p className="mt-6 border-t border-white/10 pt-4 text-xs text-white/50">{b.impact}</p>
+
+              <div className="flex flex-1 flex-col p-7">
+                <p className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-white/60">
+                  <span className="text-crimson">{b.number}</span>
+                  <span>{b.dimension}</span>
+                </p>
+                <h3 className="display mt-4 text-xl leading-snug">{b.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">{b.text}</p>
+                <p className="mt-6 border-t border-white/10 pt-4 text-xs text-white/50">{b.impact}</p>
+              </div>
             </article>
           ))}
         </div>

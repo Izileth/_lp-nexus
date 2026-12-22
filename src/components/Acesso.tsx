@@ -1,5 +1,6 @@
-import { OFERTA_EIXO } from "../types/data";
+import { CARROSSEL_ACESSO, OFERTA_EIXO } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
+import EditorialCarousel from "./ui/EditorialCarousel";
 import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
 import { useSoonNotice } from "./ui/soonNoticeContext";
 
@@ -9,14 +10,23 @@ export default function Acesso() {
   return (
     <section id="planos" className={`overflow-hidden bg-bone text-ink ${section}`}>
       <div className={wrap}>
-        <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-end">
+        <div className="grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-14">
           <div>
             <Eyebrow dark chapter="08" label="Acesso ao Método EIXO" />
             <KineticHeading variant="slide" text="Produto único. Valor direto." className={`max-w-3xl ${h2}`} />
+            <p data-reveal="up" className="mt-6 max-w-md text-base leading-relaxed text-ink/70">
+              Sem planos confusos ou cobranças escondidas. O Método EIXO, da Nucleo Academy, está disponível em oferta única para aplicação prática no celular.
+            </p>
           </div>
-          <p data-reveal="up" className="max-w-md text-base leading-relaxed text-ink/70 lg:justify-self-end lg:pb-2">
-            Sem planos confusos ou cobranças escondidas. O Método EIXO, da Nucleo Academy, está disponível em oferta única.
-          </p>
+
+          <div data-reveal="up">
+            <EditorialCarousel
+              slides={CARROSSEL_ACESSO}
+              ariaLabel="Prévia visual do Método EIXO"
+              aspect="16/10"
+              theme="light"
+            />
+          </div>
         </div>
 
         <article

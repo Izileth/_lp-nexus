@@ -25,9 +25,180 @@ export const IMAGES = {
     celular: "/images/eixo-celular.jpg",
     provas: "/images/eixo-provas.jpg",
   },
+  galeria: {
+    escadaConcreto: unsplash("1452519264540-ad568c012856", 1200),
+    arquiteturaConcreto: unsplash("1741524916198-c1ddeaf89bc9", 1200),
+    mesaFoco: unsplash("1497032628192-86f99bcd76bc", 1200),
+    mesaLuz: unsplash("1764755932155-dabbee87df7e", 1200),
+    cadernoEscrita: unsplash("1434030216411-0b793f4b4173", 1200),
+    horizonteCalmo: unsplash("1494806465803-34e97e0ec1c0", 1200),
+    pedrasEquilibrio: unsplash("1758799819958-6bfece84708a", 1200),
+    pedrasMadeira: unsplash("1765490526233-8aa03da0cb5d", 1200),
+    celularEscuro: unsplash("1627659571191-a375af57df0f", 1200),
+    celularMesa: unsplash("1622799622659-25906a2cf2d2", 1200),
+    celularMao: unsplash("1632661674596-df8be070a5c5", 1200),
+    celularClose: unsplash("1726900303449-29d016b186ca", 1200),
+    equipeLaptop: unsplash("1522071820081-009f0129c71c", 1200),
+    equipeMesa: unsplash("1531482615713-2afd69097998", 1200),
+    equipeReuniao: unsplash("1517245386807-bb43f82c33c4", 1200),
+  },
   comunidade: unsplash("1540634759006-203f597e1a34", 1200),
   cta: unsplash("1762374008449-078f5155a225", 2000),
 };
+
+export const CARROSSEL_IDENTIFICACAO = [
+  {
+    image: IMAGES.eixo.identificacao,
+    tag: "Centro e direção",
+    title: "Alinhamento em meio ao ruído",
+    caption: "Reconhecer o que tira o foco é o primeiro movimento prático.",
+    alt: "Composição arquitetônica minimalista representando alinhamento, centro e direção",
+  },
+  {
+    image: IMAGES.galeria.escadaConcreto,
+    tag: "Padrões",
+    title: "Sair do ciclo repetitivo",
+    caption: "Quando o hábito se repete sem observação, a rotina parece girar no mesmo lugar.",
+    alt: "Escada espiral de concreto minimalista com geometria e sombras",
+  },
+  {
+    image: IMAGES.galeria.arquiteturaConcreto,
+    tag: "Estrutura",
+    title: "Clareza para começar",
+    caption: "Troque excesso de cobrança por passos simples e observáveis.",
+    alt: "Arquitetura em concreto com rampas e linhas geométricas",
+  },
+  {
+    image: IMAGES.galeria.mesaFoco,
+    tag: "Foco diário",
+    title: "Espaço para executar",
+    caption: "Menos distração ao redor, mais presença no que realmente importa.",
+    alt: "Mesa de trabalho organizada e minimalista voltada ao foco",
+  },
+];
+
+export const GALERIA_ROTINA = [
+  { image: IMAGES.galeria.mesaLuz, label: "Ambiente de foco", text: "Menos ruído visual e mental" },
+  { image: IMAGES.galeria.cadernoEscrita, label: "Registro consciente", text: "Observar antes de reagir" },
+  { image: IMAGES.galeria.horizonteCalmo, label: "Perspectiva", text: "Constância sem pressa irreal" },
+];
+
+export const CARROSSEL_BENEFICIOS = [
+  {
+    image: IMAGES.eixo.beneficios,
+    tag: "Eixo e equilíbrio",
+    title: "Menos reatividade sob pressão",
+    caption: "Criar espaço entre o impulso e a decisão fortalece o autocontrole.",
+    alt: "Composição escultórica minimalista com dois blocos alinhados por uma linha vertical",
+  },
+  {
+    image: IMAGES.galeria.pedrasEquilibrio,
+    tag: "Primeiros 7 dias",
+    title: "Marco inicial de presença",
+    caption: "Período em que foco e bem-estar podem começar a se manifestar — sem promessa universal.",
+    alt: "Pedras em equilíbrio sob luz suave representando serenidade e foco",
+  },
+  {
+    image: IMAGES.galeria.pedrasMadeira,
+    tag: "Autocontrole",
+    title: "Ritmo gradual e realista",
+    caption: "Pequenas práticas repetidas constroem base sem depender de euforia.",
+    alt: "Pilha de pedras equilibradas sobre superfície de madeira",
+  },
+  {
+    image: IMAGES.galeria.horizonteCalmo,
+    tag: "Direção",
+    title: "Clareza para conduzir escolhas",
+    caption: "Sair da dispersão para acompanhar o próprio progresso dia após dia.",
+    alt: "Horizonte de montanhas em atmosfera calma e equilibrada",
+  },
+];
+
+export const CARROSSEL_CELULAR = [
+  {
+    image: IMAGES.eixo.celular,
+    tag: "Guia simples",
+    title: "Acesso direto pelo celular",
+    caption: "Sem depender de recursos complexos para começar.",
+    alt: "Smartphone preto sobre mesa escura ao lado de caderno e caneta",
+  },
+  {
+    image: IMAGES.galeria.celularEscuro,
+    tag: "Na sua rotina",
+    title: "Consulta rápida no dia a dia",
+    caption: "Leve as orientações do Método EIXO com você em qualquer momento.",
+    alt: "Smartphone preto sobre superfície escura minimalista",
+  },
+  {
+    image: IMAGES.galeria.celularMesa,
+    tag: "Prática objetiva",
+    title: "Foco sem fricção",
+    caption: "Menos tempo procurando o que fazer, mais tempo aplicando.",
+    alt: "Mesa minimalista com smartphone sob iluminação suave",
+  },
+  {
+    image: IMAGES.galeria.celularMao,
+    tag: "Simplicidade",
+    title: "Direto ao ponto",
+    caption: "Feito para acompanhar sua rotina real em passos curtos.",
+    alt: "Pessoa segurando smartphone em cenário neutro e minimalista",
+  },
+];
+
+export const CARROSSEL_PROVAS = [
+  {
+    image: IMAGES.eixo.provas,
+    tag: "Estrutura real",
+    title: "Ordem e consistência na prática",
+    caption: "Método organizado para observação e aplicação cotidiana.",
+    alt: "Folhas e caneta alinhadas sobre mesa escura com marcador carmim",
+  },
+  {
+    image: IMAGES.galeria.equipeLaptop,
+    tag: "Equipe Nucleo Academy",
+    title: "Utilizado internamente pela equipe",
+    caption: "O método acompanha o dia a dia de quem apresenta a proposta.",
+    alt: "Equipe colaborando em torno de uma mesa com notebooks",
+  },
+  {
+    image: IMAGES.galeria.equipeMesa,
+    tag: "Rede",
+    title: "Compartilhado pela rede",
+    caption: "Distribuição real comunicada sem números ou taxas inventadas.",
+    alt: "Pessoas reunidas ao redor de mesa com cadernos e notebooks",
+  },
+  {
+    image: IMAGES.galeria.equipeReuniao,
+    tag: "Melhoria contínua",
+    title: "Observação e revisão constantes",
+    caption: "Espaço reservado para relatos verificáveis conforme validação.",
+    alt: "Reunião de equipe em ambiente moderno e minimalista",
+  },
+];
+
+export const CARROSSEL_ACESSO = [
+  {
+    image: IMAGES.galeria.celularClose,
+    tag: "Acesso prático",
+    title: "Leve o EIXO com você",
+    caption: "Guia simples direto no celular — oferta única por R$ 27,90.",
+    alt: "Close minimalista de smartphone sendo segurado na mão",
+  },
+  {
+    image: IMAGES.galeria.cadernoEscrita,
+    tag: "Aplicação real",
+    title: "Do guia para o cotidiano",
+    caption: "Práticas curtas para reduzir procrastinação e conter impulsos.",
+    alt: "Caderno e caneta para registro e organização pessoal",
+  },
+  {
+    image: IMAGES.eixo.identificacao,
+    tag: "Horizonte de 30 dias",
+    title: "Mais domínio e direção",
+    caption: "Um ciclo objetivo para transformar intenções em consistência.",
+    alt: "Arquitetura minimalista com pilar central iluminado",
+  },
+];
 
 export const NAV = [
   { label: "Início", href: "#inicio" },
@@ -116,6 +287,8 @@ export type Beneficio = {
   title: string;
   text: string;
   impact: string;
+  image: string;
+  alt: string;
 };
 
 export const BENEFICIOS: Beneficio[] = [
@@ -125,6 +298,8 @@ export const BENEFICIOS: Beneficio[] = [
     title: "Mais presença e bem-estar",
     text: "Nos primeiros dias, você já pode começar a perceber mudanças na forma como observa sua rotina, reagindo com mais calma a impulsos e pressão.",
     impact: "Percepção inicial — varia de pessoa para pessoa",
+    image: IMAGES.galeria.pedrasEquilibrio,
+    alt: "Pedras equilibradas em atmosfera calma e serena",
   },
   {
     number: "02",
@@ -133,6 +308,8 @@ export const BENEFICIOS: Beneficio[] = [
     title: "Alinhamento e centro",
     text: "Integrar foco, autocontrole e escolhas diárias sob o mesmo eixo para sair da sensação de dispersão e falta de direção.",
     impact: "Categoria do guia — definição final pendente",
+    image: IMAGES.galeria.escadaConcreto,
+    alt: "Geometria arquitetônica em concreto com eixo central",
   },
   {
     number: "03",
@@ -140,6 +317,8 @@ export const BENEFICIOS: Beneficio[] = [
     title: "Intenção virando ação",
     text: "Menos dependência da procrastinação e mais clareza para executar passos práticos e consistentes diretamente na sua rotina.",
     impact: "Aplicação objetiva no cotidiano",
+    image: IMAGES.galeria.cadernoEscrita,
+    alt: "Caderno aberto e caneta simbolizando execução prática diária",
   },
 ];
 

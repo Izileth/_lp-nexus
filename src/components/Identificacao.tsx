@@ -1,12 +1,13 @@
-import { IMAGES, PARA_QUEM_NAO, PARA_QUEM_SIM, SITUACOES } from "../types/data";
+import { CARROSSEL_IDENTIFICACAO, GALERIA_ROTINA, PARA_QUEM_NAO, PARA_QUEM_SIM, SITUACOES } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
+import EditorialCarousel from "./ui/EditorialCarousel";
 import { Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 export default function Identificacao() {
   return (
     <section id="para-quem" className={`overflow-hidden bg-bone text-ink ${section}`}>
       <div className={wrap}>
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
           <div>
             <Eyebrow dark chapter="02" label="O problema" />
             <KineticHeading variant="slide" text="Você sabe o que precisa fazer, mas trava na constância?" className={`max-w-3xl ${h2}`} />
@@ -15,13 +16,12 @@ export default function Identificacao() {
             </p>
           </div>
 
-          <div data-reveal="clip" className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-300">
-            <img
-              data-parallax="6"
-              src={IMAGES.eixo.identificacao}
-              alt="Composição arquitetônica minimalista representando alinhamento, centro e direção"
-              loading="lazy"
-              className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+          <div data-reveal="up">
+            <EditorialCarousel
+              slides={CARROSSEL_IDENTIFICACAO}
+              ariaLabel="Cenários de identificação do Método EIXO"
+              aspect="4/3"
+              theme="light"
             />
           </div>
         </div>
@@ -33,6 +33,24 @@ export default function Identificacao() {
               <h3 className="display mt-4 text-lg leading-snug">{s.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-ink/70">{s.text}</p>
             </article>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {GALERIA_ROTINA.map((g) => (
+            <figure key={g.label} data-reveal="up" className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-neutral-300">
+              <img
+                src={g.image}
+                alt={g.label}
+                loading="lazy"
+                className="size-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <p className="display text-xs tracking-wide">{g.label}</p>
+                <p className="mt-1 text-xs text-white/75">{g.text}</p>
+              </figcaption>
+            </figure>
           ))}
         </div>
 
