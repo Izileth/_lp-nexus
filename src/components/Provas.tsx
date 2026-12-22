@@ -1,4 +1,4 @@
-import { DEPOIMENTOS, PILARES_CONFIANCA } from "../types/data";
+import { DEPOIMENTOS, IMAGES, PILARES_CONFIANCA } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Eyebrow, h2, section, wrap } from "./ui/Ui";
 
@@ -8,14 +8,24 @@ export default function Provas() {
   return (
     <section id="provas" className={`overflow-hidden bg-coal ${section}`}>
       <div className={wrap}>
-        <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-end">
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
           <div>
             <Eyebrow chapter="07" label="Confiança e provas" />
-            <KineticHeading variant="slide" text="Clareza que sustenta a confiança" className={`max-w-3xl ${h2}`} />
+            <KineticHeading variant="slide" text="Um método usado por quem o apresenta" className={`max-w-3xl ${h2}`} />
+            <p data-reveal="up" className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
+              O Método EIXO é utilizado pela própria equipe da Nucleo Academy e já está sendo compartilhado pela sua rede. Mantemos compromisso com transparência: nenhum número, logo ou depoimento fictício é exibido.
+            </p>
           </div>
-          <p data-reveal="up" className="max-w-lg text-base leading-relaxed text-white/70 lg:justify-self-end lg:pb-2">
-            Na Nucleo Academy, confiança nasce da transparência: mostramos o que compõe o método e reservamos espaço apenas para relatos e evidências verificáveis.
-          </p>
+
+          <div data-reveal="clip" className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-ink">
+            <img
+              data-parallax="6"
+              src={IMAGES.eixo.provas}
+              alt="Folhas e caneta perfeitamente alinhadas sobre mesa escura, simbolizando ordem, método e consistência"
+              loading="lazy"
+              className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+            />
+          </div>
         </div>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -36,7 +46,7 @@ export default function Provas() {
           ))}
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+        <div className="mt-8 grid gap-5 lg:grid-cols-2">
           <div data-reveal="up" className="rounded-2xl border border-dashed border-white/15 bg-ink/50 p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="display text-sm">Garantia e política de reembolso</p>
@@ -45,19 +55,19 @@ export default function Provas() {
               </span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-white/65">
-              Prazo, requisitos, procedimento e exceções de reembolso serão exibidos aqui assim que definidos oficialmente antes da abertura do checkout.
+              Prazo, requisitos, procedimento e exceções de reembolso serão exibidos aqui assim que confirmados antes da abertura do checkout.
             </p>
           </div>
 
           <div data-reveal="up" className="rounded-2xl border border-dashed border-white/15 bg-ink/50 p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="display text-sm">Autoridade verificável</p>
+              <p className="display text-sm">Evidências e números verificáveis</p>
               <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-white/65">
-                A confirmar
+                Em curadoria
               </span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-white/65">
-              Especialistas, instituições ou parceiros só serão exibidos neste espaço mediante uso real, recomendação explícita ou associação verificável.
+              Dados sobre os primeiros 7 dias, volume de distribuição ou estudos de referência só serão publicados após validação documental.
             </p>
           </div>
         </div>
@@ -89,7 +99,7 @@ export default function Provas() {
                   <div>
                     <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-crimson">{slot}</p>
                     <p className="mt-4 text-sm leading-relaxed text-white/55">
-                      Espaço reservado para relato real e autorizado de participante, com contexto de uso e resultado percebido.
+                      Espaço reservado para relato real e autorizado de participante, com contexto de uso e percepção do Método EIXO.
                     </p>
                   </div>
                   <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">

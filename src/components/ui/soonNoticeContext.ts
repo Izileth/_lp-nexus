@@ -9,23 +9,23 @@ export type SoonNoticePayload = {
 export const SOON_ACTIONS = {
   entrar: {
     badge: "Em breve",
-    title: "Acesso à conta",
-    description: "A área de membros da Nucleo Academy estará disponível em breve para você acessar conteúdos, métodos e ferramentas.",
+    title: "Acesso ao Método EIXO",
+    description: "O acesso ao guia do Método EIXO (Nucleo Academy) estará disponível em breve para você consultar direto pelo celular.",
   },
   criarConta: {
     badge: "Em breve",
-    title: "Criação de conta",
-    description: "Em breve você poderá criar sua conta para acompanhar sua jornada de desenvolvimento pessoal na Nucleo Academy.",
+    title: "Cadastro em breve",
+    description: "As orientações oficiais de acesso ao Método EIXO, da Nucleo Academy, serão liberadas na abertura.",
   },
   comunidade: {
     badge: "Em breve",
-    title: "Acesso ao ecossistema",
-    description: "Os conteúdos, métodos e ferramentas da Nucleo Academy estarão disponíveis em breve em um só lugar.",
+    title: "Acesso ao Método EIXO",
+    description: "O guia simples do Método EIXO estará disponível em breve por R$ 27,90, diretamente pelo celular.",
   },
   comecar: {
     badge: "Em breve",
     title: "Abertura em breve",
-    description: "A oferta da Nucleo Academy (faixa de referência R$ 27,90 a R$ 47,90) terá formatos de entrega e condições confirmados em breve.",
+    description: "O checkout oficial do Método EIXO (R$ 27,90) terá formato de entrega e condições de garantia confirmados na abertura.",
   },
 } as const satisfies Record<string, SoonNoticePayload>;
 

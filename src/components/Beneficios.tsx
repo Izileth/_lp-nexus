@@ -1,4 +1,4 @@
-import { BENEFICIOS } from "../types/data";
+import { BENEFICIOS, IMAGES } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Eyebrow, h2, section, wrap } from "./ui/Ui";
 
@@ -6,14 +6,24 @@ export default function Beneficios() {
   return (
     <section id="beneficios" className={`overflow-hidden bg-coal ${section}`}>
       <div className={wrap}>
-        <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-end">
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
           <div>
-            <Eyebrow chapter="03" label="Benefícios" />
-            <KineticHeading variant="slide" text="Por que isso importa no dia a dia" className={`max-w-3xl ${h2}`} />
+            <Eyebrow chapter="04" label="Primeiros dias" />
+            <KineticHeading variant="slide" text="O que pode começar a mudar nos primeiros 7 dias" className={`max-w-3xl ${h2}`} />
+            <p data-reveal="up" className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
+              Nos primeiros dias de observação e prática, foco, autocontrole e bem-estar podem começar a se manifestar na forma como você conduz suas ações. O ritmo e o resultado variam de pessoa para pessoa — não se trata de garantia universal.
+            </p>
           </div>
-          <p data-reveal="up" className="max-w-md text-base leading-relaxed text-white/70 lg:justify-self-end lg:pb-2">
-            Mais do que características de produto, o foco está nos ganhos que você percebe, organiza e aplica com consistência.
-          </p>
+
+          <div data-reveal="clip" className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-ink">
+            <img
+              data-parallax="6"
+              src={IMAGES.eixo.beneficios}
+              alt="Composição escultórica minimalista com dois blocos alinhados por uma linha central vertical"
+              loading="lazy"
+              className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+            />
+          </div>
         </div>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -38,7 +48,7 @@ export default function Beneficios() {
         </div>
 
         <p data-reveal="up" className="mt-8 max-w-2xl text-xs leading-relaxed text-white/45">
-          * A categoria “Dimensional” está preservada conforme o guia do projeto e será refinada assim que sua definição operacional for confirmada.
+          * Os 7 dias são apresentados como marco inicial esperado, não como promessa garantida ou alegação clínica. A categoria “Dimensional” segue pendente de definição final pelo projeto.
         </p>
       </div>
     </section>

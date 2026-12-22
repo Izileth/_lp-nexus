@@ -1,4 +1,4 @@
-import { PARA_QUEM_NAO, PARA_QUEM_SIM, SITUACOES } from "../types/data";
+import { IMAGES, PARA_QUEM_NAO, PARA_QUEM_SIM, SITUACOES } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Eyebrow, h2, section, wrap } from "./ui/Ui";
 
@@ -6,17 +6,27 @@ export default function Identificacao() {
   return (
     <section id="para-quem" className={`overflow-hidden bg-bone text-ink ${section}`}>
       <div className={wrap}>
-        <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-end">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14">
           <div>
-            <Eyebrow dark chapter="04" label="Para quem é" />
-            <KineticHeading variant="slide" text="Situações em que o domínio próprio faz diferença" className={`max-w-3xl ${h2}`} />
+            <Eyebrow dark chapter="02" label="O problema" />
+            <KineticHeading variant="slide" text="Você sabe o que precisa fazer, mas trava na constância?" className={`max-w-3xl ${h2}`} />
+            <p data-reveal="up" className="mt-6 max-w-xl text-base leading-relaxed text-ink/75 sm:text-lg">
+              A procrastinação não precisa definir sua rotina. O primeiro passo é reconhecer, sem culpa nem exagero, os padrões que interrompem o seu progresso.
+            </p>
           </div>
-          <p data-reveal="up" className="max-w-md text-base leading-relaxed text-ink/70 lg:justify-self-end lg:pb-2">
-            Você não precisa buscar perfeição. Basta reconhecer se este momento pede mais clareza, método e autogoverno.
-          </p>
+
+          <div data-reveal="clip" className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-300">
+            <img
+              data-parallax="6"
+              src={IMAGES.eixo.identificacao}
+              alt="Composição arquitetônica minimalista representando alinhamento, centro e direção"
+              loading="lazy"
+              className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+            />
+          </div>
         </div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SITUACOES.map((s) => (
             <article key={s.number} data-reveal="up" className="flex flex-col rounded-2xl border border-ink/12 bg-white p-6">
               <p className="text-xs font-medium tracking-[0.2em] text-crimson">{s.number}</p>

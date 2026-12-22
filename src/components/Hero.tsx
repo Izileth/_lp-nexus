@@ -58,7 +58,7 @@ export default function Hero({ introDone }: { introDone: boolean }) {
       ref={ref}
       id="inicio"
       aria-roledescription="carrossel"
-      aria-label="Destaques Nucleo Academy"
+      aria-label="Destaques Método EIXO — Nucleo Academy"
       className="relative flex h-svh min-h-[660px] touch-pan-y select-none flex-col justify-end overflow-hidden bg-ink lg:block lg:max-h-[1100px] lg:min-h-[640px]"
     >
       {/* Fotografia: rolagem > ponteiro > máscara de abertura > zoom > slides */}
@@ -83,22 +83,26 @@ export default function Hero({ introDone }: { introDone: boolean }) {
       <div data-intro="veil" aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
 
       {/* Texto principal */}
-      <div data-hero-copy className="relative z-10 px-5 pb-8 sm:px-8 lg:absolute lg:left-[3.3%] lg:top-[16.5%] lg:p-0">
-        <h1 data-intro="title" aria-label="Domínio que move você" className="display text-[clamp(3.25rem,14vw,7.5rem)] leading-[0.93] tracking-[-0.01em] lg:text-[min(8.25vw,12.4svh,8.5rem)]">
-          {["Domínio", "que", "move", "você"].map((line) => (
+      <div data-hero-copy className="relative z-10 px-5 pb-8 sm:px-8 lg:absolute lg:left-[3.3%] lg:top-[15%] lg:p-0">
+        <p data-intro="lead" className="mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white/80 lg:text-xs">
+          <span className="h-px w-7 bg-crimson" aria-hidden="true" />
+          <span>Nucleo Academy · Método EIXO</span>
+        </p>
+        <h1 data-intro="title" aria-label="Domínio sobre sua vida em 30 dias" className="display text-[clamp(2.9rem,12.5vw,6.8rem)] leading-[0.93] tracking-[-0.01em] lg:text-[min(7.1vw,11.2svh,7.6rem)]">
+          {["Domínio", "sobre", "sua vida", "em 30 dias"].map((line) => (
             <span key={line} data-hero-line aria-hidden="true" className="flex flex-col">{line}</span>
           ))}
         </h1>
-        <p data-intro="lead" className="mt-5 max-w-md text-base font-light leading-snug text-white/85 sm:text-lg lg:mt-[min(2.2vw,3svh)] lg:max-w-[33vw] lg:text-[clamp(1rem,1.7vw,1.5rem)]">
-          Para pessoas que buscam domínio próprio: conhecimento, métodos e ferramentas para governar pensamentos, emoções, impulsos e comportamentos.
+        <p data-intro="lead" className="mt-5 max-w-md text-base font-light leading-snug text-white/85 sm:text-lg lg:mt-[min(2vw,2.6svh)] lg:max-w-[34vw] lg:text-[clamp(.95rem,1.45vw,1.35rem)]">
+          Identifique os padrões que alimentam a procrastinação e os impulsos, desenvolva autocontrole e transforme intenções em ações consistentes — com o Método EIXO.
         </p>
-        <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-7 lg:mt-[min(3.4vw,4svh)] lg:gap-[3vw]">
+        <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-7 lg:mt-[min(3vw,3.6svh)] lg:gap-[3vw]">
           <div data-intro="cta" className="grid">
-            <Button href="#planos" className="px-8 py-3.5 text-sm lg:px-[3.3vw] lg:py-[1.2vw] lg:text-[clamp(.875rem,1.25vw,1.15rem)]">Ver opções de acesso</Button>
+            <Button href="#planos" className="px-8 py-3.5 text-sm lg:px-[3vw] lg:py-[1.1vw] lg:text-[clamp(.875rem,1.15vw,1.1rem)]">Conhecer o EIXO</Button>
           </div>
           <div data-intro="cta">
-            <a href="#programas" className="group flex items-center justify-center gap-4 py-2 text-sm lg:text-[clamp(.875rem,1.25vw,1.15rem)]">
-              <span className="underline-grow">Explorar frentes</span>
+            <a href="#programas" className="group flex items-center justify-center gap-4 py-2 text-sm lg:text-[clamp(.875rem,1.15vw,1.1rem)]">
+              <span className="underline-grow">Entender o método</span>
               <Arrow className="transition-transform duration-300 group-hover:translate-x-2" />
             </a>
           </div>
@@ -108,8 +112,8 @@ export default function Hero({ introDone }: { introDone: boolean }) {
       {/* Marca, controles e destaque */}
       <div className="relative z-10 flex flex-col items-start gap-3 px-5 pb-6 sm:px-8 md:flex-row md:items-end md:justify-between lg:contents">
         <div data-hero-foot className="flex flex-col items-start md:order-2 md:items-center lg:absolute lg:inset-x-0 lg:bottom-[2.2%] lg:z-10 lg:mx-auto lg:w-max">
-          <span className="sr-only">Nucleo Academy</span>
-          <p data-intro="brand" aria-hidden="true" className="display text-xl leading-none sm:text-2xl lg:text-[clamp(1.5rem,2.9vw,2.75rem)]">Nucleo Academy</p>
+          <span className="sr-only">Método EIXO</span>
+          <p data-intro="brand" aria-hidden="true" className="display text-xl leading-none sm:text-2xl lg:text-[clamp(1.5rem,2.6vw,2.5rem)]">Método EIXO</p>
           <div className="-ml-2 mt-1 flex items-center md:ml-0">
             <button data-intro="control" type="button" onClick={() => step(-1)} aria-label="Destaque anterior" className={control}>
               <Arrow className="size-4! rotate-180" />

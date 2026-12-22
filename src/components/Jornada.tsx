@@ -3,11 +3,9 @@ import { FLUXO_OPERACIONAL, IMAGES, JORNADA } from "../types/data";
 import { gsap, MQ, useGSAP } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
-import { SOON_ACTIONS, useSoonNotice } from "./ui/soonNoticeContext";
 
 export default function Jornada() {
   const ref = useRef<HTMLElement>(null);
-  const showSoon = useSoonNotice();
 
   // A linha de progresso avança com a rolagem e acende cada etapa
   useGSAP(
@@ -42,9 +40,37 @@ export default function Jornada() {
     <section ref={ref} id="jornada" className={`overflow-hidden bg-ink ${section}`}>
       <div className={wrap}>
         <Eyebrow chapter="05" label="Como funciona" />
-        <KineticHeading variant="slide" text="Da consciência à constância" className={`max-w-3xl ${h2}`} />
+        <KineticHeading variant="slide" text="Acesse pelo celular e aplique no seu dia a dia" className={`max-w-3xl ${h2}`} />
 
-        <div data-steps className="relative mt-14">
+        <div className="mt-12 grid gap-10 rounded-2xl border border-white/10 bg-coal p-6 sm:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
+          <div data-reveal="clip" className="relative aspect-[4/3] overflow-hidden rounded-xl bg-ink">
+            <img
+              data-parallax="6"
+              src={IMAGES.eixo.celular}
+              alt="Smartphone preto sobre mesa escura ao lado de caderno e caneta, simbolizando acesso simples no dia a dia"
+              loading="lazy"
+              className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+            />
+          </div>
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-crimson">Guia simples</p>
+            <h3 className="display mt-4 text-2xl leading-tight sm:text-3xl">Sem complicação para começar</h3>
+            <p data-reveal="up" className="mt-4 max-w-lg text-base leading-relaxed text-white/75">
+              O Método EIXO é acessado por meio de um guia simples, diretamente pelo celular. Você consulta, observa seus padrões e aplica as práticas na própria rotina — sem precisar depender de ferramentas complexas.
+            </p>
+            <div className="mt-7 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
+              {FLUXO_OPERACIONAL.map((item) => (
+                <div key={item.step} data-reveal="up">
+                  <p className="text-[11px] font-medium tracking-[0.2em] text-crimson">{item.step}</p>
+                  <h4 className="display mt-1.5 text-sm">{item.title}</h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/65">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div data-steps className="relative mt-16">
           <div aria-hidden="true" className="absolute bottom-0 left-[5px] top-0 w-px bg-white/15 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[5px] lg:h-px lg:w-auto">
             <div data-line className="size-full origin-top-left bg-crimson shadow-[0_0_0_0.5px_var(--color-crimson)]" />
           </div>
@@ -62,27 +88,11 @@ export default function Jornada() {
           </ol>
         </div>
 
-        <div className="mt-16 rounded-2xl border border-white/10 bg-coal p-7 sm:p-9">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <h3 className="display text-lg">Fluxo prático após o acesso</h3>
-            <p className="text-xs uppercase tracking-[0.18em] text-white/50">Mecanismo e uso no dia a dia</p>
-          </div>
-          <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {FLUXO_OPERACIONAL.map((item) => (
-              <li key={item.step} data-reveal="up" className="border-t border-white/10 pt-4">
-                <p className="text-[11px] font-medium tracking-[0.2em] text-crimson">{item.step}</p>
-                <h4 className="display mt-2 text-sm">{item.title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">{item.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <div data-reveal="clip" className="relative mt-20 h-[420px] overflow-hidden rounded-2xl bg-ink lg:h-[520px]">
-          <img data-parallax="8" src={IMAGES.comunidade} alt="Homens reunidos em volta de uma mesa" loading="lazy" className="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover" />
-          <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/40 to-transparent p-6 sm:p-10">
-            <KineticHeading as="h3" text="Clareza para decidir. Estrutura para sustentar." className="max-w-2xl text-2xl leading-tight sm:text-4xl" />
-            <Button onClick={() => showSoon(SOON_ACTIONS.comunidade)} className="mt-6 self-start px-8 py-3.5 text-sm">Conhecer o ecossistema</Button>
+        <div data-reveal="clip" className="relative mt-20 h-[380px] overflow-hidden rounded-2xl bg-coal lg:h-[460px]">
+          <img data-parallax="8" src={IMAGES.comunidade} alt="Pessoas reunidas em volta de uma mesa em ambiente de trabalho" loading="lazy" className="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover" />
+          <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/45 to-transparent p-6 sm:p-10">
+            <KineticHeading as="h3" text="Transforme intenção em prática, um dia de cada vez." className="max-w-2xl text-2xl leading-tight sm:text-4xl" />
+            <Button href="#planos" className="mt-6 self-start px-8 py-3.5 text-sm">Conhecer o acesso</Button>
           </div>
         </div>
       </div>

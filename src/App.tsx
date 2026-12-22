@@ -62,8 +62,8 @@ export default function App() {
             <Hero introDone={introDone} />
             <Pilares />
             <Programas active={program} onSelect={setProgram} />
-            <Beneficios />
             <Identificacao />
+            <Beneficios />
             <Jornada />
             <Sobre />
             <Provas />
