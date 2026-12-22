@@ -1,4 +1,4 @@
-import { FAQ, IMAGES, JORNADA, PILARES, PLANOS, PROGRAMAS, NAV } from "../types/data";
+import { FAQ, IMAGES, JORNADA, OFERTA_EIXO, PILARES, PROGRAMAS, NAV } from "../types/data";
 import { Arrow, Heading, Logo } from "../components/ui/Ui";
 
 const wrap = "mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12";
@@ -97,27 +97,20 @@ export function Planos() {
   return (
     <section id="planos" className={`bg-bone text-ink ${section}`}>
       <div className={wrap}>
-        <Heading dark eyebrow="Planos" title="Escolha seu compromisso" />
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {PLANOS.map((p) => (
-            <article key={p.name} className={`flex flex-col rounded-2xl p-8 ${p.featured ? "bg-ink text-white" : "border border-ink/15 bg-white"}`}>
-              <div className="flex items-center justify-between">
-                <h3 className="display text-xl">{p.name}</h3>
-                {p.featured && <span className="rounded-full bg-crimson px-3 py-1 text-xs font-medium">Recomendado</span>}
-              </div>
-              <p className="mt-6"><span className="display text-5xl">R$ {p.price}</span><span className="opacity-60"> /mês</span></p>
-              <ul className="mb-8 mt-8 flex-1 space-y-3">
-                {p.perks.map((perk) => (
-                  <li key={perk} className="flex gap-3"><span aria-hidden="true" className={p.featured ? "text-white" : "text-crimson"}>✓</span>{perk}</li>
-                ))}
-              </ul>
-              {/* Troque o href pelo link do seu checkout */}
-              <a href="#contato" className={`rounded-full py-3.5 text-center text-sm font-semibold transition hover:opacity-85 ${p.featured ? "bg-white text-ink" : "bg-ink text-white"}`}>
-                Assinar {p.name}
-              </a>
-            </article>
-          ))}
-        </div>
+        <Heading dark eyebrow="Acesso" title="Produto único. Valor direto." />
+        <article className="mt-14 rounded-2xl bg-ink p-8 text-white sm:p-12">
+          <p className="text-xs uppercase tracking-[0.2em] text-crimson">{OFERTA_EIXO.brand}</p>
+          <h3 className="display mt-3 text-3xl">{OFERTA_EIXO.name}</h3>
+          <p className="mt-4"><span className="display text-5xl">R$ {OFERTA_EIXO.price}</span></p>
+          <ul className="mb-8 mt-8 space-y-3">
+            {OFERTA_EIXO.includes.map((perk) => (
+              <li key={perk} className="flex gap-3"><span aria-hidden="true" className="text-crimson">✓</span>{perk}</li>
+            ))}
+          </ul>
+          <a href="#contato" className="inline-block rounded-full bg-white px-8 py-3.5 text-center text-sm font-semibold text-ink transition hover:opacity-85">
+            Acessar o Método EIXO
+          </a>
+        </article>
       </div>
     </section>
   );

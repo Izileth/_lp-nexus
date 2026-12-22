@@ -34,12 +34,12 @@ export function Chamada() {
       <div className="absolute inset-0 bg-ink/65" />
       <div className={`${wrap} relative`}>
         <h2 className="display text-[clamp(2.25rem,8vw,6.5rem)] leading-[0.95]">
-          <span data-drift="-7" className="block">Mais clareza</span>
-          <span data-drift="7" className="block">mais domínio</span>
+          <span data-drift="-7" className="block">Mais foco</span>
+          <span data-drift="7" className="block">mais eixo</span>
         </h2>
-        <p data-reveal="up" className="mx-auto mt-6 max-w-md text-lg text-white/80">Desenvolva a capacidade de escolher com consciência, um passo de cada vez.</p>
+        <p data-reveal="up" className="mx-auto mt-6 max-w-lg text-lg text-white/80">Conquiste mais domínio sobre sua vida em 30 dias com o Método EIXO, da Nucleo Academy.</p>
         <div data-reveal="up" className="mt-9">
-          <Button href="#planos" className="px-10 py-4 text-sm">Ver opções de acesso</Button>
+          <Button href="#planos" className="px-10 py-4 text-sm">Acessar por R$ 27,90</Button>
         </div>
       </div>
     </section>
