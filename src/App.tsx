@@ -7,7 +7,9 @@ import { prefersReduced, useGSAP } from "./motion/gsap";
 import { useReady } from "./motion/useReady";
 import { useScrollStory } from "./motion/useScrollStory";
 import Acesso from "./components/Acesso";
+import Beneficios from "./components/Beneficios";
 import { Chamada, Perguntas, Rodape } from "./components/Final";
+import Identificacao from "./components/Identificacao";
 import Jornada from "./components/Jornada";
 import Pilares from "./components/Pilares";
 import Programas from "./components/Programas";
@@ -60,6 +62,8 @@ export default function App() {
             <Hero introDone={introDone} />
             <Pilares />
             <Programas active={program} onSelect={setProgram} />
+            <Beneficios />
+            <Identificacao />
             <Jornada />
             <Sobre />
             <Provas />

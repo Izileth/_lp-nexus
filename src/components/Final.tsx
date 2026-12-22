@@ -2,14 +2,13 @@ import { FAQ, IMAGES, NAV } from "../types/data";
 import { ScrollTrigger } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Button, Eyebrow, h2, Logo, section, wrap } from "./ui/Ui";
-import { SOON_ACTIONS, useSoonNotice } from "./ui/soonNoticeContext";
 
 export function Perguntas() {
   return (
     <section className={section}>
       <div className={`${wrap} grid gap-12 lg:grid-cols-[2fr_3fr]`}>
         <div>
-          <Eyebrow chapter="07" label="Dúvidas" />
+          <Eyebrow chapter="09" label="Dúvidas" />
           <KineticHeading variant="slide" text="Antes de começar" className={h2} />
         </div>
         <div className="border-t border-white/15">
@@ -29,7 +28,6 @@ export function Perguntas() {
 }
 
 export function Chamada() {
-  const showSoon = useSoonNotice();
   return (
     <section className="relative overflow-hidden py-28 text-center lg:py-44">
       <img data-parallax="9" src={IMAGES.cta} alt="" loading="lazy" className="absolute inset-x-0 -top-[12%] h-[124%] w-full object-cover" />
@@ -41,7 +39,7 @@ export function Chamada() {
         </h2>
         <p data-reveal="up" className="mx-auto mt-6 max-w-md text-lg text-white/80">Desenvolva a capacidade de escolher com consciência, um passo de cada vez.</p>
         <div data-reveal="up" className="mt-9">
-          <Button onClick={() => showSoon(SOON_ACTIONS.comecar)} className="px-10 py-4 text-sm">Começar Agora</Button>
+          <Button href="#planos" className="px-10 py-4 text-sm">Ver opções de acesso</Button>
         </div>
       </div>
     </section>
@@ -56,8 +54,8 @@ export function Rodape() {
         <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/70" aria-label="Rodapé">
           {NAV.map((n) => <a key={n.href} href={n.href} className="hover:text-white">{n.label}</a>)}
         </nav>
-        {/* Troque pelo seu e-mail real */}
-        <a href="mailto:contato@seudominio.com.br" className="text-sm text-white/70 hover:text-white">contato@seudominio.com.br</a>
+        {/* Confirme o e-mail oficial antes de publicar */}
+        <a href="mailto:contato@nucleo.xv1.online" className="text-sm text-white/70 hover:text-white">contato@nucleo.xv1.online</a>
       </div>
       <p className={`${wrap} mt-10 text-xs text-white/40`}>© {new Date().getFullYear()} Nucleo Academy. Todos os direitos reservados.</p>
     </footer>

@@ -10,7 +10,7 @@ export default function Provas() {
       <div className={wrap}>
         <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-end">
           <div>
-            <Eyebrow chapter="05" label="Confiança e provas" />
+            <Eyebrow chapter="07" label="Confiança e provas" />
             <KineticHeading variant="slide" text="Clareza que sustenta a confiança" className={`max-w-3xl ${h2}`} />
           </div>
           <p data-reveal="up" className="max-w-lg text-base leading-relaxed text-white/70 lg:justify-self-end lg:pb-2">
@@ -34,6 +34,32 @@ export default function Provas() {
               <p className="mt-3 text-sm leading-relaxed text-white/70">{item.text}</p>
             </article>
           ))}
+        </div>
+
+        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+          <div data-reveal="up" className="rounded-2xl border border-dashed border-white/15 bg-ink/50 p-7">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="display text-sm">Garantia e política de reembolso</p>
+              <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-white/65">
+                A confirmar
+              </span>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-white/65">
+              Prazo, requisitos, procedimento e exceções de reembolso serão exibidos aqui assim que definidos oficialmente antes da abertura do checkout.
+            </p>
+          </div>
+
+          <div data-reveal="up" className="rounded-2xl border border-dashed border-white/15 bg-ink/50 p-7">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="display text-sm">Autoridade verificável</p>
+              <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-white/65">
+                A confirmar
+              </span>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-white/65">
+              Especialistas, instituições ou parceiros só serão exibidos neste espaço mediante uso real, recomendação explícita ou associação verificável.
+            </p>
+          </div>
         </div>
 
         <div className="mt-14 border-t border-white/10 pt-12">

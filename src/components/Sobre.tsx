@@ -19,7 +19,7 @@ export default function Sobre() {
           </div>
         </div>
         <div className="lg:py-16">
-          <Eyebrow dark chapter="04" label="Sobre a Nucleo Academy" />
+          <Eyebrow dark chapter="06" label="Sobre a Nucleo Academy" />
           <KineticHeading variant="scrub" text="Transformação começa no domínio próprio" className={h2} />
           <p data-reveal="up" className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
             A Nucleo Academy é um ecossistema de desenvolvimento pessoal fundamentado no domínio próprio. Reunimos conhecimento, métodos, ferramentas e produtos para ajudar você a compreender e governar pensamentos, emoções, impulsos e comportamentos — com clareza e aplicação real.
@@ -32,6 +32,18 @@ export default function Sobre() {
               </div>
             ))}
           </dl>
+
+          <div data-reveal="up" className="mt-10 rounded-2xl border border-dashed border-ink/20 bg-white/70 p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="display text-xs">Quem conduz · Autoridade</p>
+              <span className="rounded-full border border-ink/15 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-ink/60">
+                A confirmar
+              </span>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-ink/70">
+              Espaço reservado para apresentar quem criou a Nucleo Academy, formação verificável, especialistas ou parcerias reais — sem endossos não confirmados.
+            </p>
+          </div>
         </div>
       </div>
     </section>

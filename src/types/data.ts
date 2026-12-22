@@ -63,6 +63,104 @@ export const JORNADA = [
   { phase: "Etapa 04", title: "Consistência", text: "Revise o que funcionou, consolide avanços e mantenha um ciclo contínuo de autogoverno." },
 ];
 
+export const FLUXO_OPERACIONAL = [
+  { step: "01", title: "Acesso à plataforma", text: "Após a confirmação da inscrição, você recebe as orientações de acesso aos materiais contratados." },
+  { step: "02", title: "Ponto de partida", text: "Identifica a frente prioritária e entende como combinar conhecimento, método e ferramentas." },
+  { step: "03", title: "Aplicação na rotina", text: "Usa práticas objetivas dentro da própria rotina real, respeitando tempo disponível e ritmo pessoal." },
+  { step: "04", title: "Limites claros", text: "Acompanha o próprio avanço de forma realista, sem promessas automáticas nem substituição de profissionais." },
+];
+
+export type Beneficio = {
+  number: string;
+  dimension: string;
+  status?: string;
+  title: string;
+  text: string;
+  impact: string;
+};
+
+export const BENEFICIOS: Beneficio[] = [
+  {
+    number: "01",
+    dimension: "Emocional",
+    title: "Menos reatividade, mais equilíbrio",
+    text: "Reconhecer emoções e gatilhos antes de agir por impulso favorece respostas mais serenas e conscientes diante da pressão.",
+    impact: "Como você tende a se sentir no processo",
+  },
+  {
+    number: "02",
+    dimension: "Dimensional",
+    status: "Termo a validar",
+    title: "Visão integrada das áreas da vida",
+    text: "Compreender pensamentos, emoções, impulsos e comportamentos como partes conectadas de um mesmo processo de autogoverno.",
+    impact: "Categoria do guia — definição final pendente",
+  },
+  {
+    number: "03",
+    dimension: "Funcional",
+    title: "Execução prática na rotina real",
+    text: "Organizar prioridades, estruturar hábitos possíveis e aplicar ferramentas simples para tomar decisões com mais clareza.",
+    impact: "O que você passa a organizar e executar",
+  },
+];
+
+export const SITUACOES = [
+  {
+    number: "01",
+    title: "Piloto automático",
+    text: "Você sente que age por impulso ou repetição e quer recuperar presença nas próprias escolhas.",
+  },
+  {
+    number: "02",
+    title: "Ruído mental",
+    text: "O excesso de estímulos e pensamentos dificulta focar no que realmente importa e decidir com segurança.",
+  },
+  {
+    number: "03",
+    title: "Oscilação de hábitos",
+    text: "Começa mudanças com boa intenção, mas encontra dificuldade para sustentar constância ao longo das semanas.",
+  },
+  {
+    number: "04",
+    title: "Busca por método",
+    text: "Prefere clareza, estrutura e ferramentas aplicáveis em vez de fórmulas rápidas ou motivação passageira.",
+  },
+];
+
+export const PARA_QUEM_SIM = [
+  "Quer desenvolver maior capacidade de governar pensamentos, emoções e impulsos.",
+  "Valoriza clareza, método e aplicação gradual na vida real.",
+  "Está disposto a observar padrões e ajustar hábitos com constância.",
+  "Procura ferramentas práticas para apoiar o próprio desenvolvimento pessoal.",
+];
+
+export const PARA_QUEM_NAO = [
+  "Busca resultados instantâneos, garantidos ou sem mudança de comportamento.",
+  "Precisa de diagnóstico, tratamento médico, psicológico ou psiquiátrico.",
+  "Espera fórmulas mágicas ou soluções padronizadas para qualquer situação.",
+  "Não tem interesse em revisar escolhas, prioridades ou rotinas atuais.",
+];
+
+export type BonusSlot = {
+  objection: string;
+  title: string;
+  description: string;
+};
+
+// Substitua apenas por bônus reais e incluídos na oferta (nunca inflar valor artificialmente).
+export const BONUS_SLOTS: BonusSlot[] = [
+  {
+    objection: "Objeção: “Não sei por onde começar”",
+    title: "Guia de início prático",
+    description: "Espaço reservado para material complementar de orientação inicial, se confirmado na oferta.",
+  },
+  {
+    objection: "Objeção: “Tenho pouco tempo no dia”",
+    title: "Recurso de aplicação rápida",
+    description: "Espaço reservado para checklist ou roteiro curto de aplicação, se incluído no pacote.",
+  },
+];
+
 // Faixa de preço de referência de guide_brand.md (27,90–47,90).
 // Confirme periodicidade (único vs. mensal), entregáveis, bônus e garantia antes de publicar.
 export const PLANOS = [
@@ -83,9 +181,9 @@ export const PILARES_CONFIANCA: PilarConfianca[] = [
   {
     number: "01",
     label: "Demonstração",
-    status: "Disponível",
+    status: "Estruturado",
     title: "Estrutura visível antes da decisão",
-    text: "Você vê claramente as quatro frentes (Mente, Emoções, Impulsos e Hábitos), a sequência da jornada em quatro etapas e a lógica prática de aplicação no dia a dia.",
+    text: "Você visualiza as quatro frentes (Mente, Emoções, Impulsos e Hábitos), a jornada em quatro etapas e o fluxo operacional de uso. Prévias de tela serão adicionadas na abertura.",
   },
   {
     number: "02",
@@ -96,10 +194,10 @@ export const PILARES_CONFIANCA: PilarConfianca[] = [
   },
   {
     number: "03",
-    label: "Transparência",
-    status: "Compromisso",
-    title: "Promessa proporcional à entrega",
-    text: "Evitamos garantias absolutas ou endossos não verificados. A Nucleo Academy apoia o desenvolvimento pessoal e não substitui acompanhamento profissional de saúde.",
+    label: "Base e ciência",
+    status: "Em curadoria",
+    title: "Alegações proporcionais às evidências",
+    text: "Referências teóricas ou científicas serão citadas apenas quando verificadas e diretamente ligadas a cada afirmação — sem selos genéricos ou promessas exageradas.",
   },
 ];
 

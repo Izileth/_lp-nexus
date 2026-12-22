@@ -1,0 +1,57 @@
+import { PARA_QUEM_NAO, PARA_QUEM_SIM, SITUACOES } from "../types/data";
+import { KineticHeading } from "../motion/KineticHeading";
+import { Eyebrow, h2, section, wrap } from "./ui/Ui";
+
+export default function Identificacao() {
+  return (
+    <section id="para-quem" className={`overflow-hidden bg-bone text-ink ${section}`}>
+      <div className={wrap}>
+        <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-end">
+          <div>
+            <Eyebrow dark chapter="04" label="Para quem é" />
+            <KineticHeading variant="slide" text="Situações em que o domínio próprio faz diferença" className={`max-w-3xl ${h2}`} />
+          </div>
+          <p data-reveal="up" className="max-w-md text-base leading-relaxed text-ink/70 lg:justify-self-end lg:pb-2">
+            Você não precisa buscar perfeição. Basta reconhecer se este momento pede mais clareza, método e autogoverno.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SITUACOES.map((s) => (
+            <article key={s.number} data-reveal="up" className="flex flex-col rounded-2xl border border-ink/12 bg-white p-6">
+              <p className="text-xs font-medium tracking-[0.2em] text-crimson">{s.number}</p>
+              <h3 className="display mt-4 text-lg leading-snug">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/70">{s.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-5 lg:grid-cols-2">
+          <div data-reveal="up" className="rounded-2xl bg-ink p-8 text-white lg:p-10">
+            <h3 className="display text-lg">Faz sentido para você se</h3>
+            <ul className="mt-6 space-y-3.5 text-sm leading-relaxed text-white/85">
+              {PARA_QUEM_SIM.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span aria-hidden="true" className="text-crimson">✓</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div data-reveal="up" className="rounded-2xl border border-ink/15 bg-white p-8 text-ink lg:p-10">
+            <h3 className="display text-lg">Não é indicado se</h3>
+            <ul className="mt-6 space-y-3.5 text-sm leading-relaxed text-ink/75">
+              {PARA_QUEM_NAO.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span aria-hidden="true" className="text-ink/40">—</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

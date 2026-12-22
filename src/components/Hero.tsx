@@ -4,14 +4,12 @@ import { SLIDES } from "../types/data";
 import { useMentorCarousel } from "../motion/useMentorCarousel";
 import { gsap, MQ, SplitText, useGSAP } from "../motion/gsap";
 import { Arrow, Button } from "./ui/Ui";
-import { SOON_ACTIONS, useSoonNotice } from "./ui/soonNoticeContext";
 
 const control = "grid size-9 place-items-center rounded-full transition-colors hover:bg-white/15";
 
 export default function Hero({ introDone }: { introDone: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const { index, go, step, playing, toggle } = useMentorCarousel(ref, SLIDES.length, introDone);
-  const showSoon = useSoonNotice();
   preload(SLIDES[0].image, { as: "image", fetchPriority: "high" });
 
   // SplitText do título (por linha) e da marca (por letra)
@@ -92,11 +90,11 @@ export default function Hero({ introDone }: { introDone: boolean }) {
           ))}
         </h1>
         <p data-intro="lead" className="mt-5 max-w-md text-base font-light leading-snug text-white/85 sm:text-lg lg:mt-[min(2.2vw,3svh)] lg:max-w-[33vw] lg:text-[clamp(1rem,1.7vw,1.5rem)]">
-          Conhecimento, métodos e ferramentas para compreender e governar pensamentos, emoções, impulsos e comportamentos.
+          Para pessoas que buscam domínio próprio: conhecimento, métodos e ferramentas para governar pensamentos, emoções, impulsos e comportamentos.
         </p>
         <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-7 lg:mt-[min(3.4vw,4svh)] lg:gap-[3vw]">
           <div data-intro="cta" className="grid">
-            <Button onClick={() => showSoon(SOON_ACTIONS.comecar)} className="px-8 py-3.5 text-sm lg:px-[3.3vw] lg:py-[1.2vw] lg:text-[clamp(.875rem,1.25vw,1.15rem)]">Começar Agora</Button>
+            <Button href="#planos" className="px-8 py-3.5 text-sm lg:px-[3.3vw] lg:py-[1.2vw] lg:text-[clamp(.875rem,1.25vw,1.15rem)]">Ver opções de acesso</Button>
           </div>
           <div data-intro="cta">
             <a href="#programas" className="group flex items-center justify-center gap-4 py-2 text-sm lg:text-[clamp(.875rem,1.25vw,1.15rem)]">
