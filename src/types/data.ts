@@ -63,17 +63,60 @@ export const JORNADA = [
   { phase: "Etapa 04", title: "Consistência", text: "Revise o que funcionou, consolide avanços e mantenha um ciclo contínuo de autogoverno." },
 ];
 
-// Valores e itens ilustrativos: confirme preço, entregáveis e condições reais antes de publicar.
+// Faixa de preço de referência de guide_brand.md (27,90–47,90).
+// Confirme periodicidade (único vs. mensal), entregáveis, bônus e garantia antes de publicar.
 export const PLANOS = [
-  { name: "Essencial", price: "49", featured: false, perks: ["Conteúdos fundamentais", "Ferramentas práticas de rotina", "Acesso à plataforma"] },
-  { name: "Premium", price: "97", featured: true, perks: ["Todas as frentes de conteúdo", "Métodos guiados de aplicação", "Ferramentas completas", "Atualizações do ecossistema"] },
-  { name: "Elite", price: "297", featured: false, perks: ["Tudo do Premium", "Acompanhamento direcionado", "Materiais complementares"] },
+  { name: "Essencial", price: "27,90", featured: false, perks: ["Conteúdos fundamentais", "Ferramentas práticas de rotina", "Acesso à plataforma"] },
+  { name: "Completo", price: "37,90", featured: true, perks: ["Todas as quatro frentes de conteúdo", "Métodos guiados de aplicação", "Ferramentas completas", "Atualizações do ecossistema"] },
+  { name: "Avançado", price: "47,90", featured: false, perks: ["Tudo do Completo", "Materiais complementares de aprofundamento", "Roteiros práticos de revisão contínua"] },
 ];
 
+export type PilarConfianca = {
+  number: string;
+  label: string;
+  status: string;
+  title: string;
+  text: string;
+};
+
+export const PILARES_CONFIANCA: PilarConfianca[] = [
+  {
+    number: "01",
+    label: "Demonstração",
+    status: "Disponível",
+    title: "Estrutura visível antes da decisão",
+    text: "Você vê claramente as quatro frentes (Mente, Emoções, Impulsos e Hábitos), a sequência da jornada em quatro etapas e a lógica prática de aplicação no dia a dia.",
+  },
+  {
+    number: "02",
+    label: "Testemunhos",
+    status: "Em coleta",
+    title: "Somente relatos reais e autorizados",
+    text: "Não publicamos depoimentos fictícios, notas artificiais ou histórias inventadas. Este espaço será preenchido exclusivamente com relatos reais de participantes autorizados.",
+  },
+  {
+    number: "03",
+    label: "Transparência",
+    status: "Compromisso",
+    title: "Promessa proporcional à entrega",
+    text: "Evitamos garantias absolutas ou endossos não verificados. A Nucleo Academy apoia o desenvolvimento pessoal e não substitui acompanhamento profissional de saúde.",
+  },
+];
+
+export type Depoimento = {
+  quote: string;
+  author: string;
+  context: string;
+};
+
+// Adicione aqui apenas relatos reais, com autorização explícita e contexto verificado.
+// Enquanto estiver vazio, a seção exibe espaços reservados com transparência.
+export const DEPOIMENTOS: Depoimento[] = [];
+
 export const FAQ = [
-  { q: "Para quem é o Nucleo?", a: "Para pessoas que buscam desenvolver domínio próprio com clareza e método — para sair do piloto automático e governar melhor pensamentos, emoções e hábitos." },
+  { q: "Para quem é a Nucleo Academy?", a: "Para pessoas que buscam desenvolver domínio próprio com clareza e método — para sair do piloto automático e governar melhor pensamentos, emoções e hábitos." },
   { q: "O que significa domínio próprio na prática?", a: "É a capacidade de perceber o que você pensa e sente antes de agir por impulso, sustentando escolhas conscientes e comportamentos alinhados ao que importa." },
   { q: "Quanto tempo preciso dedicar por dia?", a: "A proposta foi pensada para caber na rotina real, com práticas objetivas que podem ser aplicadas em blocos curtos ao longo do dia." },
-  { q: "Como funcionam o acesso e o cancelamento?", a: "As condições de acesso, prazos, formatos de entrega e política de cancelamento serão detalhados na abertura oficial de cada produto ou plano." },
-  { q: "O Nucleo substitui acompanhamento profissional?", a: "Não. O Nucleo é um ecossistema de desenvolvimento pessoal focado em conhecimento, métodos e ferramentas práticas. Para saúde física ou mental, mantenha o acompanhamento de profissionais habilitados." },
+  { q: "Como funcionam o acesso, a garantia e o cancelamento?", a: "Os valores exibidos seguem a faixa de referência de R$ 27,90 a R$ 47,90. Periodicidade, entregáveis, garantia e política de cancelamento serão detalhados na abertura oficial." },
+  { q: "A Nucleo Academy substitui acompanhamento profissional?", a: "Não. A Nucleo Academy é um ecossistema de desenvolvimento pessoal focado em conhecimento, métodos e ferramentas práticas. Para saúde física ou mental, mantenha o acompanhamento de profissionais habilitados." },
 ];

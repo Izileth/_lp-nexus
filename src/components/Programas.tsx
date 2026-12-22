@@ -56,7 +56,7 @@ export default function Programas({ active, onSelect }: Props) {
                 showSoon({
                   badge: "Em breve",
                   title: `Frente ${p.title}`,
-                  description: `Os conteúdos, métodos e ferramentas da frente ${p.title} estão em preparação no Nucleo.`,
+                  description: `Os conteúdos, métodos e ferramentas da frente ${p.title} estão em preparação na Nucleo Academy.`,
                 });
               }}
               className="group relative flex aspect-[4/5] min-w-0 flex-col justify-end overflow-hidden rounded-2xl bg-coal p-6 lg:aspect-auto lg:flex-1 lg:data-[active=true]:flex-[2.8]">

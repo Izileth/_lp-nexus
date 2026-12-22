@@ -9,7 +9,7 @@ export function Perguntas() {
     <section className={section}>
       <div className={`${wrap} grid gap-12 lg:grid-cols-[2fr_3fr]`}>
         <div>
-          <Eyebrow chapter="05" label="Dúvidas" />
+          <Eyebrow chapter="07" label="Dúvidas" />
           <KineticHeading variant="slide" text="Antes de começar" className={h2} />
         </div>
         <div className="border-t border-white/15">
@@ -59,7 +59,7 @@ export function Rodape() {
         {/* Troque pelo seu e-mail real */}
         <a href="mailto:contato@seudominio.com.br" className="text-sm text-white/70 hover:text-white">contato@seudominio.com.br</a>
       </div>
-      <p className={`${wrap} mt-10 text-xs text-white/40`}>© {new Date().getFullYear()} Nucleo. Todos os direitos reservados.</p>
+      <p className={`${wrap} mt-10 text-xs text-white/40`}>© {new Date().getFullYear()} Nucleo Academy. Todos os direitos reservados.</p>
     </footer>
   );
 }

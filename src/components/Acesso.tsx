@@ -1,38 +1,74 @@
-import { IMAGES } from "../types/data";
+import { PLANOS } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
-import { Eyebrow, h2, section, wrap } from "./ui/Ui";
+import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
+import { useSoonNotice } from "./ui/soonNoticeContext";
 
-const VALORES = [
-  ["Conhecimento", "Conteúdo claro para compreender padrões de pensamento, emoções e comportamentos."],
-  ["Métodos", "Processos objetivos para organizar prioridades, escolhas e rotina no dia a dia."],
-  ["Ferramentas", "Recursos práticos que apoiam a aplicação contínua em diferentes etapas."],
-];
+export default function Acesso() {
+  const showSoon = useSoonNotice();
 
-export default function Sobre() {
   return (
-    <section id="sobre" className={`overflow-clip bg-bone text-ink ${section}`}>
-      <div className={`${wrap} grid gap-12 lg:grid-cols-2 lg:gap-20`}>
-        {/* Composição fixa via CSS: a foto acompanha a leitura no desktop */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <div data-reveal="clip" className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-300 lg:aspect-auto lg:h-[min(720px,calc(100svh-9rem))]">
-            <img data-parallax="7" src={IMAGES.manifesto} alt="Homem no topo de uma montanha" loading="lazy" className="absolute inset-x-0 -top-[9%] h-[118%] w-full object-cover" />
+    <section id="planos" className={`overflow-hidden bg-bone text-ink ${section}`}>
+      <div className={wrap}>
+        <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-end">
+          <div>
+            <Eyebrow dark chapter="06" label="Acesso e planos" />
+            <KineticHeading variant="slide" text="Escolha sua porta de entrada" className={`max-w-3xl ${h2}`} />
           </div>
-        </div>
-        <div className="lg:py-16">
-          <Eyebrow dark chapter="04" label="Sobre o Nucleo" />
-          <KineticHeading variant="scrub" text="Transformação começa no domínio próprio" className={h2} />
-          <p data-reveal="up" className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
-            O Nucleo é um ecossistema de desenvolvimento pessoal fundamentado no domínio próprio. Reunimos conhecimento, métodos, ferramentas e produtos para ajudar você a compreender e governar pensamentos, emoções, impulsos e comportamentos — com clareza e aplicação real.
+          <p data-reveal="up" className="max-w-md text-base leading-relaxed text-ink/70 lg:justify-self-end lg:pb-2">
+            Estrutura desenhada na faixa de referência de R$ 27,90 a R$ 47,90 para tornar o acesso ao ecossistema simples e direto.
           </p>
-          <dl className="mt-10 border-t border-ink/15 lg:mt-24">
-            {VALORES.map(([term, desc]) => (
-              <div key={term} data-reveal="up" className="grid gap-1 border-b border-ink/15 py-6 sm:grid-cols-[10rem_1fr] sm:gap-6 lg:py-12">
-                <dt className="display text-sm">{term}</dt>
-                <dd className="text-ink/70">{desc}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
+
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          {PLANOS.map((p) => (
+            <article
+              key={p.name}
+              data-reveal="up"
+              className={`flex flex-col rounded-2xl p-8 ${p.featured ? "bg-ink text-white" : "border border-ink/15 bg-white"}`}
+            >
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="display text-xl">{p.name}</h3>
+                {p.featured && (
+                  <span className="rounded-full bg-crimson px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-white">
+                    Destaque
+                  </span>
+                )}
+              </div>
+
+              <p className="mt-6 flex items-baseline gap-1.5">
+                <span className="text-sm font-medium opacity-70">R$</span>
+                <span className="display text-5xl tracking-tight">{p.price}</span>
+              </p>
+
+              <ul className="mb-8 mt-8 flex-1 space-y-3 border-t border-current/10 pt-6 text-sm leading-relaxed">
+                {p.perks.map((perk) => (
+                  <li key={perk} className="flex gap-3">
+                    <span aria-hidden="true" className={p.featured ? "text-white" : "text-crimson"}>✓</span>
+                    <span className={p.featured ? "text-white/85" : "text-ink/80"}>{perk}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Button
+                tone={p.featured ? "light" : "dark"}
+                onClick={() =>
+                  showSoon({
+                    badge: "Abertura em breve",
+                    title: `Acesso ${p.name}`,
+                    description: `O acesso ${p.name} (faixa de referência R$ ${p.price}) terá periodicidade, entregáveis, garantia e checkout confirmados na abertura oficial da Nucleo Academy.`,
+                  })
+                }
+                className="w-full py-3.5 text-sm"
+              >
+                {`Conhecer ${p.name}`}
+              </Button>
+            </article>
+          ))}
+        </div>
+
+        <p data-reveal="up" className="mt-8 max-w-2xl text-xs leading-relaxed text-ink/55">
+          * Os valores seguem a faixa de referência definida no guia da marca (R$ 27,90–47,90). Condições finais de pagamento, periodicidade, entregáveis e eventual garantia serão confirmadas na publicação oficial do checkout.
+        </p>
       </div>
     </section>
   );

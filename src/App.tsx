@@ -11,6 +11,7 @@ import { Chamada, Perguntas, Rodape } from "./components/Final";
 import Jornada from "./components/Jornada";
 import Pilares from "./components/Pilares";
 import Programas from "./components/Programas";
+import Provas from "./components/Provas";
 import Sobre from "./components/Sobre";
 import { SoonNoticeProvider } from "./components/ui/SoonNotice";
 
@@ -61,6 +62,7 @@ export default function App() {
             <Programas active={program} onSelect={setProgram} />
             <Jornada />
             <Sobre />
+            <Provas />
             <Acesso />
             <Perguntas />
             <Chamada />

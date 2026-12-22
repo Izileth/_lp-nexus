@@ -60,7 +60,7 @@ export default function Hero({ introDone }: { introDone: boolean }) {
       ref={ref}
       id="inicio"
       aria-roledescription="carrossel"
-      aria-label="Destaques Nucleo"
+      aria-label="Destaques Nucleo Academy"
       className="relative flex h-svh min-h-[660px] touch-pan-y select-none flex-col justify-end overflow-hidden bg-ink lg:block lg:max-h-[1100px] lg:min-h-[640px]"
     >
       {/* Fotografia: rolagem > ponteiro > máscara de abertura > zoom > slides */}
@@ -110,8 +110,8 @@ export default function Hero({ introDone }: { introDone: boolean }) {
       {/* Marca, controles e destaque */}
       <div className="relative z-10 flex flex-col items-start gap-3 px-5 pb-6 sm:px-8 md:flex-row md:items-end md:justify-between lg:contents">
         <div data-hero-foot className="flex flex-col items-start md:order-2 md:items-center lg:absolute lg:inset-x-0 lg:bottom-[2.2%] lg:z-10 lg:mx-auto lg:w-max">
-          <span className="sr-only">Nucleo</span>
-          <p data-intro="brand" aria-hidden="true" className="display text-xl leading-none sm:text-2xl lg:text-[clamp(1.5rem,2.9vw,2.75rem)]">Nucleo</p>
+          <span className="sr-only">Nucleo Academy</span>
+          <p data-intro="brand" aria-hidden="true" className="display text-xl leading-none sm:text-2xl lg:text-[clamp(1.5rem,2.9vw,2.75rem)]">Nucleo Academy</p>
           <div className="-ml-2 mt-1 flex items-center md:ml-0">
             <button data-intro="control" type="button" onClick={() => step(-1)} aria-label="Destaque anterior" className={control}>
               <Arrow className="size-4! rotate-180" />

@@ -19,10 +19,10 @@ export default function Sobre() {
           </div>
         </div>
         <div className="lg:py-16">
-          <Eyebrow dark chapter="04" label="Sobre o Nucleo" />
+          <Eyebrow dark chapter="04" label="Sobre a Nucleo Academy" />
           <KineticHeading variant="scrub" text="Transformação começa no domínio próprio" className={h2} />
           <p data-reveal="up" className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
-            O Nucleo é um ecossistema de desenvolvimento pessoal fundamentado no domínio próprio. Reunimos conhecimento, métodos, ferramentas e produtos para ajudar você a compreender e governar pensamentos, emoções, impulsos e comportamentos — com clareza e aplicação real.
+            A Nucleo Academy é um ecossistema de desenvolvimento pessoal fundamentado no domínio próprio. Reunimos conhecimento, métodos, ferramentas e produtos para ajudar você a compreender e governar pensamentos, emoções, impulsos e comportamentos — com clareza e aplicação real.
           </p>
           <dl className="mt-10 border-t border-ink/15 lg:mt-24">
             {VALORES.map(([term, desc]) => (
