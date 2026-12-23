@@ -1,86 +1,73 @@
-import { CARROSSEL_ACESSO, OFERTA_EIXO } from "../types/data";
+import { OFERTA_EIXO } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
-import EditorialCarousel from "./ui/EditorialCarousel";
-import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
+import {  Button, h2, section, wrap } from "./ui/Ui";
 import { useSoonNotice } from "./ui/soonNoticeContext";
+
+const IMAGE =
+  "https://images.unsplash.com/photo-1758874383881-cd90c326058e?auto=format&fit=crop&w=1200&q=75";
+const MOTIVOS = [
+  { title: "7 dias para desistir", text: "Mudou de ideia? Peça o cancelamento em até 7 dias e receba seu dinheiro de volta." },
+  { title: "Prática no celular", text: "Um guia feito para você aplicar o Método EIXO no dia a dia." },
+  { title: "Oferta única", text: "Um só produto, sem planos confusos nem cobranças escondidas." },
+];
 
 export default function Acesso() {
   const showSoon = useSoonNotice();
 
   return (
     <section id="planos" className={`overflow-hidden bg-bone text-ink ${section}`}>
-      <div className={wrap}>
-        <div className="grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-14">
-          <div>
-            <Eyebrow dark chapter="08" label="Acesso ao Método EIXO" />
-            <KineticHeading variant="slide" text="Produto único. Valor direto." className={`max-w-3xl ${h2}`} />
-            <p data-reveal="up" className="mt-6 max-w-md text-base leading-relaxed text-ink/70">
-              Sem planos confusos ou cobranças escondidas. O Método EIXO, da Nucleo Academy, está disponível em oferta única para aplicação prática no celular.
-            </p>
-          </div>
-
-          <div data-reveal="up">
-            <EditorialCarousel
-              slides={CARROSSEL_ACESSO}
-              ariaLabel="Prévia visual do Método EIXO"
-              aspect="16/10"
-              theme="light"
-            />
-          </div>
-        </div>
-
-        <article
+      <div className={`${wrap} grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20`}>
+        <img
           data-reveal="up"
-          className="mt-14 grid gap-10 rounded-3xl bg-ink p-8 text-white sm:p-12 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16"
-        >
-          <div className="lg:border-r lg:border-white/15 lg:pr-12">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-crimson">
-              {`${OFERTA_EIXO.brand} · Produto único`}
-            </p>
-            <h3 className="display mt-4 text-3xl sm:text-5xl">{OFERTA_EIXO.name}</h3>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-white/75">
-              {OFERTA_EIXO.subtitle}
-            </p>
+          src={IMAGE}
+          alt="Pessoa usando o Método EIXO no celular"
+          loading="lazy"
+          className="aspect-[4/3] w-full object-cover lg:aspect-[8/9] lg:max-h-[80svh]"
+        />
 
-            <div className="mt-8 flex items-baseline gap-2 border-t border-white/15 pt-8">
-              <span className="text-base font-medium text-white/65">R$</span>
-              <span className="display text-6xl tracking-tight sm:text-7xl">{OFERTA_EIXO.price}</span>
-            </div>
-            <p className="mt-2 text-xs uppercase tracking-[0.18em] text-white/50">
-              Valor único de referência · Sem descontos fictícios
-            </p>
-          </div>
+        <div className="max-w-xl">
+          <KineticHeading variant="slide" text="7 dias para decidir com calma." className={h2} />
 
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/55">O que está previsto no guia</p>
-            <ul className="mt-6 space-y-4 text-sm leading-relaxed text-white/85 sm:text-base">
+          <ul data-reveal="up" className="mt-8 space-y-6">
+            {MOTIVOS.map((m) => (
+              <li key={m.title}>
+                <h3 className="display text-lg sm:text-xl">· {m.title}</h3>
+                <p className="mt-1 text-base leading-relaxed text-ink/75">{m.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <details className="mt-6 border-y border-ink/15 py-3">
+            <summary className="cursor-pointer text-sm font-medium">Ver o que está previsto no guia</summary>
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink/75">
               {OFERTA_EIXO.includes.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span aria-hidden="true" className="text-crimson">✓</span>
-                  <span>{item}</span>
-                </li>
+                <li key={item}>✓ {item}</li>
               ))}
             </ul>
+          </details>
 
-            <Button
-              tone="light"
-              onClick={() =>
-                showSoon({
-                  badge: "Abertura em breve",
-                  title: "Acesso ao Método EIXO",
-                  description: `O checkout oficial do Método EIXO (Nucleo Academy) por R$ ${OFERTA_EIXO.price} será liberado em breve, com confirmação do formato do guia e condições de garantia.`,
-                })
-              }
-              className="mt-9 w-full py-4 text-sm sm:w-auto sm:px-12"
-            >
-              Acessar o Método EIXO
-            </Button>
+          <p className="mt-6 text-sm text-ink/70">
+            {OFERTA_EIXO.name} por{" "}
+            <strong className="display text-3xl text-ink">R$ {OFERTA_EIXO.price}</strong>
+          </p>
 
-            <p className="mt-5 text-xs leading-relaxed text-white/45">
-              Formato técnico do guia (PDF/web), condições de pagamento e eventual política de garantia e reembolso serão detalhados no checkout antes de qualquer cobrança.
-            </p>
-          </div>
-        </article>
+          <Button
+            onClick={() =>
+              showSoon({
+                badge: "Abertura em breve",
+                title: "Acesso ao Método EIXO",
+                description: `O checkout oficial do Método EIXO (Nucleo Academy) por R$ ${OFERTA_EIXO.price} será liberado em breve, com confirmação do formato do guia e condições de garantia.`,
+              })
+            }
+            className="mt-5 flex w-full items-center justify-center gap-4 rounded-full! bg-ink! px-10 py-4 text-base font-medium text-white! shadow-none transition-colors hover:bg-crimson! sm:w-auto sm:min-w-[18rem]"
+          >
+            Garantir meu acesso
+          </Button>
+
+          <p className="mt-4 text-xs leading-relaxed text-ink/60">
+            Checkout abre em breve. Formato técnico do guia (PDF/web), condições de pagamento, procedimento de reembolso e eventual garantia adicional serão detalhados antes de qualquer cobrança.
+          </p>
+        </div>
       </div>
     </section>
   );
