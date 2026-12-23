@@ -59,7 +59,7 @@ export default function Hero({ introDone }: { introDone: boolean }) {
       id="inicio"
       aria-roledescription="carrossel"
       aria-label="Destaques Método EIXO — Nucleo Academy"
-      className="relative flex h-svh min-h-[660px] touch-pan-y select-none flex-col justify-end overflow-hidden bg-ink lg:block lg:max-h-[1100px] lg:min-h-[640px]"
+      className="relative flex min-h-[max(660px,100svh)] touch-pan-y select-none flex-col justify-end overflow-hidden bg-ink pt-24 lg:block lg:h-svh lg:pt-0 lg:max-h-[1100px] lg:min-h-[560px]"
     >
       {/* Fotografia: rolagem > ponteiro > máscara de abertura > zoom > slides */}
       <div data-hero-media className="absolute inset-0 isolate">
@@ -79,29 +79,29 @@ export default function Hero({ introDone }: { introDone: boolean }) {
           </div>
         </div>
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-transparent lg:bg-gradient-to-r lg:from-ink/75 lg:via-ink/20" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25 lg:bg-gradient-to-r lg:from-ink/75 lg:via-ink/20 lg:to-transparent" />
       <div data-intro="veil" aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
 
       {/* Texto principal */}
-      <div data-hero-copy className="relative z-10 px-5 pb-8 sm:px-8 lg:absolute lg:left-[3.3%] lg:top-[15%] lg:p-0">
-        <p data-intro="lead" className="mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white/80 lg:text-xs">
-          <span className="h-px w-7 bg-crimson" aria-hidden="true" />
+      <div data-hero-copy className="relative z-10 px-5 pb-8 sm:px-8 lg:absolute lg:left-[3.3%] lg:top-[clamp(5rem,13%,9rem)] lg:p-0">
+        <p data-intro="lead" className="mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white/80 sm:tracking-[0.22em] lg:text-xs">
+          <span className="h-px w-7 shrink-0 bg-crimson" aria-hidden="true" />
           <span>Nucleo Academy · Método EIXO</span>
         </p>
-        <h1 data-intro="title" aria-label="Domínio sobre sua vida em 30 dias" className="display text-[clamp(2.9rem,12.5vw,6.8rem)] leading-[0.93] tracking-[-0.01em] lg:text-[min(7.1vw,11.2svh,7.6rem)]">
+        <h1 data-intro="title" aria-label="Domínio sobre sua vida em 30 dias" className="display text-[clamp(2.25rem,12.5vw,6.8rem)] leading-[0.93] tracking-[-0.01em] lg:text-[min(5.4vw,8.5svh,5.75rem)]">
           {["Domínio", "sobre", "sua vida", "em 30 dias"].map((line) => (
             <span key={line} data-hero-line aria-hidden="true" className="flex flex-col">{line}</span>
           ))}
         </h1>
-        <p data-intro="lead" className="mt-5 max-w-md text-base font-light leading-snug text-white/85 sm:text-lg lg:mt-[min(2vw,2.6svh)] lg:max-w-[34vw] lg:text-[clamp(.95rem,1.45vw,1.35rem)]">
+        <p data-intro="lead" className="mt-4 max-w-md text-[0.9375rem] min-[375px]:text-base sm:mt-5 font-light leading-snug text-white/85 sm:text-lg lg:mt-[min(1.4vw,2svh)] lg:max-w-[min(36vw,30rem)] lg:text-[clamp(.875rem,min(1.15vw,2svh),1.125rem)]">
           Identifique os padrões que alimentam a procrastinação e os impulsos, desenvolva autocontrole e transforme intenções em ações consistentes — com o Método EIXO.
         </p>
-        <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-7 lg:mt-[min(3vw,3.6svh)] lg:gap-[3vw]">
+        <div className="mt-6 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:gap-7 sm:mt-7 lg:mt-[min(2vw,2.8svh)] lg:gap-8">
           <div data-intro="cta" className="grid">
-            <Button href="#planos" className="px-8 py-3.5 text-sm lg:px-[3vw] lg:py-[1.1vw] lg:text-[clamp(.875rem,1.15vw,1.1rem)]">Conhecer o EIXO</Button>
+            <Button href="#planos" className="px-8 py-3.5 text-sm lg:px-8 lg:py-[clamp(.625rem,1.5svh,.875rem)] lg:text-[clamp(.875rem,1vw,1rem)]">Conhecer o EIXO</Button>
           </div>
           <div data-intro="cta">
-            <a href="#programas" className="group flex items-center justify-center gap-4 py-2 text-sm lg:text-[clamp(.875rem,1.15vw,1.1rem)]">
+            <a href="#programas" className="group flex items-center justify-center gap-4 py-2 text-sm lg:text-[clamp(.875rem,1vw,1rem)]">
               <span className="underline-grow">Entender o método</span>
               <Arrow className="transition-transform duration-300 group-hover:translate-x-2" />
             </a>
@@ -111,10 +111,10 @@ export default function Hero({ introDone }: { introDone: boolean }) {
 
       {/* Marca, controles e destaque */}
       <div className="relative z-10 flex flex-col items-start gap-3 px-5 pb-6 sm:px-8 md:flex-row md:items-end md:justify-between lg:contents">
-        <div data-hero-foot className="flex flex-col items-start md:order-2 md:items-center lg:absolute lg:inset-x-0 lg:bottom-[2.2%] lg:z-10 lg:mx-auto lg:w-max">
+        <div data-hero-foot className="flex max-w-full flex-col items-start md:order-2 md:items-center lg:absolute lg:inset-x-0 lg:bottom-[2.2%] lg:z-10 lg:mx-auto lg:w-max">
           <span className="sr-only">Método EIXO</span>
-          <p data-intro="brand" aria-hidden="true" className="display text-xl leading-none sm:text-2xl lg:text-[clamp(1.5rem,2.6vw,2.5rem)]">Método EIXO</p>
-          <div className="-ml-2 mt-1 flex items-center md:ml-0">
+          <p data-intro="brand" aria-hidden="true" className="display text-xl leading-none sm:text-2xl lg:text-[clamp(1.25rem,1.8vw,1.75rem)]">Método EIXO</p>
+          <div className="-ml-2 mt-1 flex max-w-full flex-wrap items-center md:ml-0 md:justify-center lg:flex-nowrap">
             <button data-intro="control" type="button" onClick={() => step(-1)} aria-label="Destaque anterior" className={control}>
               <Arrow className="size-4! rotate-180" />
             </button>
@@ -136,12 +136,12 @@ export default function Hero({ introDone }: { introDone: boolean }) {
           </div>
         </div>
 
-        <div data-hero-foot className="md:order-1 lg:absolute lg:bottom-[6%] lg:right-[3.3%] lg:z-10">
-          <div data-intro="feature" className="grid border-r border-white/50 pr-3 lg:pr-[1.3vw]">
+        <div data-hero-foot className="min-w-0 max-w-full md:order-1 lg:absolute lg:bottom-[6%] lg:right-[3.3%] lg:z-10">
+          <div data-intro="feature" className="grid grid-cols-[minmax(0,1fr)] border-r border-white/50 pr-3 lg:pr-[1.3vw]">
             {SLIDES.map((s, i) => (
               <div key={s.name} data-identity aria-hidden={i !== index} className={`[grid-area:1/1] ${i ? "invisible" : ""}`}>
                 <div className="overflow-hidden"><p data-id-item className="text-[10px] uppercase tracking-wide text-white/80 lg:text-[clamp(.65rem,.9vw,.85rem)]">{s.tag}</p></div>
-                <div className="overflow-hidden"><p data-id-item className="display whitespace-nowrap py-0.5 text-base leading-tight sm:text-lg lg:text-[clamp(1.125rem,1.8vw,1.7rem)]">{s.name}</p></div>
+                <div className="overflow-hidden"><p data-id-item className="display break-words py-0.5 text-base leading-tight sm:text-lg lg:whitespace-nowrap lg:text-[clamp(1rem,1.3vw,1.35rem)]">{s.name}</p></div>
                 <div className="overflow-hidden"><p data-id-item className="text-[10px] uppercase text-white/80 lg:text-[clamp(.65rem,.9vw,.85rem)]">{s.place}</p></div>
               </div>
             ))}

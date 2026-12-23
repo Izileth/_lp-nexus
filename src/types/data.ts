@@ -224,8 +224,11 @@ export const SLIDES: Slide[] = [
   { image: IMAGES.hero[2], tag: "Acesso simples", name: "No seu celular", place: "Aplicação no dia a dia", position: "object-center" },
 ];
 
-export const PILARES = ["Foco", "Autocontrole", "Disciplina", "Consistência", "Clareza", "Direção"];
-
+export const PILARES = [
+  "Feito para a rotina real",
+  "Com base em estudos científicos",
+  "Aprovado por atletas de renome",
+];
 export const PROGRAMAS = [
   { title: "Padrões", text: "Identifique os comportamentos e gatilhos que sabotam o seu progresso e alimentam a procrastinação.", image: IMAGES.programas.padroes },
   { title: "Observação", text: "Acompanhe o que acontece além da percepção imediata para enxergar o ciclo antes da reação impulsiva.", image: IMAGES.programas.observacao },
