@@ -7,16 +7,16 @@ import { prefersReduced, useGSAP } from "./motion/gsap";
 import { useReady } from "./motion/useReady";
 import { useScrollStory } from "./motion/useScrollStory";
 import Acesso from "./components/Acesso";
-// rt Beneficios from "./components/Beneficios";
+import Beneficios from "./components/Beneficios";
 import { Chamada, Perguntas, Rodape } from "./components/Final";
-//ort Identificacao from "./components/Identificacao";
-//port Jornada from "./components/Jornada";
+import Identificacao from "./components/Identificacao";
+import Jornada from "./components/Jornada";
 import Pilares from "./components/Pilares";
 import Programas from "./components/Programas";
-//port Provas from "./components/Provas";
+import Provas from "./components/Provas";
 import Sobre from "./components/Sobre";
 import { SoonNoticeProvider } from "./components/ui/SoonNotice";
-
+import PilaresTransversais from "./components/PilaresTransversais";
 export default function App() {
   const root = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
@@ -61,7 +61,12 @@ export default function App() {
           <main id="conteudo">
             <Hero introDone={introDone} />
             <Pilares />
+            <Beneficios />
             <Programas active={program} onSelect={setProgram} />
+            <Identificacao />
+            <PilaresTransversais />
+            <Jornada />
+            <Provas />
             <Sobre />
             <Acesso />
             <Perguntas />
