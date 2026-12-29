@@ -3,47 +3,109 @@
    1. Coloque o arquivo em  public/images/  (ex.: public/images/hero.jpg)
    2. Substitua o valor por  "/images/hero.jpg"
    ===================================================================== */
-const unsplash = (id: string, w = 900) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=${w}`;
+// const unsplash = (id: string, w = 900) =>
+//   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=${w}`;
 
 export const IMAGES = {
   hero: [
-    unsplash("1712153483492-cab99d90ca71", 2000),
-    unsplash("1753106478388-2b115d1eddca", 2000),
-    unsplash("1519904981063-b0cf448d479e", 2000),
+    // unsplash("1712153483492-cab99d90ca71", 2000),
+    "/images/hero-1.jpg",
+    // unsplash("1753106478388-2b115d1eddca", 2000),
+    "/images/hero-2.jpg",
+    // unsplash("1519904981063-b0cf448d479e", 2000),
+    "/images/hero-3.jpg",
   ],
-  manifesto: unsplash("1464746133101-a2c3f88e0dd9", 1200),
+  // manifesto: unsplash("1464746133101-a2c3f88e0dd9", 1200),
+  // manifesto: "/images/manifesto.jpg",
+  manifesto: "/images/hero-1.jpg",
   programas: {
-    padroes: unsplash("1567564586042-9173335de5f4"),
-    observacao: unsplash("1454942901704-3c44c11b2ad1"),
-    pratica: unsplash("1605296867724-fa87a8ef53fd"),
-    constancia: unsplash("1579389083395-4507e98b5e67"),
+    // padroes: unsplash("1567564586042-9173335de5f4"),
+    // padroes: "/images/programas-padroes.jpg",
+    padroes: "/images/hero-1.jpg",
+    // observacao: unsplash("1454942901704-3c44c11b2ad1"),
+    // observacao: "/images/programas-observacao.jpg",
+    observacao: "/images/hero-1.jpg",
+    // pratica: unsplash("1605296867724-fa87a8ef53fd"),
+    // pratica: "/images/programas-pratica.jpg",
+    pratica: "/images/hero-1.jpg",
+    // constancia: unsplash("1579389083395-4507e98b5e67"),
+    // constancia: "/images/programas-constancia.jpg",
+    constancia: "/images/hero-1.jpg",
   },
   eixo: {
-    identificacao: "/images/eixo-identificacao.jpg",
-    beneficios: "/images/eixo-beneficios.jpg",
+    identificacao: "/images/hero-1.jpg",
+    beneficios: "/images/hero-1.jpg",
     celular: "/images/eixo-celular.jpg",
     provas: "/images/eixo-provas.jpg",
   },
   galeria: {
-    escadaConcreto: unsplash("1452519264540-ad568c012856", 1200),
-    arquiteturaConcreto: unsplash("1741524916198-c1ddeaf89bc9", 1200),
-    mesaFoco: unsplash("1497032628192-86f99bcd76bc", 1200),
-    mesaLuz: unsplash("1764755932155-dabbee87df7e", 1200),
-    cadernoEscrita: unsplash("1434030216411-0b793f4b4173", 1200),
-    horizonteCalmo: unsplash("1494806465803-34e97e0ec1c0", 1200),
-    pedrasEquilibrio: unsplash("1758799819958-6bfece84708a", 1200),
-    pedrasMadeira: unsplash("1765490526233-8aa03da0cb5d", 1200),
-    celularEscuro: unsplash("1627659571191-a375af57df0f", 1200),
-    celularMesa: unsplash("1622799622659-25906a2cf2d2", 1200),
-    celularMao: unsplash("1632661674596-df8be070a5c5", 1200),
-    celularClose: unsplash("1726900303449-29d016b186ca", 1200),
-    equipeLaptop: unsplash("1522071820081-009f0129c71c", 1200),
-    equipeMesa: unsplash("1531482615713-2afd69097998", 1200),
-    equipeReuniao: unsplash("1517245386807-bb43f82c33c4", 1200),
+    // escadaConcreto: unsplash("1452519264540-ad568c012856", 1200),
+    // escadaConcreto: "/images/galeria-escada-concreto.jpg",
+    escadaConcreto: "/images/hero-1.jpg",
+    // arquiteturaConcreto: unsplash("1741524916198-c1ddeaf89bc9", 1200),
+    // arquiteturaConcreto: "/images/galeria-arquitetura-concreto.jpg",
+    arquiteturaConcreto: "/images/hero-1.jpg",
+    // mesaFoco: unsplash("1497032628192-86f99bcd76bc", 1200),
+    // mesaFoco: "/images/galeria-mesa-foco.jpg",
+    mesaFoco: "/images/hero-1.jpg",
+    // mesaLuz: unsplash("1764755932155-dabbee87df7e", 1200),
+    // mesaLuz: "/images/galeria-mesa-luz.jpg",
+    mesaLuz: "/images/hero-1.jpg",
+    // cadernoEscrita: unsplash("1434030216411-0b793f4b4173", 1200),
+    // cadernoEscrita: "/images/galeria-caderno-escrita.jpg",
+    cadernoEscrita: "/images/hero-1.jpg",
+    // horizonteCalmo: unsplash("1494806465803-34e97e0ec1c0", 1200),
+    // horizonteCalmo: "/images/galeria-horizonte-calmo.jpg",
+    horizonteCalmo: "/images/hero-1.jpg",
+    // pedrasEquilibrio: unsplash("1758799819958-6bfece84708a", 1200),
+    // pedrasEquilibrio: "/images/galeria-pedras-equilibrio.jpg",
+    pedrasEquilibrio: "/images/hero-1.jpg",
+    // pedrasMadeira: unsplash("1765490526233-8aa03da0cb5d", 1200),
+    // pedrasMadeira: "/images/galeria-pedras-madeira.jpg",
+    pedrasMadeira: "/images/hero-1.jpg",
+    // celularEscuro: unsplash("1627659571191-a375af57df0f", 1200),
+    // celularEscuro: "/images/galeria-celular-escuro.jpg",
+    celularEscuro: "/images/hero-1.jpg",
+    // celularMesa: unsplash("1622799622659-25906a2cf2d2", 1200),
+    // celularMesa: "/images/galeria-celular-mesa.jpg",
+    celularMesa: "/images/hero-1.jpg",
+    // celularMao: unsplash("1632661674596-df8be070a5c5", 1200),
+    // celularMao: "/images/galeria-celular-mao.jpg",
+    celularMao: "/images/hero-1.jpg",
+    // celularClose: unsplash("1726900303449-29d016b186ca", 1200),
+    // celularClose: "/images/galeria-celular-close.jpg",
+    celularClose: "/images/hero-1.jpg",
+    // equipeLaptop: unsplash("1522071820081-009f0129c71c", 1200),
+    // equipeLaptop: "/images/galeria-equipe-laptop.jpg",
+    equipeLaptop: "/images/hero-1.jpg",
+    // equipeMesa: unsplash("1531482615713-2afd69097998", 1200),
+    // equipeMesa: "/images/galeria-equipe-mesa.jpg",
+    equipeMesa: "/images/hero-1.jpg",
+    // equipeReuniao: unsplash("1517245386807-bb43f82c33c4", 1200),
+    // equipeReuniao: "/images/galeria-equipe-reuniao.jpg",
+    equipeReuniao: "/images/hero-1.jpg",
   },
-  comunidade: unsplash("1540634759006-203f597e1a34", 1200),
-  cta: unsplash("1762374008449-078f5155a225", 2000),
+  // comunidade: unsplash("1540634759006-203f597e1a34", 1200),
+  comunidade: "/images/man.jpg",
+  // acesso: unsplash("1758874383881-cd90c326058e", 1200),
+  // acesso: "/images/acesso.jpg",
+  acesso: "/images/hero-1.jpg",
+  // beneficiosDestaque: unsplash("1758874383881-cd90c326058e", 800),
+  // beneficiosDestaque: "/images/beneficios-destaque.jpg",
+  beneficiosDestaque: "/images/hero-1.jpg",
+  jornada: {
+    // acessar: unsplash("1584091377126-3817650725fc", 800),
+    // acessar: "/images/jornada-acessar.jpg",
+    acessar: "/images/hero-1.jpg",
+    // observar: unsplash("1763729625610-f356196f587a", 800),
+    // observar: "/images/jornada-observar.jpg",
+    observar: "/images/hero-1.jpg",
+    // aplicar: unsplash("1758874383881-cd90c326058e", 800),
+    // aplicar: "/images/jornada-aplicar.jpg",
+    aplicar: "/images/hero-1.jpg",
+  },
+  // cta: unsplash("1762374008449-078f5155a225", 2000),
+  cta: "/images/hero-1.jpg",
 };
 
 export const CARROSSEL_IDENTIFICACAO = [
@@ -325,6 +387,35 @@ export const BENEFICIOS: Beneficio[] = [
   },
 ];
 
+export const BENEFICIOS_IMAGENS = [
+  ...BENEFICIOS.map((b) => ({ src: b.image, alt: b.alt })),
+  {
+    src: IMAGES.beneficiosDestaque,
+    alt: "Homem sorrindo enquanto usa o celular no sofá",
+  },
+].slice(0, 4);
+
+export const JORNADA_PASSOS = [
+  {
+    title: "Acessar",
+    text: "Abra o guia do Método EIXO no seu celular.",
+    image: IMAGES.jornada.acessar,
+    alt: "Mãos segurando um celular sobre uma mesa",
+  },
+  {
+    title: "Observar",
+    text: "Anote os momentos em que você adia tarefas ou age por impulso.",
+    image: IMAGES.jornada.observar,
+    alt: "Mãos escrevendo em um caderno ao lado de um celular",
+  },
+  {
+    title: "Aplicar",
+    text: "Escolha uma prática e leve para a sua rotina, um dia de cada vez.",
+    image: IMAGES.jornada.aplicar,
+    alt: "Homem sorrindo enquanto usa o celular no sofá",
+  },
+];
+
 // Visão temporal de referência do README do Método EIXO (30 dias, marco inicial de 7 dias).
 // Não define nomes oficiais de módulos/aulas sem confirmação.
 export const JORNADA = [
@@ -390,6 +481,8 @@ export type Depoimento = {
   quote: string;
   author: string;
   context: string;
+  title?: string;
+  image?: string;
 };
 
 // Adicione aqui apenas relatos reais, com autorização explícita e contexto verificado.

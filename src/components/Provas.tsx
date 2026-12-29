@@ -1,14 +1,6 @@
-import { DEPOIMENTOS } from "../types/data";
+import { DEPOIMENTOS, type Depoimento } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
 import { h2, section, wrap } from "./ui/Ui";
-
-type Depoimento = {
-  quote: string;
-  author: string;
-  context: string;
-  title?: string;
-  image?: string;
-};
 
 export default function Provas() {
   const relatos: readonly Depoimento[] = DEPOIMENTOS;

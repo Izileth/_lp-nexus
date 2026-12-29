@@ -1,10 +1,8 @@
-import { OFERTA_EIXO } from "../types/data";
+import { IMAGES, OFERTA_EIXO } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
 import {  Button, h2, section, wrap } from "./ui/Ui";
 import { useSoonNotice } from "./ui/soonNoticeContext";
 
-const IMAGE =
-  "https://images.unsplash.com/photo-1758874383881-cd90c326058e?auto=format&fit=crop&w=1200&q=75";
 const MOTIVOS = [
   { title: "7 dias para desistir", text: "Mudou de ideia? Peça o cancelamento em até 7 dias e receba seu dinheiro de volta." },
   { title: "Prática no celular", text: "Um guia feito para você aplicar o Método EIXO no dia a dia." },
@@ -19,7 +17,7 @@ export default function Acesso() {
       <div className={`${wrap} grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20`}>
         <img
           data-reveal="up"
-          src={IMAGE}
+          src={IMAGES.acesso}
           alt="Pessoa usando o Método EIXO no celular"
           loading="lazy"
           className="aspect-[4/3] w-full object-cover lg:aspect-[8/9] lg:max-h-[80svh]"

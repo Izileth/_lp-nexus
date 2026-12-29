@@ -1,4 +1,4 @@
-import { BENEFICIOS } from "../types/data";
+import { BENEFICIOS_IMAGENS } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Button, h2, section, wrap } from "./ui/Ui";
 
@@ -9,14 +9,6 @@ const SINAIS = [
   "Age por impulso e se arrepende depois",
   "Sabe o que precisa fazer, mas não consegue manter",
 ];
-
-const IMAGENS = [
-  ...BENEFICIOS.map((b) => ({ src: b.image, alt: b.alt })),
-  {
-    src: "https://images.unsplash.com/photo-1758874383881-cd90c326058e?auto=format&fit=crop&w=800&q=75",
-    alt: "Homem sorrindo enquanto usa o celular no sofá",
-  },
-].slice(0, 4);
 
 export default function Beneficios() {
   return (
@@ -50,8 +42,8 @@ export default function Beneficios() {
         </div>
 
         <div data-reveal="up" className="grid grid-cols-2 gap-1.5">
-          {IMAGENS.map((img) => (
-            <img key={img.src} src={img.src} alt={img.alt} loading="lazy" className="aspect-square size-full object-cover" />
+          {BENEFICIOS_IMAGENS.map((img) => (
+            <img key={img.alt} src={img.src} alt={img.alt} loading="lazy" className="aspect-square size-full object-cover" />
           ))}
         </div>
       </div>
