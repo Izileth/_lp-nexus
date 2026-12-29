@@ -14,8 +14,8 @@ export default function Sobre() {
       <div className={`${wrap} grid gap-12 lg:grid-cols-2 lg:gap-20`}>
         {/* Composição fixa via CSS: a foto acompanha a leitura no desktop */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <div data-reveal="clip" className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-300 lg:aspect-auto lg:h-[min(720px,calc(100svh-9rem))]">
-            <img data-parallax="7" src={IMAGES.manifesto} alt="Pessoa no topo de uma montanha olhando o horizonte" loading="lazy" className="absolute inset-x-0 -top-[9%] h-[118%] w-full object-cover" />
+          <div data-reveal="clip" className="relative aspect-square overflow-hidden rounded-2xl bg-neutral-300 lg:aspect-auto lg:h-[min(720px,calc(100svh-9rem))]">
+            <img data-parallax="7" src={IMAGES.manifesto} alt="Contracapa do livro EIXO — Para quem foge da linha" loading="lazy" className="absolute inset-x-0 -top-[9%] h-[118%] w-full object-cover" />
           </div>
         </div>
         <div className="lg:py-16">

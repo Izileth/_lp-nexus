@@ -17,7 +17,7 @@ export const IMAGES = {
   ],
   // manifesto: unsplash("1464746133101-a2c3f88e0dd9", 1200),
   // manifesto: "/images/manifesto.jpg",
-  manifesto: "/images/hero-1.jpg",
+  manifesto: "/images/book-1.jpg",
   programas: {
     // padroes: unsplash("1567564586042-9173335de5f4"),
     // padroes: "/images/programas-padroes.jpg",
@@ -89,9 +89,15 @@ export const IMAGES = {
   comunidade: "/images/man.jpg",
   // acesso: unsplash("1758874383881-cd90c326058e", 1200),
   // acesso: "/images/acesso.jpg",
-  acesso: "/images/hero-1.jpg",
+  acesso: "/images/book-2.jpg",
   // beneficiosDestaque: unsplash("1758874383881-cd90c326058e", 800),
   // beneficiosDestaque: "/images/beneficios-destaque.jpg",
+  beneficios: [
+    "/images/closeup-1.jpg",
+    "/images/closeup-2.jpg",
+    "/images/closeup-3.jpg",
+    "/images/closeup-4.jpg",
+  ],
   beneficiosDestaque: "/images/hero-1.jpg",
   jornada: {
     // acessar: unsplash("1584091377126-3817650725fc", 800),
@@ -388,12 +394,23 @@ export const BENEFICIOS: Beneficio[] = [
 ];
 
 export const BENEFICIOS_IMAGENS = [
-  ...BENEFICIOS.map((b) => ({ src: b.image, alt: b.alt })),
   {
-    src: IMAGES.beneficiosDestaque,
-    alt: "Homem sorrindo enquanto usa o celular no sofá",
+    src: IMAGES.beneficios[0],
+    alt: "Homem de óculos escuros e camiseta preta segurando o livro EIXO",
   },
-].slice(0, 4);
+  {
+    src: IMAGES.beneficios[1],
+    alt: "Livro EIXO de capa branca sobre superfície neutra",
+  },
+  {
+    src: IMAGES.beneficios[2],
+    alt: "Livro EIXO sobre mesa de madeira ao lado de uma xícara de café e óculos",
+  },
+  {
+    src: IMAGES.beneficios[3],
+    alt: "Homem lendo o livro EIXO em ambiente iluminado",
+  },
+];
 
 export const JORNADA_PASSOS = [
   {

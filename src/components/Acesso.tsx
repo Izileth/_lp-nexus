@@ -20,9 +20,9 @@ export default function Acesso() {
         <img
           data-reveal="up"
           src={IMAGES.acesso}
-          alt="Pessoa usando o Método EIXO no celular"
+          alt="Capa do livro EIXO — Para quem foge da linha"
           loading="lazy"
-          className="aspect-[4/3] w-full object-cover lg:aspect-[8/9] lg:max-h-[80svh]"
+          className="aspect-square w-full object-cover lg:aspect-[8/9] lg:max-h-[80svh]"
         />
 
         <div className="max-w-xl">
