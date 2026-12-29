@@ -21,16 +21,16 @@ export const IMAGES = {
   programas: {
     // padroes: unsplash("1567564586042-9173335de5f4"),
     // padroes: "/images/programas-padroes.jpg",
-    padroes: "/images/hero-1.jpg",
+    padroes: "/images/programas-padroes.jpg",
     // observacao: unsplash("1454942901704-3c44c11b2ad1"),
     // observacao: "/images/programas-observacao.jpg",
-    observacao: "/images/hero-1.jpg",
+    observacao: "/images/programas-observacao.jpg",
     // pratica: unsplash("1605296867724-fa87a8ef53fd"),
     // pratica: "/images/programas-pratica.jpg",
-    pratica: "/images/hero-1.jpg",
+    pratica: "/images/programas-pratica.jpg",
     // constancia: unsplash("1579389083395-4507e98b5e67"),
     // constancia: "/images/programas-constancia.jpg",
-    constancia: "/images/hero-1.jpg",
+    constancia: "/images/programas-constancia.jpg",
   },
   eixo: {
     identificacao: "/images/hero-1.jpg",
@@ -111,7 +111,7 @@ export const IMAGES = {
     aplicar: "/images/hero-1.jpg",
   },
   // cta: unsplash("1762374008449-078f5155a225", 2000),
-  cta: "/images/hero-1.jpg",
+  cta: "/images/cta.jpg",
 };
 
 export const CARROSSEL_IDENTIFICACAO = [
