@@ -403,8 +403,8 @@ export const JORNADA_PASSOS = [
     alt: "Mãos segurando um celular sobre uma mesa",
   },
   {
-    title: "Observar",
-    text: "Anote os momentos em que você adia tarefas ou age por impulso.",
+    title: "Estudar",
+    text: "Analise em intervalos regulares os momentos em que você adia tarefas ou age por impulso.",
     image: IMAGES.jornada.observar,
     alt: "Mãos escrevendo em um caderno ao lado de um celular",
   },

@@ -6,7 +6,7 @@ export default function Jornada() {
   return (
     <section id="jornada" className={`overflow-hidden bg-bone text-ink ${section}`}>
       <div className={wrap}>
-        <KineticHeading variant="slide" text="Como aplicar" className={h2} />
+        <KineticHeading variant="slide" text="Como funciona?" className={h2} />
 
         <ol className="mt-8 grid gap-10 md:grid-cols-3 md:gap-4">
           {JORNADA_PASSOS.map((p, i) => (
