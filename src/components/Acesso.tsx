@@ -1,7 +1,9 @@
 import { IMAGES, OFERTA_EIXO } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
-import {  Button, h2, section, wrap } from "./ui/Ui";
+import { Button, h2, section, wrap } from "./ui/Ui";
 import { useSoonNotice } from "./ui/soonNoticeContext";
+
+const PRECO_ANTIGO = "49,90";
 
 const MOTIVOS = [
   { title: "7 dias para desistir", text: "Mudou de ideia? Peça o cancelamento em até 7 dias e receba seu dinheiro de volta." },
@@ -44,17 +46,25 @@ export default function Acesso() {
             </ul>
           </details>
 
-          <p className="mt-6 text-sm text-ink/70">
-            {OFERTA_EIXO.name} por{" "}
-            <strong className="display text-3xl text-ink">R$ {OFERTA_EIXO.price}</strong>
-          </p>
+          <div className="mt-6">
+            <p className="text-sm text-ink/70">{OFERTA_EIXO.name}</p>
+            <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-base text-ink/60">
+                De <del className="decoration-crimson decoration-2">R$ {PRECO_ANTIGO}</del>
+              </span>
+              <span className="text-base text-ink/70">
+                por{" "}
+                <strong className="display text-4xl text-ink">R$ {OFERTA_EIXO.price}</strong>
+              </span>
+            </p>
+          </div>
 
           <Button
             onClick={() =>
               showSoon({
                 badge: "Abertura em breve",
                 title: "Acesso ao Método EIXO",
-                description: `O checkout oficial do Método EIXO (Nucleo Academy) por R$ ${OFERTA_EIXO.price} será liberado em breve, com confirmação do formato do guia e condições de garantia.`,
+                description: `O checkout oficial do Método EIXO (Nucleo Academy), de R$ ${PRECO_ANTIGO} por R$ ${OFERTA_EIXO.price}, será liberado em breve, com confirmação do formato do guia e condições de garantia.`,
               })
             }
             className="mt-5 flex w-full items-center justify-center gap-4 rounded-full! bg-ink! px-10 py-4 text-base font-medium text-white! shadow-none transition-colors hover:bg-crimson! sm:w-auto sm:min-w-[18rem]"
