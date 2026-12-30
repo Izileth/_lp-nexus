@@ -61,7 +61,7 @@ export default function Header({ ready, onProgram, onMenu }: Props) {
   });
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40">
+    <header className="relative">
       <div className={`absolute inset-0 border-b border-white/10 bg-ink/95 transition-opacity duration-300 ${solid ? "opacity-100" : "opacity-0"}`} />
       <div data-progress aria-hidden="true" className="absolute inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-crimson" />
       <div className={`relative flex items-center justify-between px-5 transition-[padding] duration-300 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-[3.3%] ${solid ? "py-3" : "py-5 lg:py-[1.7vw]"}`}>

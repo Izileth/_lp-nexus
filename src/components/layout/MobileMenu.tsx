@@ -58,7 +58,7 @@ export default function MobileMenu({ active, onToggle }: { active: string; onTog
       </button>
 
       {createPortal(
-        <div ref={panel} id="menu-mobile" inert={!open} className="invisible fixed inset-0 z-30 flex flex-col justify-between overflow-y-auto bg-ink px-5 pb-8 pt-28 sm:px-8 lg:hidden">
+        <div ref={panel} id="menu-mobile" inert={!open} className="invisible fixed inset-0 z-30 flex flex-col justify-between overflow-y-auto bg-ink px-5 pb-8 pt-36 sm:px-8 lg:hidden">
           <nav className="flex flex-col" aria-label="Menu móvel">
             {NAV.map((item, i) => (
               <a key={item.href} href={item.href} onClick={leave} aria-current={active === item.href ? "location" : undefined} className="block overflow-hidden border-b border-white/10 py-4">

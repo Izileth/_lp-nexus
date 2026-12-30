@@ -452,7 +452,9 @@ export const FLUXO_OPERACIONAL = [
 export const OFERTA_EIXO = {
   brand: "Nucleo Academy",
   name: "Método EIXO",
+  oldPrice: "49,90",
   price: "27,90",
+  countdownMinutes: 120,
   subtitle: "Acesso único ao guia prático do Método EIXO para desenvolver foco, autocontrole e consistência no horizonte de 30 dias.",
   includes: [
     "Guia simples do Método EIXO para acessar direto pelo celular",

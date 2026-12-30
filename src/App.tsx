@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Header from "./components/layout/Header";
 import Hero from "./components/Hero";
 import { SLIDES } from "./types/data";
@@ -17,12 +17,24 @@ import Provas from "./components/Provas";
 import Sobre from "./components/Sobre";
 import { SoonNoticeProvider } from "./components/ui/SoonNotice";
 import PilaresTransversais from "./components/PilaresTransversais";
+import OfferBanner from "./components/offer/OfferBanner";
+import OfferCountdown from "./components/offer/OfferCountdown";
+import OfferOverlay from "./components/offer/OfferOverlay";
+import { useOfferCountdown } from "./components/offer/useOfferCountdown";
+
 export default function App() {
   const root = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
+  const overlayTriggerRef = useRef<HTMLElement | null>(null);
+  const autoOpenedRef = useRef(false);
   const ready = useReady(SLIDES[0].image);
+  const countdown = useOfferCountdown();
   const [introDone, setIntroDone] = useState(false);
   const [program, setProgram] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [bannerOpen, setBannerOpen] = useState(true);
+  const [bannerHeight, setBannerHeight] = useState(0);
+  const [overlayOpen, setOverlayOpen] = useState(false);
 
   // Abertura cinematográfica (roda uma vez; redimensionar a janela não a repete)
   useGSAP(
@@ -48,15 +60,55 @@ export default function App() {
 
   useScrollStory(root, ready);
 
+  // Abre a página de sobreposição da oferta uma vez após a abertura do site
+  useEffect(() => {
+    if (!introDone || autoOpenedRef.current) return;
+    const timer = window.setTimeout(() => {
+      if (autoOpenedRef.current || menuOpen) return;
+      autoOpenedRef.current = true;
+      setOverlayOpen(true);
+    }, 1400);
+    return () => window.clearTimeout(timer);
+  }, [introDone, menuOpen]);
+
+  useEffect(() => {
+    root.current?.style.setProperty("--offer-banner-h", `${bannerOpen ? bannerHeight : 0}px`);
+  }, [bannerOpen, bannerHeight]);
+
   const onMenu = useCallback((open: boolean) => {
+    setMenuOpen(open);
     if (page.current) page.current.inert = open;
+  }, []);
+
+  const openOverlay = useCallback(() => {
+    autoOpenedRef.current = true;
+    if (document.activeElement instanceof HTMLElement) {
+      overlayTriggerRef.current = document.activeElement;
+    }
+    setOverlayOpen(true);
+  }, []);
+
+  const closeOverlay = useCallback(() => {
+    setOverlayOpen(false);
+    overlayTriggerRef.current?.focus();
+    overlayTriggerRef.current = null;
   }, []);
 
   return (
     <SoonNoticeProvider>
       <div ref={root} data-loading="">
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-ink">Pular para o conteúdo</a>
-        <Header ready={ready} onProgram={setProgram} onMenu={onMenu} />
+        <div className="fixed inset-x-0 top-0 z-40">
+          {bannerOpen && (
+            <OfferBanner
+              countdown={countdown}
+              onOpenOverlay={openOverlay}
+              onDismiss={() => setBannerOpen(false)}
+              onHeightChange={setBannerHeight}
+            />
+          )}
+          <Header ready={ready} onProgram={setProgram} onMenu={onMenu} />
+        </div>
         <div ref={page}>
           <main id="conteudo">
             <Hero introDone={introDone} />
@@ -74,6 +126,13 @@ export default function App() {
           </main>
           <Rodape />
         </div>
+        <OfferCountdown
+          ready={ready}
+          hidden={menuOpen}
+          countdown={countdown}
+          onOpenOverlay={openOverlay}
+        />
+        {overlayOpen && <OfferOverlay countdown={countdown} onClose={closeOverlay} />}
       </div>
     </SoonNoticeProvider>
   );
