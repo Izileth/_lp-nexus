@@ -83,7 +83,7 @@ export default function Hero({ introDone }: { introDone: boolean }) {
       <div data-intro="veil" aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
 
       {/* Texto principal */}
-      <div data-hero-copy className="relative z-10 px-5 pb-8 sm:px-8 lg:absolute lg:left-[3.3%] lg:top-[calc(clamp(5rem,13%,9rem)+var(--offer-banner-h,0px))] lg:p-0">
+      <div data-hero-copy className="relative z-10 px-5 pb-8 sm:px-8 lg:absolute lg:left-[3.3%] lg:top-[calc(clamp(5rem,13%,9rem)+var(--offer-banner-h,0px))] lg:p-0 lg:transition-[top] lg:duration-300">
         <p data-intro="lead" className="mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white/80 sm:tracking-[0.22em] lg:text-xs">
           <span className="h-px w-7 shrink-0 bg-crimson" aria-hidden="true" />
           <span>Nucleo Academy · Método EIXO</span>

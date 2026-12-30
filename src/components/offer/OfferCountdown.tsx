@@ -51,6 +51,7 @@ export default function OfferCountdown({ ready, hidden = false, countdown, onOpe
       ref={ref}
       aria-label="Contador da oferta do Método EIXO"
       aria-hidden={hidden || undefined}
+      inert={hidden}
       className={`fixed bottom-4 right-4 z-[45] transition-opacity duration-300 sm:bottom-6 sm:right-6 ${
         hidden ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
