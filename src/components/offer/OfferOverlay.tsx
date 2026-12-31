@@ -247,9 +247,7 @@ export default function OfferOverlay({ countdown, onClose }: Props) {
             <div data-offer-block className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
               <Magnetic>
                 <Button
-                  href={OFERTA_EIXO.checkoutUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  to="/checkout"
                   shine
                   arrow
                   className="cta-halo px-8 py-3.5 text-sm"

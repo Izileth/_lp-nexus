@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router";
 import { OFERTA_EIXO } from "../../types/data";
 import { gsap, MQ, useGSAP } from "../../motion/gsap";
 import type { OfferCountdownState } from "./useOfferCountdown";
@@ -92,10 +93,8 @@ export default function OfferBanner({ countdown, onOpenOverlay, onDismiss, onHei
             Ver oferta
           </button>
 
-          <a
-            href={OFERTA_EIXO.checkoutUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/checkout"
             className="cta-shine cta-shine-light group/banner hidden items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-[11px] font-semibold text-ink transition-transform duration-200 hover:bg-bone active:scale-[0.97] md:inline-flex"
           >
             <span>Garantir</span>
@@ -109,7 +108,7 @@ export default function OfferBanner({ countdown, onOpenOverlay, onDismiss, onHei
             >
               <path d="M5 12h14m-6-6 6 6-6 6" />
             </svg>
-          </a>
+          </Link>
         </div>
 
         <button

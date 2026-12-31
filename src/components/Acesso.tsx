@@ -161,9 +161,7 @@ export default function Acesso() {
           <div className="mt-6 flex flex-col gap-3 sm:items-start">
             <Magnetic className="inline-flex w-full sm:w-auto">
               <Button
-                href={OFERTA_EIXO.checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                to="/checkout"
                 tone="dark"
                 shine
                 arrow

@@ -137,9 +137,7 @@ export default function OfferCountdown({ ready, hidden = false, countdown, onOpe
 
             <div className="mt-4 flex items-center gap-3 border-t border-white/10 pt-3.5">
               <Button
-                href={OFERTA_EIXO.checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                to="/checkout"
                 shine
                 arrow
                 className="flex-1 px-5 py-2.5 text-xs"

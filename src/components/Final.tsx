@@ -106,9 +106,7 @@ export function Chamada() {
         <div data-reveal="up" className="mt-10 flex justify-center">
           <Magnetic>
             <Button
-              href={OFERTA_EIXO.checkoutUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              to="/checkout"
               shine
               arrow
               className="cta-halo px-10 py-4 text-sm sm:px-12 sm:text-base"
