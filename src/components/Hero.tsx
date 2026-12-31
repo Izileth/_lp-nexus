@@ -3,6 +3,7 @@ import { preload } from "react-dom";
 import { SLIDES } from "../types/data";
 import { useMentorCarousel } from "../motion/useMentorCarousel";
 import { gsap, MQ, SplitText, useGSAP } from "../motion/gsap";
+import { Magnetic } from "../motion/Magnetic";
 import { Arrow, Button } from "./ui/Ui";
 
 const control = "grid size-9 place-items-center rounded-full transition-colors hover:bg-white/15";
@@ -98,7 +99,16 @@ export default function Hero({ introDone }: { introDone: boolean }) {
         </p>
         <div className="mt-6 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:gap-7 sm:mt-7 lg:mt-[min(2vw,2.8svh)] lg:gap-8">
           <div data-intro="cta" className="grid">
-            <Button href="#planos" className="px-8 py-3.5 text-sm lg:px-8 lg:py-[clamp(.625rem,1.5svh,.875rem)] lg:text-[clamp(.875rem,1vw,1rem)]">Conhecer o EIXO</Button>
+            <Magnetic className="grid w-full min-[480px]:inline-flex">
+              <Button
+                href="#planos"
+                shine
+                arrow
+                className="px-8 py-3.5 text-sm lg:px-8 lg:py-[clamp(.625rem,1.5svh,.875rem)] lg:text-[clamp(.875rem,1vw,1rem)]"
+              >
+                Conhecer o EIXO
+              </Button>
+            </Magnetic>
           </div>
           <div data-intro="cta">
             <a href="#programas" className="group flex items-center justify-center gap-4 py-2 text-sm lg:text-[clamp(.875rem,1vw,1rem)]">

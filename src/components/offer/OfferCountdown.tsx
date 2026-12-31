@@ -102,7 +102,7 @@ export default function OfferCountdown({ ready, hidden = false, countdown, onOpe
             <div className="mt-3 flex items-end justify-between gap-3">
               <div>
                 <p className="display text-lg leading-none">{OFERTA_EIXO.name}</p>
-                <p className="mt-1 text-[11px] text-white/60">Acesso único · 7 dias para desistir</p>
+                <p className="mt-1 text-[11px] text-white/60">{OFERTA_EIXO.discountLabel} · 7 dias para desistir</p>
               </div>
               <div className="text-right">
                 <p className="text-[11px] text-white/55">
@@ -119,15 +119,31 @@ export default function OfferCountdown({ ready, hidden = false, countdown, onOpe
               aria-label={`Tempo restante: ${countdown.hours} horas, ${countdown.minutes} minutos e ${countdown.seconds} segundos`}
             >
               {units.map((u) => (
-                <div key={u.label} className="rounded-xl border border-white/10 bg-ink/90 px-2 py-2.5 text-center">
-                  <p className="display text-2xl leading-none tabular-nums text-white">{u.value}</p>
+                <div key={u.label} className="overflow-hidden rounded-xl border border-white/10 bg-ink/90 px-2 py-2.5 text-center">
+                  <p className="display text-2xl leading-none tabular-nums text-white">
+                    <span key={u.value} className="digit-tick">{u.value}</span>
+                  </p>
                   <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.18em] text-white/50">{u.label}</p>
                 </div>
               ))}
             </div>
 
+            <div aria-hidden="true" className="mt-3 h-1 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full origin-left rounded-full bg-crimson transition-transform duration-1000 ease-linear"
+                style={{ transform: `scaleX(${countdown.progress})` }}
+              />
+            </div>
+
             <div className="mt-4 flex items-center gap-3 border-t border-white/10 pt-3.5">
-              <Button href="#planos" className="flex-1 px-5 py-2.5 text-xs">
+              <Button
+                href={OFERTA_EIXO.checkoutUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                shine
+                arrow
+                className="flex-1 px-5 py-2.5 text-xs"
+              >
                 Garantir acesso
               </Button>
               <button

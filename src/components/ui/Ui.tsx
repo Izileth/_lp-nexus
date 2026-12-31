@@ -15,20 +15,41 @@ export function Logo() {
   );
 }
 
-type SharedButtonProps = { children: string; tone?: "light" | "dark"; className?: string };
+type SharedButtonProps = {
+  children: string;
+  tone?: "light" | "dark";
+  className?: string;
+  shine?: boolean;
+  arrow?: boolean;
+};
 type AnchorButtonProps = SharedButtonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 type NativeButtonProps = SharedButtonProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
 type ButtonProps = AnchorButtonProps | NativeButtonProps;
 
-/** Botão com troca de texto vertical no hover/foco */
-export function Button({ children, tone = "light", className = "", ...props }: ButtonProps) {
+/** Botão com troca de texto vertical no hover/foco, brilho opcional e seta animada */
+export function Button({ children, tone = "light", className = "", shine = false, arrow = false, ...props }: ButtonProps) {
   const colors = tone === "light" ? "bg-white text-ink" : "bg-ink text-white ring-1 ring-inset ring-white/20";
-  const classes = `group/btn inline-flex cursor-pointer justify-center overflow-hidden rounded-full font-semibold transition-transform duration-300 active:scale-[.97] ${colors} ${className}`;
+  const shineClass = shine ? (tone === "light" ? "cta-shine cta-shine-light" : "cta-shine") : "";
+  const classes = `group/btn inline-flex cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full font-semibold transition-transform duration-300 active:scale-[.97] ${colors} ${shineClass} ${className}`;
   const label = (
-    <span className="relative block overflow-hidden whitespace-nowrap leading-[1.4]">
-      <span className="block transition-transform duration-500 ease-[cubic-bezier(.76,0,.18,1)] group-hover/btn:-translate-y-full group-focus-visible/btn:-translate-y-full">{children}</span>
-      <span aria-hidden="true" className="absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(.76,0,.18,1)] group-hover/btn:translate-y-0 group-focus-visible/btn:translate-y-0">{children}</span>
-    </span>
+    <>
+      <span className="relative z-10 block overflow-hidden whitespace-nowrap leading-[1.4]">
+        <span className="block transition-transform duration-500 ease-[cubic-bezier(.76,0,.18,1)] group-hover/btn:-translate-y-full group-focus-visible/btn:-translate-y-full">{children}</span>
+        <span aria-hidden="true" className="absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(.76,0,.18,1)] group-hover/btn:translate-y-0 group-focus-visible/btn:translate-y-0">{children}</span>
+      </span>
+      {arrow && (
+        <svg
+          viewBox="0 0 24 24"
+          className="relative z-10 size-4 shrink-0 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover/btn:translate-x-1 group-focus-visible/btn:translate-x-1"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14m-6-6 6 6-6 6" />
+        </svg>
+      )}
+    </>
   );
 
   if ("href" in props && props.href !== undefined) {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { IMAGES, OFERTA_EIXO } from "../../types/data";
 import { gsap, MQ, prefersReduced, SplitText, useGSAP } from "../../motion/gsap";
+import { Magnetic } from "../../motion/Magnetic";
 import { Button } from "../ui/Ui";
 import type { OfferCountdownState } from "./useOfferCountdown";
 
@@ -87,14 +88,6 @@ export default function OfferOverlay({ countdown, onClose }: Props) {
     },
     [onClose],
   );
-
-  const handleGoToOffer = useCallback(() => {
-    handleClose(() => {
-      window.requestAnimationFrame(() => {
-        document.getElementById("planos")?.scrollIntoView({ behavior: prefersReduced() ? "instant" : "smooth" });
-      });
-    });
-  }, [handleClose]);
 
   useEffect(() => {
     document.documentElement.style.overflow = "hidden";
@@ -206,19 +199,32 @@ export default function OfferOverlay({ countdown, onClose }: Props) {
                 aria-label={`Tempo restante: ${countdown.hours} horas, ${countdown.minutes} minutos e ${countdown.seconds} segundos`}
               >
                 {units.map((u) => (
-                  <div key={u.label} className="rounded-xl border border-white/10 bg-ink/90 px-3 py-3 text-center">
-                    <p className="display text-2xl leading-none tabular-nums text-white sm:text-[1.75rem]">{u.value}</p>
+                  <div key={u.label} className="overflow-hidden rounded-xl border border-white/10 bg-ink/90 px-3 py-3 text-center">
+                    <p className="display text-2xl leading-none tabular-nums text-white sm:text-[1.75rem]">
+                      <span key={u.value} className="digit-tick">{u.value}</span>
+                    </p>
                     <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-white/50">{u.label}</p>
                   </div>
                 ))}
+              </div>
+              <div aria-hidden="true" className="mt-2.5 h-1 overflow-hidden rounded-full bg-white/10 sm:max-w-xs">
+                <div
+                  className="h-full origin-left rounded-full bg-crimson transition-transform duration-1000 ease-linear"
+                  style={{ transform: `scaleX(${countdown.progress})` }}
+                />
               </div>
             </div>
 
             {/* Preço */}
             <div data-offer-block className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-4">
               <div>
-                <p className="text-xs text-white/60">
-                  De <del className="decoration-crimson decoration-2">R$ {OFERTA_EIXO.oldPrice}</del> por
+                <p className="flex items-center gap-2 text-xs text-white/60">
+                  <span>
+                    De <del className="decoration-crimson decoration-2">R$ {OFERTA_EIXO.oldPrice}</del> por
+                  </span>
+                  <span className="rounded-full bg-crimson/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                    {OFERTA_EIXO.discountLabel}
+                  </span>
                 </p>
                 <p className="display mt-0.5 text-3xl leading-none text-white sm:text-4xl">R$ {OFERTA_EIXO.price}</p>
               </div>
@@ -239,9 +245,18 @@ export default function OfferOverlay({ countdown, onClose }: Props) {
 
             {/* Ações */}
             <div data-offer-block className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-              <Button onClick={handleGoToOffer} className="px-8 py-3.5 text-sm">
-                Garantir meu acesso
-              </Button>
+              <Magnetic>
+                <Button
+                  href={OFERTA_EIXO.checkoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  shine
+                  arrow
+                  className="cta-halo px-8 py-3.5 text-sm"
+                >
+                  Garantir meu acesso
+                </Button>
+              </Magnetic>
               <button
                 type="button"
                 onClick={() => handleClose()}
@@ -252,7 +267,7 @@ export default function OfferOverlay({ countdown, onClose }: Props) {
             </div>
 
             <p data-offer-block className="mt-4 text-[11px] leading-relaxed text-white/45">
-              Checkout oficial abre em breve. Formato técnico do guia, condições de pagamento e política de reembolso serão confirmados antes de qualquer cobrança.
+              Pagamento seguro com garantia de 7 dias. Você será direcionado ao checkout oficial do {OFERTA_EIXO.name}.
             </p>
           </div>
         </div>

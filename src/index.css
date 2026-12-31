@@ -92,7 +92,79 @@
 }
 a:hover .underline-grow, a:focus-visible .underline-grow { background-size: 100% 1px; }
 
+/* Reflexo diagonal suave nos CTAs principais */
+@keyframes cta-shine-sweep {
+  0%, 68% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+  74% { opacity: 1; }
+  94% { transform: translateX(260%) skewX(-22deg); opacity: 1; }
+  100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+}
+
+.cta-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+  animation: cta-shine-sweep 4.6s cubic-bezier(0.76, 0, 0.18, 1) infinite;
+}
+
+.cta-shine-light::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(159 18 24 / 0.16) 45%,
+    rgb(255 255 255 / 0.6) 55%,
+    transparent 100%
+  );
+}
+
+/* Pulso sutil de halo carmim para o CTA final */
+@keyframes cta-halo {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(159 18 24 / 0.35), 0 12px 36px -12px rgb(159 18 24 / 0.45); }
+  50% { box-shadow: 0 0 0 10px rgb(159 18 24 / 0), 0 18px 44px -10px rgb(159 18 24 / 0.6); }
+}
+
+.cta-halo {
+  animation: cta-halo 3.2s ease-in-out infinite;
+}
+
+/* Micro-salto suave ao atualizar dígitos do cronômetro */
+@keyframes digit-tick {
+  0% { transform: translateY(-28%); opacity: 0.45; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.digit-tick {
+  display: inline-block;
+  animation: digit-tick 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Abertura suave de <details> */
+details[open] > p,
+details[open] > ul {
+  animation: details-fade 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes details-fade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
+  .cta-shine::after { display: none; }
 }

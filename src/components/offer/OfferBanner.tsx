@@ -64,6 +64,9 @@ export default function OfferBanner({ countdown, onOpenOverlay, onDismiss, onHei
 
           <span className="text-white/85">
             <strong className="display mr-1.5 text-[11px] text-white sm:text-xs">{OFERTA_EIXO.name}</strong>
+            <span className="hidden rounded-full bg-crimson/20 px-2 py-0.5 mr-1.5 text-[10px] font-semibold uppercase tracking-wider text-white lg:inline-flex">
+              {OFERTA_EIXO.discountLabel}
+            </span>
             <span className="text-white/60">
               de <del className="decoration-crimson decoration-2">R$ {OFERTA_EIXO.oldPrice}</del>
             </span>{" "}
@@ -90,10 +93,22 @@ export default function OfferBanner({ countdown, onOpenOverlay, onDismiss, onHei
           </button>
 
           <a
-            href="#planos"
-            className="hidden rounded-full bg-white px-3.5 py-1 text-[11px] font-semibold text-ink transition-transform duration-200 hover:bg-bone active:scale-[0.97] md:inline-flex"
+            href={OFERTA_EIXO.checkoutUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta-shine cta-shine-light group/banner hidden items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-[11px] font-semibold text-ink transition-transform duration-200 hover:bg-bone active:scale-[0.97] md:inline-flex"
           >
-            Garantir
+            <span>Garantir</span>
+            <svg
+              viewBox="0 0 24 24"
+              className="size-3 transition-transform duration-200 group-hover/banner:translate-x-0.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
           </a>
         </div>
 
@@ -107,6 +122,14 @@ export default function OfferBanner({ countdown, onOpenOverlay, onDismiss, onHei
             <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
           </svg>
         </button>
+      </div>
+
+      {/* Progresso discreto do tempo restante */}
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-white/10">
+        <div
+          className="h-full origin-left bg-crimson/80 transition-transform duration-1000 ease-linear"
+          style={{ transform: `scaleX(${countdown.progress})` }}
+        />
       </div>
     </aside>
   );

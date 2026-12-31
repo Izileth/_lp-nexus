@@ -25,6 +25,7 @@ export type OfferCountdownState = {
   minutes: string;
   seconds: string;
   formatted: string;
+  progress: number;
   expired: boolean;
 };
 
@@ -40,6 +41,7 @@ function formatRemaining(ms: number): OfferCountdownState {
     minutes,
     seconds,
     formatted: `${hours}:${minutes}:${seconds}`,
+    progress: Math.min(1, clamped / DURATION_MS),
     expired: clamped === 0,
   };
 }

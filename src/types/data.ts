@@ -454,6 +454,8 @@ export const OFERTA_EIXO = {
   name: "Método EIXO",
   oldPrice: "49,90",
   price: "27,90",
+  discountLabel: "44% OFF",
+  checkoutUrl: "https://pay.cakto.com.br/3adbrbf_1504731?sck=pagina-de-vendas",
   countdownMinutes: 120,
   subtitle: "Acesso único ao guia prático do Método EIXO para desenvolver foco, autocontrole e consistência no horizonte de 30 dias.",
   includes: [
