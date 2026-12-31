@@ -2,88 +2,65 @@ import { GALERIA_ROTINA, PARA_QUEM_NAO, SITUACOES } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
 
-const ILUSTRACOES = [
-  // Relógio: adiamento
-  <>
-    <circle cx="32" cy="32" r="27" strokeDasharray="2 6" />
-    <circle cx="32" cy="32" r="18" />
-    <path d="M32 21v11l8 5" />
-  </>,
-  // Ciclo: recomeçar
-  <>
-    <path d="M50 32a18 18 0 0 1-31 12.5" />
-    <path d="M14 32a18 18 0 0 1 31-12.5" />
-    <path d="M45 9v11H34M19 55V44h11" />
-  </>,
-  // Emaranhado: falta de clareza
-  <>
-    <path d="M8 46C14 16 40 10 38 28S14 46 18 30s34-20 32-2-22 22-16 6 18-4 22 12" />
-    <circle cx="8" cy="46" r="3" fill="currentColor" />
-    <circle cx="56" cy="46" r="3" fill="currentColor" />
-  </>,
-  // Lista: tarefas inacabadas
-  <>
-    <rect x="8" y="10" width="12" height="12" rx="3" />
-    <path d="M11 16l3 3 5-6M28 16h28" />
-    <rect x="8" y="27" width="12" height="12" rx="3" />
-    <path d="M28 33h20" />
-    <rect x="8" y="44" width="12" height="12" rx="3" strokeDasharray="3 3" />
-    <path d="M28 50h24" strokeDasharray="3 5" />
-  </>,
-];
-
 export default function Identificacao() {
   const imagem = GALERIA_ROTINA[0];
 
   return (
     <section id="para-quem" className={`overflow-hidden bg-bone text-ink ${section}`}>
-      <div className={`${wrap} grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20`}>
+      <div className={`${wrap} grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20`}>
         <div>
           <Eyebrow dark chapter="02" label="Identificação" />
           <KineticHeading variant="slide" text="Cansado de adiar e recomeçar toda semana?" className={h2} />
           <p data-reveal="up" className="mt-5 max-w-xl text-base leading-relaxed text-ink/75">
+            <strong className="font-semibold text-ink">
+              Você não está apenas adiando uma tarefa. Pode estar evitando o desconforto que ela provoca.
+            </strong>{" "}
             Veja se alguma destas situações faz parte da sua rotina:
           </p>
 
-          <ul className="mt-6 grid gap-3 min-[480px]:grid-cols-2">
-            {SITUACOES.slice(0, 4).map((s, i) => {
-              const escuro = i === 0 || i === 3;
-
-              return (
-                <li
-                  key={s.number}
-                  data-reveal="up"
-                  className={`rounded-2xl border p-5 sm:p-6 ${escuro ? "border-ink bg-ink text-white" : "border-ink/10 bg-white text-ink"
-                    }`}
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="display text-3xl leading-none sm:text-4xl">{s.number}</span>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 64 64"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="size-10 opacity-70"
-                    >
-                      {ILUSTRACOES[i]}
-                    </svg>
-                  </div>
-                  <p className="mt-4 text-sm font-semibold leading-snug">{s.title}</p>
-                </li>
-              );
-            })}
+          <ul className="mt-8 border-t border-ink/15">
+            {SITUACOES.slice(0, 4).map((s) => (
+              <li
+                key={s.number}
+                data-reveal="up"
+                className="flex items-baseline gap-5 border-b border-ink/15 py-5"
+              >
+                <span className="display text-xs text-ink/40">{s.number}</span>
+                <p className="display text-lg uppercase leading-tight sm:text-xl">{s.title}</p>
+              </li>
+            ))}
           </ul>
 
-          <p data-reveal="up" className="mt-5 max-w-xl text-xs italic leading-relaxed text-ink/60">
-            Reconhecer-se nesses pontos não é um diagnóstico. Os resultados com o método variam de pessoa para pessoa.
-          </p>
+          <div data-reveal="up" className="border-b border-ink/15 py-6">
+            <p className="display text-xs uppercase text-ink/40">O que a psicologia explica</p>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-ink/75">
+              Muitas vezes, o problema não é falta de capacidade ou de conhecimento. Ansiedade,
+              insegurança, frustração e tédio podem fazer você trocar o que importa por uma
+              satisfação imediata. O alívio vem agora, mas o peso fica para depois.
+            </p>
+            <cite className="mt-3 block text-xs not-italic leading-relaxed text-ink/60">
+              Sirois, F. M.; Pychyl, T. A. (2013). Procrastination and the priority of short-term
+              mood regulation: consequences for future self.{" "}
+              <em>Social and Personality Psychology Compass</em>, 7(2), 115–127.{" "}
+              <a
+                href="https://doi.org/10.1111/spc3.12011"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                DOI: 10.1111/spc3.12011
+              </a>
+            </cite>
+          </div>
 
-          <details className="mt-4 max-w-xl text-sm text-ink/75">
-            <summary className="cursor-pointer font-medium text-ink">Quando o EIXO não é indicado</summary>
-            <ul className="mt-3 space-y-2">
+          <details className="group border-b border-ink/15 text-sm text-ink/75">
+            <summary className="flex cursor-pointer list-none items-center justify-between py-5 font-medium text-ink [&::-webkit-details-marker]:hidden">
+              Quando o EIXO não é indicado
+              <span aria-hidden="true" className="text-lg transition-transform group-open:rotate-45">
+                +
+              </span>
+            </summary>
+            <ul className="space-y-2 pb-5">
               {PARA_QUEM_NAO.map((item) => (
                 <li key={item}>— {item}</li>
               ))}
@@ -92,10 +69,15 @@ export default function Identificacao() {
 
           <Button
             href="#planos"
-            className="mt-7 flex w-full items-center justify-center rounded-full! bg-ink! px-10 py-4 text-base font-medium text-white! transition-colors hover:bg-neutral-700! sm:w-max"
+            className="mt-8 flex w-full items-center justify-center rounded-full! bg-ink! px-10 py-4 text-base font-medium text-white! transition-colors hover:bg-neutral-700! sm:w-max"
           >
             Conhecer o EIXO →
           </Button>
+
+          <p data-reveal="up" className="mt-5 max-w-xl text-xs leading-relaxed text-ink/60">
+            Reconhecer-se nesses pontos não é um diagnóstico. Os resultados com o método variam de
+            pessoa para pessoa.
+          </p>
         </div>
 
         <img
@@ -103,7 +85,7 @@ export default function Identificacao() {
           src={imagem.image}
           alt={imagem.label}
           loading="lazy"
-          className="aspect-[4/3] w-full rounded-3xl object-cover lg:aspect-square"
+          className="aspect-[4/3] w-full object-cover lg:aspect-square"
         />
       </div>
     </section>
