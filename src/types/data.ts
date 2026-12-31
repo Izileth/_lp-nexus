@@ -295,8 +295,9 @@ export const SLIDES: Slide[] = [
 export const PILARES = [
   "Feito para a rotina real",
   "Com base em estudos científicos",
-  "Aprovado por atletas de renome",
+  "Para Homens Comuns, como você",
 ];
+
 export const PROGRAMAS = [
   { title: "Padrões", text: "Identifique os comportamentos e gatilhos que sabotam o seu progresso e alimentam a procrastinação.", image: IMAGES.programas.padroes },
   { title: "Observação", text: "Acompanhe o que acontece além da percepção imediata para enxergar o ciclo antes da reação impulsiva.", image: IMAGES.programas.observacao },
