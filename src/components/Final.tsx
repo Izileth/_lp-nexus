@@ -39,7 +39,14 @@ export function Chamada() {
         </h2>
         <p data-reveal="up" className="mx-auto mt-6 max-w-lg text-lg text-white/80">Conquiste mais domínio sobre sua vida em 30 dias com o Método EIXO, da Nucleo Academy.</p>
         <div data-reveal="up" className="mt-9">
-          <Button href="#planos" className="px-10 py-4 text-sm">Acessar por R$ 27,90</Button>
+          <Button
+            href="https://pay.cakto.com.br/3adbrbf_1504731?sck=pagina-de-vendas"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-10 py-4 text-sm"
+          >
+            Acessar por R$ 27,90
+          </Button>
         </div>
       </div>
     </section>
