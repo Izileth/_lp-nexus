@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { BENEFICIOS, GALERIA_ROTINA } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
 import { gsap, MQ, useGSAP } from "../motion/gsap";
-import { h2, section } from "./ui/Ui";
+import { Eyebrow, h2, section } from "./ui/Ui";
 
 const SPEED = 40; // pixels por segundo
 
@@ -47,6 +47,7 @@ export default function PilaresTransversais() {
 
   return (
     <section ref={ref} id="pilares" className={`overflow-hidden bg-coal ${section}`}>
+      <Eyebrow chapter="04" label="Os 6 pilares" className="justify-center px-5" />
       <KineticHeading variant="slide" text="6 pilares para a sua rotina" className={`px-5 text-center ${h2}`} />
 
       <div

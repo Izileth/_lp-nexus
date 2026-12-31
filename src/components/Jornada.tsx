@@ -1,11 +1,12 @@
 import { JORNADA_PASSOS } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
-import { Button, h2, section, wrap } from "./ui/Ui";
+import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 export default function Jornada() {
   return (
     <section id="jornada" className={`overflow-hidden bg-bone text-ink ${section}`}>
       <div className={wrap}>
+        <Eyebrow dark chapter="05" label="Como funciona" />
         <KineticHeading variant="slide" text="Como funciona?" className={h2} />
 
         <ol className="mt-8 grid gap-10 md:grid-cols-3 md:gap-4">

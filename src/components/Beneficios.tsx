@@ -1,6 +1,6 @@
 import { BENEFICIOS_IMAGENS } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
-import { Button, h2, section, wrap } from "./ui/Ui";
+import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 const SINAIS = [
   "Adia o que é importante até o último minuto",
@@ -15,6 +15,7 @@ export default function Beneficios() {
     <section id="beneficios" className={`overflow-hidden bg-coal ${section}`}>
       <div className={`${wrap} grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16`}>
         <div className="max-w-xl">
+          <Eyebrow chapter="01" label="Disciplina" />
           <KineticHeading variant="slide" text="Disciplina de forma simples." className={h2} />
           <p data-reveal="up" className="mt-5 text-base leading-relaxed text-white/75">
             O Método EIXO ajuda você a identificar os padrões por trás da procrastinação e dos impulsos e a praticar ações mais consistentes, direto pelo celular.

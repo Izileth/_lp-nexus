@@ -88,9 +88,9 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
-export function Eyebrow({ chapter, label, dark = false }: { chapter: string; label: string; dark?: boolean }) {
+export function Eyebrow({ chapter, label, dark = false, className = "" }: { chapter: string; label: string; dark?: boolean; className?: string }) {
   return (
-    <p data-reveal="left" className={`flex items-center gap-4 text-xs font-medium uppercase tracking-[0.2em] ${dark ? "text-crimson" : "text-white/60"}`}>
+    <p data-reveal="left" className={`flex items-center gap-4 text-xs font-medium uppercase tracking-[0.2em] ${dark ? "text-crimson" : "text-white/60"} ${className}`}>
       <span>{chapter}</span>
       <span className="h-px w-10 bg-current" />
       <span>{label}</span>

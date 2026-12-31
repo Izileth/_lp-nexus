@@ -3,7 +3,7 @@ import { IMAGES, OFERTA_EIXO } from "../types/data";
 import { gsap, MQ, useGSAP } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Magnetic } from "../motion/Magnetic";
-import { Button, h2, section, wrap } from "./ui/Ui";
+import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 const MOTIVOS = [
   { title: "7 dias para desistir", text: "Mudou de ideia? Peça o cancelamento em até 7 dias e receba seu dinheiro de volta." },
@@ -104,6 +104,7 @@ export default function Acesso() {
         </div>
 
         <div className="max-w-xl">
+          <Eyebrow dark chapter="07" label="Acesso e oferta" />
           <KineticHeading variant="slide" text="7 dias para decidir com calma." className={h2} />
 
           <ul data-acesso-motivos className="mt-8 space-y-6">

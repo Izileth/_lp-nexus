@@ -1,6 +1,6 @@
 import { DEPOIMENTOS, type Depoimento } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
-import { h2, section, wrap } from "./ui/Ui";
+import { Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 export default function Provas() {
   const relatos: readonly Depoimento[] = DEPOIMENTOS;
@@ -9,6 +9,8 @@ export default function Provas() {
   return (
     <section id="provas" className={`overflow-hidden bg-coal ${section}`}>
       <div className={wrap}>
+        {/* Ao ativar DEPOIMENTOS, renumere Sobre, Acesso e Perguntas (+1) */}
+        <Eyebrow chapter="06" label="Relatos" />
         <KineticHeading variant="slide" text="Quem já aplicou o EIXO conta como foi" className={h2} />
 
         <ul className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">

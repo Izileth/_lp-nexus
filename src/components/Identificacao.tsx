@@ -1,6 +1,6 @@
 import { GALERIA_ROTINA, PARA_QUEM_NAO, SITUACOES } from "../types/data";
 import { KineticHeading } from "../motion/KineticHeading";
-import { Button, h2, section, wrap } from "./ui/Ui";
+import { Button, Eyebrow, h2, section, wrap } from "./ui/Ui";
 
 const ILUSTRACOES = [
   // Relógio: adiamento
@@ -39,6 +39,7 @@ export default function Identificacao() {
     <section id="para-quem" className={`overflow-hidden bg-bone text-ink ${section}`}>
       <div className={`${wrap} grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20`}>
         <div>
+          <Eyebrow dark chapter="03" label="Identificação" />
           <KineticHeading variant="slide" text="Cansado de adiar e recomeçar toda semana?" className={h2} />
           <p data-reveal="up" className="mt-5 max-w-xl text-base leading-relaxed text-ink/75">
             Veja se alguma destas situações faz parte da sua rotina:

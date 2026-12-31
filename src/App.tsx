@@ -114,9 +114,9 @@ export default function App() {
             <Hero introDone={introDone} />
             <Pilares />
             <Beneficios />
-            <Programas active={program} onSelect={setProgram} />
             <Identificacao />
             <PilaresTransversais />
+            <Programas active={program} onSelect={setProgram} />
             <Jornada />
             <Provas />
             <Sobre />
