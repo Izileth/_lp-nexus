@@ -1,8 +1,9 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
+import { Link, type LinkProps } from "react-router";
 
-export function Logo() {
-  return (
-    <a href="#inicio" className="flex items-center gap-2.5 lg:gap-3" aria-label="Nucleo Academy — início">
+export function Logo({ to }: { to?: string } = {}) {
+  const content = (
+    <>
       <svg viewBox="0 0 44 64" className="h-11 w-auto lg:h-[clamp(2.75rem,4.4vw,4.25rem)]" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
         <path d="M5 12 4 2l9 5 9-6 9 6 9-5-1 10z" fill="currentColor" stroke="none" />
         <path d="M3 17h38v28L22 61 3 45z" />
@@ -11,6 +12,20 @@ export function Logo() {
       <span className="text-[13px] font-medium uppercase leading-[1.15] tracking-wide lg:text-[clamp(.875rem,1.35vw,1.3rem)]">
         Nucleo<br />Academy
       </span>
+    </>
+  );
+
+  if (to) {
+    return (
+      <Link to={to} className="flex items-center gap-2.5 lg:gap-3" aria-label="Nucleo Academy — início">
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a href="#inicio" className="flex items-center gap-2.5 lg:gap-3" aria-label="Nucleo Academy — início">
+      {content}
     </a>
   );
 }
@@ -22,9 +37,10 @@ type SharedButtonProps = {
   shine?: boolean;
   arrow?: boolean;
 };
-type AnchorButtonProps = SharedButtonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
-type NativeButtonProps = SharedButtonProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
-type ButtonProps = AnchorButtonProps | NativeButtonProps;
+type AnchorButtonProps = SharedButtonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; to?: undefined };
+type RouterButtonProps = SharedButtonProps & Omit<LinkProps, "children" | "className"> & { to: string; href?: undefined };
+type NativeButtonProps = SharedButtonProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined; to?: undefined };
+type ButtonProps = AnchorButtonProps | RouterButtonProps | NativeButtonProps;
 
 /** Botão com troca de texto vertical no hover/foco, brilho opcional e seta animada */
 export function Button({ children, tone = "light", className = "", shine = false, arrow = false, ...props }: ButtonProps) {
@@ -52,8 +68,12 @@ export function Button({ children, tone = "light", className = "", shine = false
     </>
   );
 
+  if ("to" in props && props.to !== undefined) {
+    return <Link {...(props as RouterButtonProps)} className={classes}>{label}</Link>;
+  }
+
   if ("href" in props && props.href !== undefined) {
-    return <a {...props} className={classes}>{label}</a>;
+    return <a {...(props as AnchorButtonProps)} className={classes}>{label}</a>;
   }
 
   const { type = "button", ...buttonProps } = props as NativeButtonProps;
