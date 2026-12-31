@@ -15,7 +15,7 @@ export default function Sobre() {
         {/* Composição fixa via CSS: a foto acompanha a leitura no desktop */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <div data-reveal="clip" className="relative aspect-square overflow-hidden rounded-2xl bg-neutral-300 lg:aspect-auto lg:h-[min(720px,calc(100svh-9rem))]">
-            <img data-parallax="7" src={IMAGES.manifesto} alt="Contracapa do livro EIXO — Para quem foge da linha" loading="lazy" className="absolute inset-x-0 -top-[9%] h-[118%] w-full object-cover" />
+            <img data-parallax="7" src={IMAGES.manifesto} alt="Checklist de Autogestão — O ritual da manhã em 1 página, em livro e celular" loading="lazy" className="absolute inset-x-0 -top-[9%] h-[118%] w-full object-cover object-center" />
           </div>
         </div>
         <div className="lg:py-16">

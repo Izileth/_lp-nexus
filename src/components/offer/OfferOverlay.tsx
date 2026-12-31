@@ -132,8 +132,8 @@ export default function OfferOverlay({ countdown, onClose }: Props) {
           <img
             data-offer-media
             src={IMAGES.acesso}
-            alt="Capa do livro EIXO — Para quem foge da linha"
-            className="absolute inset-0 size-full object-cover"
+            alt="Método EIXO — O início do domínio pessoal, em livro e celular"
+            className="absolute inset-0 size-full object-cover object-center"
           />
           <div
             aria-hidden="true"

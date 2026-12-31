@@ -90,9 +90,9 @@ export default function Acesso() {
           <img
             data-parallax="6"
             src={IMAGES.acesso}
-            alt="Capa do livro EIXO — Para quem foge da linha"
+            alt="Método EIXO — O início do domínio pessoal, em livro e celular"
             loading="lazy"
-            className="absolute inset-x-0 -top-[7%] h-[114%] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+            className="absolute inset-x-0 -top-[7%] h-[114%] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
           />
           <div
             data-acesso-badge

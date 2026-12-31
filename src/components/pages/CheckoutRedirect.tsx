@@ -176,15 +176,15 @@ export default function CheckoutRedirect() {
               : "Aguarde um instante enquanto preparamos sua oferta."}
           </p>
 
-          {/* Resumo do produto com capa proporcional (1906x2112 ≈ 9:10, sem corte) */}
+          {/* Resumo do produto com capa proporcional (1154x1363 ≈ 17:20, sem corte) */}
           <div
             data-chk-stagger
             className="mt-5 flex items-center gap-4 rounded-xl border border-white/10 bg-ink/75 p-3"
           >
-            <div className="aspect-[9/10] w-[72px] shrink-0 overflow-hidden rounded-lg bg-[#a8a8a8] ring-1 ring-white/15 sm:w-[78px]">
+            <div className="aspect-[17/20] w-[72px] shrink-0 overflow-hidden rounded-lg bg-[#e4e4e4] ring-1 ring-white/15 sm:w-[78px]">
               <img
                 src={IMAGES.acesso}
-                alt="Capa do livro EIXO — Para quem foge da linha"
+                alt="Método EIXO — O início do domínio pessoal, em livro e celular"
                 className="size-full object-cover object-center"
               />
             </div>

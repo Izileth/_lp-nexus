@@ -17,7 +17,7 @@ export const IMAGES = {
   ],
   // manifesto: unsplash("1464746133101-a2c3f88e0dd9", 1200),
   // manifesto: "/images/manifesto.jpg",
-  manifesto: "/images/book-1.jpg",
+  manifesto: "/images/product/close-2.jpg",
   programas: {
     // padroes: unsplash("1567564586042-9173335de5f4"),
     // padroes: "/images/programas-padroes.jpg",
@@ -50,13 +50,13 @@ export const IMAGES = {
     mesaFoco: "/images/programas-padroes.jpg",
     // mesaLuz: unsplash("1764755932155-dabbee87df7e", 1200),
     // mesaLuz: "/images/galeria-mesa-luz.jpg",
-    mesaLuz: "/images/closeup-3.jpg",
+    mesaLuz: "/images/product/close-4.jpg",
     // cadernoEscrita: unsplash("1434030216411-0b793f4b4173", 1200),
     // cadernoEscrita: "/images/galeria-caderno-escrita.jpg",
     cadernoEscrita: "/images/programas-constancia.jpg",
     // horizonteCalmo: unsplash("1494806465803-34e97e0ec1c0", 1200),
     // horizonteCalmo: "/images/galeria-horizonte-calmo.jpg",
-    horizonteCalmo: "/images/closeup-4.jpg",
+    horizonteCalmo: "/images/product/close-3.jpg",
     // pedrasEquilibrio: unsplash("1758799819958-6bfece84708a", 1200),
     // pedrasEquilibrio: "/images/galeria-pedras-equilibrio.jpg",
     pedrasEquilibrio: "/images/programas-observacao.jpg",
@@ -89,14 +89,14 @@ export const IMAGES = {
   comunidade: "/images/man.jpg",
   // acesso: unsplash("1758874383881-cd90c326058e", 1200),
   // acesso: "/images/acesso.jpg",
-  acesso: "/images/book-2.jpg",
+  acesso: "/images/product/close-1.jpg",
   // beneficiosDestaque: unsplash("1758874383881-cd90c326058e", 800),
   // beneficiosDestaque: "/images/beneficios-destaque.jpg",
   beneficios: [
-    "/images/closeup-1.jpg",
-    "/images/closeup-2.jpg",
-    "/images/closeup-3.jpg",
-    "/images/closeup-4.jpg",
+    "/images/product/close-4.jpg",
+    "/images/product/close-3.jpg",
+    "/images/product/close-5.jpg",
+    "/images/product/close-1.jpg",
   ],
   beneficiosDestaque: "/images/hero-1.jpg",
   jornada: {
@@ -397,19 +397,19 @@ export const BENEFICIOS: Beneficio[] = [
 export const BENEFICIOS_IMAGENS = [
   {
     src: IMAGES.beneficios[0],
-    alt: "Homem de óculos escuros e camiseta preta segurando o livro EIXO",
+    alt: "Livro e versão no celular de EIXO na Prática sobre rochas em fundo claro",
   },
   {
     src: IMAGES.beneficios[1],
-    alt: "Livro EIXO de capa branca sobre superfície neutra",
+    alt: "Cartões de Bolso do EIXO e smartphone em cena escura com água",
   },
   {
     src: IMAGES.beneficios[2],
-    alt: "Livro EIXO sobre mesa de madeira ao lado de uma xícara de café e óculos",
+    alt: "Protocolo de 7 Dias em livro e smartphone sobre pedras escuras",
   },
   {
     src: IMAGES.beneficios[3],
-    alt: "Homem lendo o livro EIXO em ambiente iluminado",
+    alt: "Kit Método EIXO — O início do domínio pessoal em livro e celular",
   },
 ];
 
