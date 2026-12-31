@@ -104,7 +104,7 @@ export default function Acesso() {
         </div>
 
         <div className="max-w-xl">
-          <Eyebrow dark chapter="07" label="Acesso e oferta" />
+          <Eyebrow dark chapter="06" label="Acesso e oferta" />
           <KineticHeading variant="slide" text="7 dias para decidir com calma." className={h2} />
 
           <ul data-acesso-motivos className="mt-8 space-y-6">

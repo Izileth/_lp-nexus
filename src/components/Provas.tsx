@@ -10,7 +10,7 @@ export default function Provas() {
     <section id="provas" className={`overflow-hidden bg-coal ${section}`}>
       <div className={wrap}>
         {/* Ao ativar DEPOIMENTOS, renumere Sobre, Acesso e Perguntas (+1) */}
-        <Eyebrow chapter="06" label="Relatos" />
+        <Eyebrow chapter="05" label="Relatos" />
         <KineticHeading variant="slide" text="Quem já aplicou o EIXO conta como foi" className={h2} />
 
         <ul className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">

@@ -4,6 +4,7 @@ import { Flip, gsap, MQ, useGSAP } from "../motion/gsap";
 import { KineticHeading } from "../motion/KineticHeading";
 import { Arrow, Eyebrow, h2, section, wrap } from "./ui/Ui";
 import { useSoonNotice } from "./ui/soonNoticeContext";
+import PilaresTransversais from "./PilaresTransversais";
 
 type Props = { active: number; onSelect: (i: number) => void };
 
@@ -34,7 +35,7 @@ export default function Programas({ active, onSelect }: Props) {
     <section ref={ref} id="programas" className={`relative overflow-hidden ${section}`}>
       <p aria-hidden="true" data-drift="14" className="outline-word display pointer-events-none absolute left-0 top-6 whitespace-nowrap text-[22vw] leading-none">EIXO</p>
       <div className={`${wrap} relative`}>
-        <Eyebrow chapter="02" label="Método EIXO" />
+        <Eyebrow chapter="03" label="Método EIXO" />
         <KineticHeading text="Observação e prática para sair do ciclo repetitivo." className={`max-w-3xl ${h2}`} />
         <p data-reveal="up" className="mt-5 max-w-2xl text-base leading-relaxed text-white/70">
           O Método EIXO combina conteúdo estruturado, acompanhamento do que acontece além da percepção imediata e práticas simples para o dia a dia — sem prometer atalhos milagrosos.
@@ -78,6 +79,9 @@ export default function Programas({ active, onSelect }: Props) {
           ))}
         </div>
       </div>
+
+      {/* Complemento visual: 6 pilares transversais do Método EIXO */}
+      <PilaresTransversais />
     </section>
   );
 }

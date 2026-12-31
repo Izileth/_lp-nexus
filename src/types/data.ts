@@ -299,10 +299,10 @@ export const PILARES = [
 ];
 
 export const PROGRAMAS = [
-  { title: "Padrões", text: "Identifique os comportamentos e gatilhos que sabotam o seu progresso e alimentam a procrastinação.", image: IMAGES.programas.padroes },
-  { title: "Observação", text: "Acompanhe o que acontece além da percepção imediata para enxergar o ciclo antes da reação impulsiva.", image: IMAGES.programas.observacao },
-  { title: "Prática", text: "Aplique orientações objetivas no cotidiano para fortalecer o autocontrole sem depender de motivação passageira.", image: IMAGES.programas.pratica },
-  { title: "Constância", text: "Transforme intenções em ações consistentes, um dia de cada vez, dentro do horizonte de 30 dias.", image: IMAGES.programas.constancia },
+  { title: "Enxergar", text: "Perceber o que tá acontecendo. “Tô pegando o celular sem pensar.”", image: IMAGES.programas.padroes },
+  { title: "Interromper", text: "Criar uma pausa entre a vontade e a ação.' Esperar 10 minutos antes de decidir.'", image: IMAGES.programas.observacao },
+  { title: "Excluir", text: " Deixar o caminho certo mais fácil e o errado mais difícil. Celular longe, roupa do treino separada..", image: IMAGES.programas.pratica },
+  { title: "Operar", text: "Fazer a ação concreta, mesmo pequena. Levantar, treinar 20 minutos, começar a tarefa.", image: IMAGES.programas.constancia },
 ];
 
 export const SITUACOES = [

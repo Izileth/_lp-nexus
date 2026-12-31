@@ -16,7 +16,6 @@ import Programas from "./components/Programas";
 import Provas from "./components/Provas";
 import Sobre from "./components/Sobre";
 import { SoonNoticeProvider } from "./components/ui/SoonNotice";
-import PilaresTransversais from "./components/PilaresTransversais";
 import OfferBanner from "./components/offer/OfferBanner";
 import OfferCountdown from "./components/offer/OfferCountdown";
 import OfferOverlay from "./components/offer/OfferOverlay";
@@ -115,7 +114,6 @@ export default function App() {
             <Pilares />
             <Beneficios />
             <Identificacao />
-            <PilaresTransversais />
             <Programas active={program} onSelect={setProgram} />
             <Jornada />
             <Provas />

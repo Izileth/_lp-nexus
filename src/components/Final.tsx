@@ -10,7 +10,7 @@ export function Perguntas() {
     <section className={section}>
       <div className={`${wrap} grid gap-12 lg:grid-cols-[2fr_3fr]`}>
         <div>
-          <Eyebrow chapter="08" label="Dúvidas" />
+          <Eyebrow chapter="07" label="Dúvidas" />
           <KineticHeading variant="slide" text="Antes de começar" className={h2} />
         </div>
         <div className="border-t border-white/15">

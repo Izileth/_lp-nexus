@@ -6,7 +6,7 @@ export default function Jornada() {
   return (
     <section id="jornada" className={`overflow-hidden bg-bone text-ink ${section}`}>
       <div className={wrap}>
-        <Eyebrow dark chapter="05" label="Como funciona" />
+        <Eyebrow dark chapter="04" label="Como funciona" />
         <KineticHeading variant="slide" text="Como funciona?" className={h2} />
 
         <ol className="mt-8 grid gap-10 md:grid-cols-3 md:gap-4">

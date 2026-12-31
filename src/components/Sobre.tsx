@@ -19,7 +19,7 @@ export default function Sobre() {
           </div>
         </div>
         <div className="lg:py-16">
-          <Eyebrow dark chapter="06" label="A marca por trás do EIXO" />
+          <Eyebrow dark chapter="05" label="A marca por trás do EIXO" />
           <KineticHeading variant="scrub" text="Por trás do Método EIXO está a Nucleo Academy" className={h2} />
           <p data-reveal="up" className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
             A Nucleo Academy é a marca-mãe: um ecossistema de desenvolvimento pessoal fundamentado no domínio próprio. O Método EIXO nasce dessa base como uma aplicação direta e acessível para foco, autocontrole e consistência em 30 dias.
