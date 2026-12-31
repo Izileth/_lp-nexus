@@ -1,21 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { IMAGES, OFERTA_EIXO } from "../../types/data";
-import { gsap, MQ, prefersReduced, SplitText, useGSAP } from "../../motion/gsap";
-import { Magnetic } from "../../motion/Magnetic";
-import { Button, Logo, wrap } from "../ui/Ui";
+import { gsap, MQ, prefersReduced, useGSAP } from "../../motion/gsap";
+import { Button } from "../ui/Ui";
 
-const REDIRECT_MS = 3800;
-const REDUCED_REDIRECT_MS = 1800;
+const REDIRECT_MS = 2200;
+const REDUCED_REDIRECT_MS = 1200;
 
 const STEPS = [
-  { threshold: 0, label: "Confirmando oferta do Método EIXO" },
-  { threshold: 38, label: "Validando ambiente seguro de pagamento" },
-  { threshold: 76, label: "Redirecionando para o checkout oficial" },
+  { threshold: 0, label: "Oferta aplicada" },
+  { threshold: 34, label: "Ambiente seguro validado" },
+  { threshold: 72, label: "Abrindo checkout oficial" },
 ];
-
-const RING_RADIUS = 26;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export default function CheckoutRedirect() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -23,10 +19,9 @@ export default function CheckoutRedirect() {
   const [progress, setProgress] = useState(0);
   const [redirecting, setRedirecting] = useState(false);
 
-  // Atualiza o título da aba e garante scroll no topo
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = `Redirecionando — ${OFERTA_EIXO.name}`;
+    document.title = `Preparando checkout — ${OFERTA_EIXO.name}`;
     document.documentElement.style.overflow = "";
     window.scrollTo({ top: 0, behavior: "instant" });
     return () => {
@@ -34,7 +29,6 @@ export default function CheckoutRedirect() {
     };
   }, []);
 
-  // Cronômetro de progresso e redirecionamento automático
   useEffect(() => {
     const duration = prefersReduced() ? REDUCED_REDIRECT_MS : REDIRECT_MS;
     const start = performance.now();
@@ -49,10 +43,12 @@ export default function CheckoutRedirect() {
 
     const tick = (now: number) => {
       const elapsed = now - start;
-      const pct = Math.min(100, (elapsed / duration) * 100);
-      setProgress(pct);
+      const linear = Math.min(1, elapsed / duration);
+      // Curva suave: acelera no início para dar sensação de resposta imediata e prepara no final
+      const eased = 1 - Math.pow(1 - linear, 2.1);
+      setProgress(eased * 100);
 
-      if (elapsed < duration) {
+      if (linear < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
         triggerRedirect();
@@ -60,80 +56,44 @@ export default function CheckoutRedirect() {
     };
 
     rafId = window.requestAnimationFrame(tick);
-    return () => {
-      window.cancelAnimationFrame(rafId);
-    };
+    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
-  // Entrada cinematográfica GSAP seguindo o design da LP
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        const split = SplitText.create("[data-chk-title]", {
-          type: "lines",
-          mask: "lines",
-          linesClass: "split-line",
-          aria: "none",
-        });
-
         const tl = gsap.timeline({ defaults: { ease: "rise" } });
-
-        tl.fromTo(
-          "[data-chk-header]",
-          { y: -16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6 },
-          0,
-        )
+        tl.fromTo("[data-chk-top]", { y: -10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0)
           .fromTo(
             "[data-chk-card]",
-            { clipPath: "inset(100% 0% 0% 0%)", y: 24, scale: 0.98 },
-            { clipPath: "inset(0% 0% 0% 0%)", y: 0, scale: 1, duration: 0.78, ease: "cut" },
-            0.05,
-          )
-          .fromTo(
-            "[data-chk-topbar]",
-            { scaleX: 0 },
-            { scaleX: 1, duration: 0.7, ease: "cut" },
-            0.25,
+            { y: 18, opacity: 0, scale: 0.985 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: "cut" },
+            0.04,
           )
           .from(
-            "[data-chk-media]",
-            { scale: 1.09, duration: 1.2, ease: "rise" },
-            0.15,
-          )
-          .from(split.lines, { yPercent: 120, duration: 0.72, stagger: 0.08 }, 0.3)
-          .from(
-            "[data-chk-fade]",
-            { y: 16, opacity: 0, duration: 0.55, stagger: 0.07 },
-            0.4,
+            "[data-chk-stagger]",
+            { y: 10, opacity: 0, duration: 0.4, stagger: 0.05 },
+            0.18,
           );
 
-        gsap.fromTo(
-          "[data-chk-glow]",
-          { opacity: 0.3, scale: 0.85 },
-          {
-            opacity: 0.65,
-            scale: 1.15,
-            duration: 3.2,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          },
-        );
-
         gsap.to("[data-chk-dot]", {
-          scale: 1.6,
-          opacity: 0.3,
-          duration: 1.1,
+          scale: 1.5,
+          opacity: 0.35,
+          duration: 0.9,
           repeat: -1,
           yoyo: true,
           ease: "sine.inOut",
         });
 
+        gsap.fromTo(
+          "[data-chk-glow]",
+          { opacity: 0.22, scale: 0.92 },
+          { opacity: 0.42, scale: 1.08, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" },
+        );
+
         return () => {
           tl.kill();
-          split.revert();
         };
       });
     },
@@ -141,251 +101,186 @@ export default function CheckoutRedirect() {
   );
 
   const rounded = Math.round(progress);
-  const ringOffset = RING_CIRCUMFERENCE * (1 - progress / 100);
-  const remainingSec = Math.max(0, Math.ceil(((100 - progress) / 100) * (REDIRECT_MS / 1000)));
   const activeStepIndex = STEPS.reduce((acc, s, idx) => (progress >= s.threshold ? idx : acc), 0);
 
   return (
     <div
       ref={rootRef}
-      className="relative flex min-h-svh flex-col overflow-hidden bg-ink text-white"
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-ink px-4 py-8 text-white sm:px-6"
     >
-      {/* Fundo cinematográfico */}
-      <img
-        src={IMAGES.cta}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 size-full object-cover opacity-20"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/75 to-ink"
-      />
+      {/* Luz ambiente discreta (sem imagem de fundo poluindo) */}
       <div
         data-chk-glow
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 size-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-crimson/20 blur-[130px]"
+        className="pointer-events-none absolute left-1/2 top-1/3 size-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-crimson/20 blur-[110px]"
       />
-      <p
-        aria-hidden="true"
-        className="outline-word display pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none text-[clamp(8rem,28vw,24rem)] leading-none"
-      >
-        EIXO
-      </p>
 
-      {/* Cabeçalho minimalista */}
-      <header data-chk-header className="relative z-10 py-6">
-        <div className={`${wrap} flex items-center justify-between gap-4`}>
-          <Logo to="/" />
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-coal/75 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm">
+      <div className="relative z-10 w-full max-w-[460px]">
+        {/* Topo compacto e proporcional */}
+        <header data-chk-top className="mb-5 flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-2.5 text-white/90 transition-colors hover:text-white">
+            <svg viewBox="0 0 44 64" className="h-8 w-auto" fill="none" stroke="currentColor" strokeWidth="2.8" aria-hidden="true">
+              <path d="M5 12 4 2l9 5 9-6 9 6 9-5-1 10z" fill="currentColor" stroke="none" />
+              <path d="M3 17h38v28L22 61 3 45z" />
+              <path d="M12 42V25l20 17V25" strokeWidth="4" />
+            </svg>
+            <span className="text-[11px] font-medium uppercase leading-[1.15] tracking-wider">
+              Nucleo<br />Academy
+            </span>
+          </Link>
+
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-coal/80 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-white/75">
             <svg
               viewBox="0 0 24 24"
-              className="size-3.5 text-crimson"
+              className="size-3 text-crimson"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="2.2"
               aria-hidden="true"
             >
               <rect x="4" y="11" width="16" height="10" rx="2" />
               <path d="M8 11V7a4 4 0 0 1 8 0v4" />
             </svg>
-            <span>Ambiente seguro</span>
+            <span>Checkout seguro</span>
           </span>
-        </div>
-      </header>
+        </header>
 
-      {/* Conteúdo central */}
-      <main className={`${wrap} relative z-10 flex flex-1 items-center justify-center py-8 sm:py-12`}>
-        <div
+        {/* Card enxuto e equilibrado */}
+        <main
           data-chk-card
-          className="relative grid w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-coal/95 shadow-2xl backdrop-blur-md lg:grid-cols-[0.82fr_1.18fr]"
+          className="relative overflow-hidden rounded-2xl border border-white/12 bg-coal/95 p-6 shadow-2xl sm:p-7"
         >
-          <div
-            data-chk-topbar
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 z-20 h-0.5 origin-left bg-crimson"
-          />
-
-          {/* Coluna visual */}
-          <div className="relative hidden overflow-hidden bg-ink lg:block">
-            <img
-              data-chk-media
-              src={IMAGES.acesso}
-              alt="Capa do livro EIXO — Para quem foge da linha"
-              className="absolute inset-0 size-full object-cover"
-            />
+          {/* Progresso na borda superior */}
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-white/8">
             <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/20 lg:bg-gradient-to-r lg:from-ink/10 lg:via-ink/25 lg:to-coal"
+              className="h-full origin-left bg-crimson"
+              style={{ transform: `scaleX(${progress / 100})` }}
             />
-            <div className="relative flex h-full flex-col justify-between p-8">
-              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-ink/75 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-                <span className="size-1.5 rounded-full bg-crimson" aria-hidden="true" />
-                <span>{OFERTA_EIXO.discountLabel}</span>
-              </span>
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/65">
-                  Horizonte de 30 dias
-                </p>
-                <p className="display mt-1 text-2xl leading-none text-white">
-                  {OFERTA_EIXO.name}
-                </p>
-              </div>
-            </div>
           </div>
 
-          {/* Coluna de carregamento e redirecionamento */}
-          <div className="relative p-6 sm:p-10 lg:p-11">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.2em] text-crimson">
-                  <span data-chk-dot className="size-1.5 rounded-full bg-crimson" aria-hidden="true" />
-                  <span className="h-px w-6 bg-current" aria-hidden="true" />
-                  <span>{redirecting ? "Quase lá" : "Redirecionando"}</span>
-                </p>
-                <h1
-                  data-chk-title
-                  className="display mt-3 text-[clamp(1.75rem,4vw,2.6rem)] leading-[0.98]"
-                >
-                  Preparando seu acesso
-                </h1>
-              </div>
+          {/* Cabeçalho de status */}
+          <div data-chk-stagger className="flex items-center justify-between gap-3">
+            <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-crimson">
+              <span data-chk-dot className="size-1.5 rounded-full bg-crimson" aria-hidden="true" />
+              <span>{redirecting ? "Abrindo pagamento" : "Preparando acesso"}</span>
+            </p>
+            <span className="display text-xs tabular-nums text-white/80">{rounded}%</span>
+          </div>
 
-              {/* Anel de progresso */}
-              <div
-                data-chk-fade
-                className="relative grid size-16 shrink-0 place-items-center"
-                aria-label={`Progresso do redirecionamento: ${rounded}%`}
-              >
-                <svg viewBox="0 0 60 60" className="size-full -rotate-90" aria-hidden="true">
-                  <circle
-                    cx="30"
-                    cy="30"
-                    r={RING_RADIUS}
-                    fill="none"
-                    stroke="rgb(255 255 255 / 0.1)"
-                    strokeWidth="3"
-                  />
-                  <circle
-                    cx="30"
-                    cy="30"
-                    r={RING_RADIUS}
-                    fill="none"
-                    stroke="var(--color-crimson)"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeDasharray={RING_CIRCUMFERENCE}
-                    strokeDashoffset={ringOffset}
-                  />
-                </svg>
-                <span className="display absolute text-xs tabular-nums text-white">
-                  {rounded}%
+          <h1 data-chk-stagger className="display mt-2.5 text-[clamp(1.4rem,4.5vw,1.9rem)] leading-[1.05]">
+            Indo para o checkout
+          </h1>
+          <p data-chk-stagger className="mt-1.5 text-sm text-white/65">
+            {redirecting
+              ? "Abrindo o ambiente oficial de pagamento..."
+              : "Aguarde um instante enquanto preparamos sua oferta."}
+          </p>
+
+          {/* Resumo do produto com capa proporcional (1906x2112 ≈ 9:10, sem corte) */}
+          <div
+            data-chk-stagger
+            className="mt-5 flex items-center gap-4 rounded-xl border border-white/10 bg-ink/75 p-3"
+          >
+            <div className="aspect-[9/10] w-[72px] shrink-0 overflow-hidden rounded-lg bg-[#a8a8a8] ring-1 ring-white/15 sm:w-[78px]">
+              <img
+                src={IMAGES.acesso}
+                alt="Capa do livro EIXO — Para quem foge da linha"
+                className="size-full object-cover object-center"
+              />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="display truncate text-sm text-white sm:text-base">{OFERTA_EIXO.name}</p>
+                <span className="rounded-full bg-crimson/20 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white">
+                  {OFERTA_EIXO.discountLabel}
                 </span>
               </div>
-            </div>
-
-            <p data-chk-fade className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
-              Você está sendo encaminhado ao checkout oficial do {OFERTA_EIXO.name} (
-              {OFERTA_EIXO.brand}){" "}
-              {redirecting ? "agora." : `em ${remainingSec}s.`}
-            </p>
-
-            {/* Barra horizontal */}
-            <div data-chk-fade className="mt-6">
-              <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-                <div
-                  className="h-full origin-left rounded-full bg-gradient-to-r from-crimson via-crimson to-white/90"
-                  style={{ transform: `scaleX(${progress / 100})` }}
-                />
-              </div>
-            </div>
-
-            {/* Etapas */}
-            <ul
-              data-chk-fade
-              role="status"
-              aria-live="polite"
-              className="mt-6 space-y-3"
-            >
-              {STEPS.map((step, index) => {
-                const done = progress >= (STEPS[index + 1]?.threshold ?? 100);
-                const active = index === activeStepIndex && !done;
-                return (
-                  <li
-                    key={step.label}
-                    className={`flex items-center gap-3 text-sm transition-colors duration-300 ${
-                      done || active ? "text-white" : "text-white/40"
-                    }`}
-                  >
-                    <span
-                      className={`grid size-5 shrink-0 place-items-center rounded-full border text-[10px] transition-all duration-300 ${
-                        done
-                          ? "border-crimson bg-crimson text-white"
-                          : active
-                            ? "border-crimson bg-crimson/15 text-crimson"
-                            : "border-white/15 bg-transparent text-white/30"
-                      }`}
-                      aria-hidden="true"
-                    >
-                      {done ? "✓" : active ? <span className="size-1.5 rounded-full bg-crimson" /> : index + 1}
-                    </span>
-                    <span className={active ? "font-medium" : ""}>{step.label}</span>
-                  </li>
-                );
-              })}
-            </ul>
-
-            {/* Resumo da oferta */}
-            <div
-              data-chk-fade
-              className="mt-7 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-4"
-            >
-              <div>
-                <p className="text-xs text-white/60">
-                  {OFERTA_EIXO.name} · de{" "}
-                  <del className="decoration-crimson decoration-2">R$ {OFERTA_EIXO.oldPrice}</del>{" "}
-                  por
-                </p>
-                <p className="display mt-0.5 text-2xl leading-none text-white sm:text-3xl">
+              <p className="mt-0.5 text-xs text-white/55">Acesso único · Garantia de 7 dias</p>
+              <p className="mt-1.5 flex items-baseline gap-2">
+                <del className="text-xs text-white/45 decoration-crimson decoration-2">
+                  R$ {OFERTA_EIXO.oldPrice}
+                </del>
+                <strong className="display text-lg leading-none text-white">
                   R$ {OFERTA_EIXO.price}
-                </p>
-              </div>
-              <span className="rounded-full border border-white/15 bg-ink/80 px-3.5 py-1.5 text-[11px] font-medium text-white/80">
-                Garantia de 7 dias
-              </span>
+                </strong>
+              </p>
             </div>
-
-            {/* Ações */}
-            <div data-chk-fade className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-              <Magnetic>
-                <Button
-                  href={OFERTA_EIXO.checkoutUrl}
-                  shine
-                  arrow
-                  onClick={() => {
-                    redirectedRef.current = true;
-                  }}
-                  className="cta-halo w-full px-8 py-3.5 text-sm sm:w-auto"
-                >
-                  Ir para o checkout agora
-                </Button>
-              </Magnetic>
-              <Link
-                to="/"
-                className="py-2 text-center text-xs font-medium uppercase tracking-[0.16em] text-white/60 transition-colors hover:text-white sm:text-left"
-              >
-                Voltar para a página
-              </Link>
-            </div>
-
-            <p data-chk-fade className="mt-4 text-[11px] leading-relaxed text-white/45">
-              {redirecting
-                ? "Se o redirecionamento não abrir automaticamente, clique em “Ir para o checkout agora”."
-                : "Caso prefira não aguardar, clique em “Ir para o checkout agora” para abrir imediatamente."}
-            </p>
           </div>
-        </div>
-      </main>
+
+          {/* Barra de progresso principal */}
+          <div data-chk-stagger className="mt-5">
+            <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full origin-left rounded-full bg-gradient-to-r from-crimson via-crimson to-white/85"
+                style={{ transform: `scaleX(${progress / 100})` }}
+              />
+            </div>
+          </div>
+
+          {/* Etapas curtas de preparo */}
+          <ul
+            data-chk-stagger
+            role="status"
+            aria-live="polite"
+            className="mt-4 space-y-2"
+          >
+            {STEPS.map((step, index) => {
+              const done = progress >= (STEPS[index + 1]?.threshold ?? 100);
+              const active = index === activeStepIndex && !done;
+              return (
+                <li
+                  key={step.label}
+                  className={`flex items-center gap-2.5 text-xs transition-colors duration-200 sm:text-[13px] ${
+                    done || active ? "text-white" : "text-white/35"
+                  }`}
+                >
+                  <span
+                    className={`grid size-4 shrink-0 place-items-center rounded-full border text-[9px] transition-all duration-200 ${
+                      done
+                        ? "border-crimson bg-crimson text-white"
+                        : active
+                          ? "border-crimson bg-crimson/15"
+                          : "border-white/15"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {done ? "✓" : active ? <span className="size-1.5 rounded-full bg-crimson" /> : null}
+                  </span>
+                  <span className={active ? "font-medium" : ""}>{step.label}</span>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Ações práticas */}
+          <div data-chk-stagger className="mt-6 flex items-center gap-4 border-t border-white/10 pt-5">
+            <Button
+              href={OFERTA_EIXO.checkoutUrl}
+              shine
+              arrow
+              onClick={() => {
+                redirectedRef.current = true;
+              }}
+              className="flex-1 px-6 py-3 text-sm"
+            >
+              Ir agora
+            </Button>
+            <Link
+              to="/"
+              className="px-2 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white/55 transition-colors hover:text-white"
+            >
+              Voltar
+            </Link>
+          </div>
+        </main>
+
+        <p className="mt-4 text-center text-[11px] text-white/40">
+          {redirecting
+            ? "Não abriu automaticamente? Clique em “Ir agora”."
+            : "Redirecionamento automático em menos de 3 segundos."}
+        </p>
+      </div>
     </div>
   );
 }
